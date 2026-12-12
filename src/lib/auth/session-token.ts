@@ -6,7 +6,7 @@
  * verifier, no drift between the gate and the gatekeeper.
  *
  * Token format: `base64url(payload).base64url(hmac)`
- *   payload = JSON { sub, role, iat, exp }
+ *   payload = JSON { sub, role, iat, exp, sid, remember }
  *
  * ── SECRET ────────────────────────────────────────────────────────────
  * SESSION_SECRET is required in production (hard error, never silent).
@@ -23,10 +23,15 @@ export type SessionPayload = {
   iat: number;
   /** Expiry (ms epoch) */
   exp: number;
+  /** Random server-side session row identifier. Required for legacy sessions. */
+  sid: string;
+  /** Whether the browser cookie is persistent. */
+  remember: boolean;
 };
 
 export const SESSION_COOKIE = "within-session";
 export const SESSION_MAX_AGE_MS = 1000 * 60 * 60 * 24 * 30; // 30 days
+export const SESSION_BROWSER_MAX_AGE_MS = 1000 * 60 * 60 * 12; // 12 hours
 
 const DEV_FALLBACK_SECRET = "within-dev-session-secret-not-for-production";
 
@@ -107,12 +112,20 @@ export async function verifySignedToken<T>(token: string): Promise<T | null> {
 }
 
 /** Builds a signed user-session token with the given lifetime. */
-export async function createSessionToken(userId: string, role: string, now = Date.now()): Promise<string> {
+export async function createSessionToken(
+  userId: string,
+  role: string,
+  now = Date.now(),
+  options: { remember?: boolean; sessionId?: string } = {},
+): Promise<string> {
+  const remember = options.remember !== false;
   const payload: SessionPayload = {
     sub: userId,
     role,
     iat: now,
-    exp: now + SESSION_MAX_AGE_MS,
+    exp: now + (remember ? SESSION_MAX_AGE_MS : SESSION_BROWSER_MAX_AGE_MS),
+    sid: options.sessionId ?? crypto.randomUUID(),
+    remember,
   };
   return createSignedToken(payload);
 }
@@ -121,10 +134,19 @@ export async function createSessionToken(userId: string, role: string, now = Dat
  * Verifies a user-session token: signature, shape, and expiry.
  * Returns the payload, or null when unsigned, tampered, or expired.
  */
-export async function verifySessionToken(token: string): Promise<SessionPayload | null> {
+export async function verifySessionToken(token: string, now = Date.now()): Promise<SessionPayload | null> {
   const payload = await verifySignedToken<SessionPayload>(token);
   if (!payload) return null;
-  if (typeof payload.sub !== "string" || typeof payload.exp !== "number") return null;
-  if (Date.now() > payload.exp) return null;
+  if (
+    typeof payload.sub !== "string" || !payload.sub ||
+    typeof payload.role !== "string" || !payload.role ||
+    typeof payload.sid !== "string" ||
+    !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(payload.sid) ||
+    typeof payload.remember !== "boolean" ||
+    !Number.isSafeInteger(payload.iat) ||
+    !Number.isSafeInteger(payload.exp)
+  ) return null;
+  const lifetime = payload.remember ? SESSION_MAX_AGE_MS : SESSION_BROWSER_MAX_AGE_MS;
+  if (payload.iat > now || payload.exp <= now || payload.exp <= payload.iat || payload.exp - payload.iat > lifetime) return null;
   return payload;
 }

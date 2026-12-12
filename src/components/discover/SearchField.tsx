@@ -67,13 +67,13 @@ export default function SearchField({
     <div className="relative">
       <form onSubmit={handleSubmit} role="search" aria-label="Search WithIn">
         <div
-          className={`flex items-center gap-3 rounded-full border bg-white/5 px-5 py-3.5 backdrop-blur transition duration-300 ${
+          className={`flex items-center gap-3 rounded-full border px-5 py-3.5 backdrop-blur-md transition duration-300 ${
             focused
-              ? "border-[rgba(var(--mood-rgb),0.55)] bg-white/[0.08] shadow-[0_0_30px_rgba(var(--mood-rgb),0.15)]"
-              : "border-white/10 hover:border-white/20"
+              ? "border-[rgba(167,139,250,0.38)] bg-[rgba(246,240,229,0.07)] shadow-[0_0_0_1px_rgba(167,139,250,0.12),0_12px_30px_rgba(0,0,0,0.2)]"
+              : "border-[var(--ely-border-subtle)] bg-[rgba(246,240,229,0.035)] hover:border-[var(--ely-border)] hover:bg-[rgba(246,240,229,0.05)]"
           }`}
         >
-          <Icon name="search" size={18} className="shrink-0 text-gray-400" />
+          <Icon name="search" size={18} className="shrink-0 text-[var(--ely-text-muted)]" />
           <input
             ref={inputRef}
             type="search"
@@ -83,14 +83,14 @@ export default function SearchField({
             onBlur={() => setFocused(false)}
             placeholder={placeholder}
             aria-label={placeholder}
-            className="min-w-0 flex-1 bg-transparent text-sm text-white outline-none placeholder:text-gray-500 [&::-webkit-search-cancel-button]:hidden"
+            className="min-w-0 flex-1 bg-transparent text-sm text-[var(--ely-text-primary)] outline-none placeholder:text-[var(--ely-text-muted)] [&::-webkit-search-cancel-button]:hidden"
           />
           {value && (
             <button
               type="button"
               onClick={() => onChange("")}
               aria-label="Clear search"
-              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-gray-400 transition hover:bg-white/10 hover:text-white"
+              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[var(--ely-text-muted)] transition hover:bg-[rgba(246,240,229,0.08)] hover:text-[var(--ely-text-primary)]"
             >
               <Icon name="close" size={14} />
             </button>
@@ -106,10 +106,10 @@ export default function SearchField({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.2 }}
-            className="absolute left-0 right-0 top-full z-20 mt-2 rounded-card border border-white/10 bg-black/80 p-3 shadow-soft backdrop-blur-xl"
+            className="absolute left-0 right-0 top-full z-20 mt-2 rounded-[20px] border border-[var(--ely-border-subtle)] bg-[rgba(12,10,18,0.94)] p-3 shadow-[0_20px_50px_rgba(0,0,0,0.35)] backdrop-blur-xl"
           >
             <div className="flex items-center justify-between px-2 pb-2">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-gray-500">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[var(--ely-text-muted)]">
                 Recent
               </p>
               <button
@@ -118,7 +118,7 @@ export default function SearchField({
                   clearRecent();
                   setRecent([]);
                 }}
-                className="text-[10px] font-medium text-gray-500 transition hover:text-white"
+                className="text-[10px] font-medium text-[var(--ely-text-muted)] transition hover:text-[var(--ely-text-primary)]"
               >
                 Clear
               </button>
@@ -129,7 +129,7 @@ export default function SearchField({
                   key={term}
                   type="button"
                   onClick={() => onChange(term)}
-                  className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-gray-300 transition hover:border-[rgba(var(--mood-rgb),0.4)] hover:text-white"
+                  className="rounded-full border border-[var(--ely-border-subtle)] bg-[rgba(246,240,229,0.04)] px-3 py-1.5 text-xs text-[var(--ely-text-secondary)] transition hover:border-[rgba(167,139,250,0.28)] hover:text-[var(--ely-text-primary)]"
                 >
                   {term}
                 </button>

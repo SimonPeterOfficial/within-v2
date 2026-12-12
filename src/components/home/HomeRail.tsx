@@ -75,24 +75,24 @@ export default function HomeRail() {
       <motion.section
         variants={blurUp}
         aria-label="Daily Within"
-        className="crystal-elevated crystal-edge depth-low rounded-3xl p-5"
+        className="rounded-3xl border border-[var(--ely-border-subtle)] bg-[linear-gradient(180deg,rgba(246,240,229,0.05),rgba(246,240,229,0.02))] p-5 shadow-[0_14px_40px_rgba(0,0,0,0.18)] backdrop-blur-md"
       >
         <div className="flex items-center gap-2.5">
           <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-ui-surface text-[#7c6ce0] ring-1 ring-ui-line">
             <Icon name="sparkles" size={14} />
           </span>
           <div>
-            <p className="text-[13.5px] font-semibold text-ui-ink">Daily Within</p>
-            <p className="text-[10.5px] text-ui-faint">
+            <p className="text-[13.5px] font-semibold text-[var(--ely-text-primary)]">Daily Within</p>
+            <p className="text-[10.5px] text-[var(--ely-text-muted)]">
               {now.toLocaleDateString(undefined, { month: "long", day: "numeric", year: "numeric" })}
             </p>
           </div>
         </div>
-        <p className="mt-4 font-display text-[15px] leading-relaxed text-ui-ink-soft">
+        <p className="mt-4 font-display text-[15px] leading-relaxed text-[var(--ely-text-primary)]">
           {seed.image[0].toUpperCase() + seed.image.slice(1)} —{" "}
-          <span className="text-ui-faint">{seed.feeling}</span>.
+          <span className="text-[var(--ely-text-muted)]">{seed.feeling}</span>.
         </p>
-        <p className="mt-2 text-[12px] leading-relaxed text-ui-faint">
+        <p className="mt-2 text-[12px] leading-relaxed text-[var(--ely-text-muted)]">
           Not all who wander are lost. Some are just finding what matters.
         </p>
       </motion.section>
@@ -101,26 +101,26 @@ export default function HomeRail() {
       <motion.section
         variants={blurUp}
         aria-label="Quick actions"
-        className="crystal-elevated crystal-edge depth-low rounded-3xl p-5"
+        className="rounded-3xl border border-[var(--ely-border-subtle)] bg-[linear-gradient(180deg,rgba(246,240,229,0.05),rgba(246,240,229,0.02))] p-5 shadow-[0_14px_40px_rgba(0,0,0,0.18)] backdrop-blur-md"
       >
-        <p className="text-[13px] font-semibold text-ui-ink">Quick Actions</p>
+        <p className="text-[13px] font-semibold text-[var(--ely-text-primary)]">Quick Actions</p>
         <ul className="mt-3 flex flex-col">
           {QUICK.map((action) => (
             <li key={action.label}>
               <Link
                 href={action.href}
-                className="group flex items-center gap-3 rounded-xl px-2 py-2.5 transition-colors hover:bg-ui-surface"
+                className="group flex items-center gap-3 rounded-xl px-2 py-2.5 transition-colors hover:bg-[rgba(246,240,229,0.05)]"
               >
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-ui-surface text-ui-ink-soft ring-1 ring-ui-line transition-colors group-hover:text-ui-ink">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[rgba(246,240,229,0.04)] text-[var(--ely-text-secondary)] ring-1 ring-[var(--ely-border-subtle)] transition-colors group-hover:text-[var(--ely-text-primary)] group-hover:border-[var(--ely-border)]">
                   <Icon name={action.icon} size={14} strokeWidth={1.8} />
                 </span>
-                <span className="flex-1 text-[13px] font-medium text-ui-ink-soft group-hover:text-ui-ink">
+                <span className="flex-1 text-[13px] font-medium text-[var(--ely-text-secondary)] group-hover:text-[var(--ely-text-primary)]">
                   {action.label}
                 </span>
                 <Icon
                   name="chevronRight"
                   size={13}
-                  className="text-ui-faint transition-transform group-hover:translate-x-0.5 group-hover:text-ui-ink-soft"
+                  className="text-[var(--ely-text-muted)] transition-transform group-hover:translate-x-0.5 group-hover:text-[var(--ely-text-secondary)]"
                 />
               </Link>
             </li>
@@ -134,13 +134,13 @@ export default function HomeRail() {
               <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-white" style={{ background: "linear-gradient(135deg, rgba(var(--mood-rgb),0.95), rgba(var(--mood-rgb),0.72))", boxShadow: "0 3px 10px rgba(var(--mood-rgb),0.3)" }}>
                 <Icon name="sparkles" size={14} strokeWidth={1.8} />
               </span>
-              <span className="flex-1 text-[13px] font-medium text-ui-ink-soft group-hover:text-ui-ink">
+              <span className="flex-1 text-[13px] font-medium text-[var(--ely-text-secondary)] group-hover:text-[var(--ely-text-primary)]">
                 Talk to Auri
               </span>
               <Icon
                 name="chevronRight"
                 size={13}
-                className="text-ui-faint transition-transform group-hover:translate-x-0.5 group-hover:text-ui-ink-soft"
+                className="text-[var(--ely-text-muted)] transition-transform group-hover:translate-x-0.5 group-hover:text-[var(--ely-text-secondary)]"
               />
             </button>
           </li>
@@ -151,29 +151,29 @@ export default function HomeRail() {
       <motion.section
         variants={blurUp}
         aria-label="Recent activity"
-        className="crystal-elevated crystal-edge depth-low rounded-3xl p-5"
+        className="rounded-3xl border border-[var(--ely-border-subtle)] bg-[linear-gradient(180deg,rgba(246,240,229,0.05),rgba(246,240,229,0.02))] p-5 shadow-[0_14px_40px_rgba(0,0,0,0.18)] backdrop-blur-md"
       >
-        <p className="text-[13px] font-semibold text-ui-ink">Recent</p>
+        <p className="text-[13px] font-semibold text-[var(--ely-text-primary)]">Recent</p>
         <ul className="mt-3 flex flex-col">
           {RECENT.map((row) => (
             <li key={row.label}>
               <Link
                 href={row.href}
-                className="group flex items-center gap-3 rounded-xl px-2 py-2.5 transition-colors hover:bg-ui-surface"
+                className="group flex items-center gap-3 rounded-xl px-2 py-2.5 transition-colors hover:bg-[rgba(246,240,229,0.05)]"
               >
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-ui-surface text-ui-ink-soft ring-1 ring-ui-line transition-colors group-hover:text-ui-ink">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[rgba(246,240,229,0.04)] text-[var(--ely-text-secondary)] ring-1 ring-[var(--ely-border-subtle)] transition-colors group-hover:text-[var(--ely-text-primary)] group-hover:border-[var(--ely-border)]">
                   <Icon name={row.icon} size={14} strokeWidth={1.8} />
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-[13px] font-medium text-ui-ink-soft group-hover:text-ui-ink">
+                  <span className="block truncate text-[13px] font-medium text-[var(--ely-text-secondary)] group-hover:text-[var(--ely-text-primary)]">
                     {row.label}
                   </span>
-                  <span className="block truncate text-[10.5px] text-ui-faint">{row.sub}</span>
+                  <span className="block truncate text-[10.5px] text-[var(--ely-text-muted)]">{row.sub}</span>
                 </span>
                 <Icon
                   name="chevronRight"
                   size={13}
-                  className="text-ui-faint transition-transform group-hover:translate-x-0.5 group-hover:text-ui-ink-soft"
+                  className="text-[var(--ely-text-muted)] transition-transform group-hover:translate-x-0.5 group-hover:text-[var(--ely-text-secondary)]"
                 />
               </Link>
             </li>
@@ -185,7 +185,7 @@ export default function HomeRail() {
       <motion.section
         variants={blurUp}
         aria-label="Something unexpected"
-        className="relative overflow-hidden rounded-3xl border border-white/60 p-5"
+        className="relative overflow-hidden rounded-3xl border border-[var(--ely-border-subtle)] bg-[linear-gradient(180deg,rgba(246,240,229,0.05),rgba(20,16,30,0.6))] p-5 shadow-[0_14px_40px_rgba(0,0,0,0.18)]"
       >
         {/* The golden-hour cover — a warm horizon through morning glass */}
         <div
@@ -197,12 +197,12 @@ export default function HomeRail() {
           }}
         />
         <div className="relative">
-          <p className="font-display text-[15px] font-medium leading-snug text-ui-ink">
+          <p className="font-display text-[15px] font-medium leading-snug text-[var(--ely-text-primary)]">
             Something unexpected awaits you…
           </p>
           <Link
             href="/explore"
-            className="mt-4 inline-flex items-center gap-2 rounded-full bg-ui-raised px-5 py-2.5 text-[13px] font-semibold text-ui-ink ring-1 ring-ui-line backdrop-blur transition hover:bg-white/85"
+            className="mt-4 inline-flex items-center gap-2 rounded-full bg-ui-raised px-5 py-2.5 text-[13px] font-semibold text-[var(--ely-text-primary)] ring-1 ring-ui-line backdrop-blur transition hover:bg-white/85"
           >
             Discover
             <Icon name="forward" size={13} />

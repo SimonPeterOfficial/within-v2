@@ -6,13 +6,11 @@
  * that existing users can link their Clerk identity via legacy password
  * verification.
  *
- * Runs against the real configured database (DATABASE_URL). Every test is
- * self-contained: creates its own fixture rows, asserts, and deletes them.
+ * Runs against the explicitly configured test database (TEST_DATABASE_URL).
+ * Every test creates and deletes only its own fixture rows.
  */
 
-import dotenv from "dotenv";
-dotenv.config({ path: ".env.local", override: true });
-
+import "./test-database";
 import assert from "node:assert";
 import { describe, test } from "node:test";
 import { eq } from "drizzle-orm";
@@ -45,7 +43,12 @@ async function bootstrap() {
   };
 }
 
-const TEST_PREFIX = "test-clerk-";
+const TEST_PREFIX = `test-clerk-${Date.now()}-${Math.random().toString(36).slice(2, 8)}-`;
+
+function testEmail(label: string): string {
+  const unique = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+  return `${TEST_PREFIX}${label}-${unique}@example.invalid`;
+}
 
 async function createLocalUser(overrides: {
   email?: string;
@@ -90,14 +93,10 @@ describe("Clerk identity mapping", async () => {
     deactivateLocalUserByClerkId,
   } = await bootstrap();
 
-  // Idempotency: remove any fixture data left behind by an interrupted prior run.
-  await db.delete(profiles).where(eq(profiles.id, profiles.id)); // no-op safety
-  await db.delete(users).where(eq(users.email, users.email)); // no-op safety
-
   await test("1. resolves Clerk identity to existing local user via clerkId", async () => {
     const clerkId = `clerk_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
     const user = await createLocalUser({
-      email: `${TEST_PREFIX}resolve-active@example.invalid`,
+      email: testEmail("resolve-active"),
       name: "Resolve Active",
       clerkId,
     });
@@ -122,7 +121,7 @@ describe("Clerk identity mapping", async () => {
   await test("3. rejects suspended accounts even when clerkId is mapped", async () => {
     const clerkId = `clerk_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
     const user = await createLocalUser({
-      email: `${TEST_PREFIX}suspended@example.invalid`,
+      email: testEmail("suspended"),
       name: "Suspended User",
       clerkId,
       status: "suspended",
@@ -138,7 +137,7 @@ describe("Clerk identity mapping", async () => {
   await test("4. rejects deleted accounts even when clerkId is mapped", async () => {
     const clerkId = `clerk_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
     const user = await createLocalUser({
-      email: `${TEST_PREFIX}deleted@example.invalid`,
+      email: testEmail("deleted"),
       name: "Deleted User",
       clerkId,
       status: "deleted",
@@ -157,7 +156,7 @@ describe("Clerk identity mapping", async () => {
     // an existing local account, createLocalUserFromClerk must throw rather
     // than merge.
     const existing = await createLocalUser({
-      email: `${TEST_PREFIX}conflict@example.invalid`,
+      email: testEmail("conflict"),
       name: "Existing Local User",
     });
     try {
@@ -177,7 +176,7 @@ describe("Clerk identity mapping", async () => {
 
   await test("6. creates new local user from Clerk identity when no conflict", async () => {
     const clerkUserId = `clerk_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
-    const email = `${TEST_PREFIX}new-clerk-user@example.invalid`;
+    const email = testEmail("new-clerk-user");
     try {
       const user = await createLocalUserFromClerk({
         clerkUserId,
@@ -203,7 +202,7 @@ describe("Clerk identity mapping", async () => {
 
   await test("7. links Clerk identity to existing local user via legacy password", async () => {
     const localUser = await createLocalUser({
-      email: `${TEST_PREFIX}link-existing@example.invalid`,
+      email: testEmail("link-existing"),
       name: "Link Existing",
     });
     const clerkUserId = `clerk_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
@@ -219,12 +218,12 @@ describe("Clerk identity mapping", async () => {
   await test("8. prevents one Clerk identity from mapping to multiple local accounts", async () => {
     const clerkUserId = `clerk_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
     const userA = await createLocalUser({
-      email: `${TEST_PREFIX}link-a@example.invalid`,
+      email: testEmail("link-a"),
       name: "Link Account A",
       clerkId: clerkUserId,
     });
     const userB = await createLocalUser({
-      email: `${TEST_PREFIX}link-b@example.invalid`,
+      email: testEmail("link-b"),
       name: "Link Account B",
     });
     try {
@@ -241,7 +240,7 @@ describe("Clerk identity mapping", async () => {
 
   await test("9. findLocalUserByEmail returns existing user by email", async () => {
     const user = await createLocalUser({
-      email: `${TEST_PREFIX}find-by-email@example.invalid`,
+      email: testEmail("find-by-email"),
       name: "Find By Email",
     });
     try {
@@ -255,7 +254,7 @@ describe("Clerk identity mapping", async () => {
 
   await test("10. syncLocalUserFromClerk is idempotent (duplicate webhook delivery)", async () => {
     const clerkUserId = `clerk_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
-    const email = `${TEST_PREFIX}sync-idempotent@example.invalid`;
+    const email = testEmail("sync-idempotent");
     try {
       const first = await syncLocalUserFromClerk({
         clerkUserId,
@@ -280,7 +279,7 @@ describe("Clerk identity mapping", async () => {
 
   await test("11. syncLocalUserFromClerk throws on email conflict", async () => {
     const existing = await createLocalUser({
-      email: `${TEST_PREFIX}sync-conflict@example.invalid`,
+      email: testEmail("sync-conflict"),
       name: "Sync Conflict",
     });
     const clerkUserId = `clerk_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
@@ -303,7 +302,7 @@ describe("Clerk identity mapping", async () => {
   await test("12. deactivateLocalUserByClerkId revokes access without deleting data", async () => {
     const clerkId = `clerk_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
     const user = await createLocalUser({
-      email: `${TEST_PREFIX}deactivate@example.invalid`,
+      email: testEmail("deactivate"),
       name: "Deactivate",
       clerkId,
     });

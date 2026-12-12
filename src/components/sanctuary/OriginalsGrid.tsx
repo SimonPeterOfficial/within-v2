@@ -23,7 +23,7 @@ const STATUS_LABEL: Record<string, string> = {
 /** The full Originals shelf — every title in the studio catalogue. */
 export default function OriginalsGrid() {
   return (
-    <section className="scroll-mt-24 pb-28 text-white">
+    <section className="scroll-mt-24 pb-28 text-[var(--ely-text-primary)]">
       <Container>
         <SectionHeader
           align="left"

@@ -21,22 +21,9 @@
 
 import { Webhook, WebhookRequiredHeaders } from "svix";
 import { NextResponse } from "next/server";
-import { headers } from "next/headers";
 import { syncLocalUserFromClerk, deactivateLocalUserByClerkId } from "@/lib/auth/clerk";
-
-/** Clerk event types we handle. */
-type ClerkEventType = "user.created" | "user.updated" | "user.deleted";
-
-interface ClerkUserEvent {
-  id: string;
-  type: ClerkEventType;
-  data: {
-    id: string;
-    email_addresses: Array<{ email_address: string }>;
-    first_name: string | null;
-    last_name: string | null;
-  };
-}
+import { parseClerkEvent } from "@/lib/auth/clerk-webhook";
+import { readBoundedText } from "@/lib/auth/request-body";
 
 export const dynamic = "force-dynamic";
 
@@ -49,10 +36,9 @@ async function getClerkWebhookSecret(): Promise<string> {
 }
 
 export async function POST(request: Request) {
-  const headerList = await headers();
-  const svixId = headerList.get("svix-id");
-  const svixTimestamp = headerList.get("svix-timestamp");
-  const svixSignature = headerList.get("svix-signature");
+  const svixId = request.headers.get("svix-id");
+  const svixTimestamp = request.headers.get("svix-timestamp");
+  const svixSignature = request.headers.get("svix-signature");
 
   // Never trust unsigned webhook payloads.
   if (!svixId || !svixTimestamp || !svixSignature) {
@@ -69,38 +55,45 @@ export async function POST(request: Request) {
     );
   }
 
-  const payload = await request.json();
-  const wh = new Webhook(secret);
+  const body = await readBoundedText(request, 128 * 1024);
+  if (!body.ok) {
+    return NextResponse.json(
+      { ok: false, error: body.reason === "too_large" ? "Webhook payload is too large." : "Invalid webhook payload." },
+      { status: body.reason === "too_large" ? 413 : 400 },
+    );
+  }
 
-  let evt: ClerkUserEvent;
+  let verifiedPayload: unknown;
   try {
-    evt = (wh.verify(JSON.stringify(payload), {
+    verifiedPayload = new Webhook(secret).verify(body.text, {
       "svix-id": svixId,
       "svix-timestamp": svixTimestamp,
       "svix-signature": svixSignature,
-    } as WebhookRequiredHeaders) as unknown) as ClerkUserEvent;
+    } as WebhookRequiredHeaders);
   } catch {
     return NextResponse.json({ ok: false, error: "Invalid webhook signature." }, { status: 401 });
   }
+
+  const evt = parseClerkEvent(verifiedPayload);
+  if (!evt) {
+    return NextResponse.json({ ok: false, error: "Invalid webhook payload." }, { status: 400 });
+  }
+  if (evt.type === "unhandled") return NextResponse.json({ ok: true }, { status: 200 });
 
   const { type, data } = evt;
 
   // ── Idempotent event handling ──
   switch (type) {
     case "user.created": {
-      const email = data.email_addresses[0]?.email_address;
-      if (!email) {
-        return NextResponse.json(
-          { ok: false, error: "Clerk user has no email address." },
-          { status: 400 },
-        );
+      if (!data.email) {
+        return NextResponse.json({ ok: true, skipped: true, reason: data.emailIssue }, { status: 200 });
       }
       try {
         await syncLocalUserFromClerk({
           clerkUserId: data.id,
-          email,
-          firstName: data.first_name ?? undefined,
-          lastName: data.last_name ?? undefined,
+          email: data.email,
+          firstName: data.firstName ?? undefined,
+          lastName: data.lastName ?? undefined,
         });
       } catch (err: unknown) {
         const message = err instanceof Error ? err.message : String(err);
@@ -112,25 +105,22 @@ export async function POST(request: Request) {
             { status: 200 },
           );
         }
-        return NextResponse.json({ ok: false, error: message }, { status: 500 });
+        console.error("[CLERK WEBHOOK] User creation sync failed.");
+        return NextResponse.json({ ok: false, error: "Webhook processing failed." }, { status: 500 });
       }
       return NextResponse.json({ ok: true }, { status: 200 });
     }
 
     case "user.updated": {
-      const email = data.email_addresses[0]?.email_address;
-      if (!email) {
-        return NextResponse.json(
-          { ok: false, error: "Clerk user has no email address." },
-          { status: 400 },
-        );
+      if (!data.email) {
+        return NextResponse.json({ ok: true, skipped: true, reason: data.emailIssue }, { status: 200 });
       }
       try {
         await syncLocalUserFromClerk({
           clerkUserId: data.id,
-          email,
-          firstName: data.first_name ?? undefined,
-          lastName: data.last_name ?? undefined,
+          email: data.email,
+          firstName: data.firstName ?? undefined,
+          lastName: data.lastName ?? undefined,
         });
       } catch (err: unknown) {
         const message = err instanceof Error ? err.message : String(err);
@@ -140,7 +130,8 @@ export async function POST(request: Request) {
             { status: 200 },
           );
         }
-        return NextResponse.json({ ok: false, error: message }, { status: 500 });
+        console.error("[CLERK WEBHOOK] User update sync failed.");
+        return NextResponse.json({ ok: false, error: "Webhook processing failed." }, { status: 500 });
       }
       return NextResponse.json({ ok: true }, { status: 200 });
     }
@@ -149,7 +140,7 @@ export async function POST(request: Request) {
       try {
         await deactivateLocalUserByClerkId(data.id);
       } catch {
-        // Deactivation failure should not block webhook acknowledgment.
+        return NextResponse.json({ ok: false, error: "Webhook processing failed." }, { status: 500 });
       }
       return NextResponse.json({ ok: true }, { status: 200 });
     }

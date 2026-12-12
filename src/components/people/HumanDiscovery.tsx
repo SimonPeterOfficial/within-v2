@@ -58,14 +58,14 @@ export default function HumanDiscovery() {
     <CrystalSurface level="soft" depth="medium" sheen className="p-6">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <p className="text-[10px] font-semibold uppercase tracking-[0.4em] text-[#8b8aa0]">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.4em] text-ui-faint">
             The people here
           </p>
-          <p className="mt-1 font-display text-lg font-medium text-[#232136]">
+          <p className="mt-1 font-display text-lg font-medium text-ui-ink">
             {candidates.length > 0 ? "Near where you've been" : "Who lives in this sky"}
           </p>
         </div>
-        <span className="text-[11px] text-[#8b8aa0]">
+        <span className="text-[11px] text-ui-faint">
           {stats.creators} creators · {stats.communities} rooms
         </span>
       </div>
@@ -79,7 +79,7 @@ export default function HumanDiscovery() {
           </p>
           <Link
             href="/explore"
-            className="crystal-focus mt-3 inline-flex items-center gap-1.5 rounded-full bg-white/60 px-4 py-2 text-[12.5px] font-semibold text-[#232136] ring-1 ring-white/80 transition hover:bg-white/90"
+            className="crystal-focus mt-3 inline-flex items-center gap-1.5 rounded-full bg-white/60 px-4 py-2 text-[12.5px] font-semibold text-ui-ink ring-1 ring-white/80 transition hover:bg-white/90"
           >
             Start exploring
             <Icon name="forward" size={12} />
@@ -103,14 +103,14 @@ export default function HumanDiscovery() {
                     <span aria-hidden>{node.emoji}</span>
                   </span>
                   <span className="min-w-0">
-                    <span className="block truncate text-[13px] font-semibold text-[#232136]">
+                    <span className="block truncate text-[13px] font-semibold text-ui-ink">
                       {node.title}
-                      <span className="ml-1.5 text-[9.5px] font-medium uppercase tracking-[0.2em] text-[#8b8aa0]">
+                      <span className="ml-1.5 text-[9.5px] font-medium uppercase tracking-[0.2em] text-ui-faint">
                         {node.kind}
                       </span>
                     </span>
                     <span className="block truncate text-[11px] text-[#6f6e88]">{reason}</span>
-                    <span className="mt-0.5 block truncate text-[10px] text-[#8b8aa0]">
+                    <span className="mt-0.5 block truncate text-[10px] text-ui-faint">
                       Common ground: {commonGround.join(", ")}
                     </span>
                   </span>
@@ -123,7 +123,7 @@ export default function HumanDiscovery() {
               </motion.li>
             ))}
           </ul>
-          <p className="mt-3 text-[10.5px] leading-relaxed text-[#8b8aa0]">
+          <p className="mt-3 text-[10.5px] leading-relaxed text-ui-faint">
             Drawn from what you explored on this device — never inferred, never sent anywhere.
           </p>
         </>

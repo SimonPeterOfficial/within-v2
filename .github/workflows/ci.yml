@@ -39,7 +39,21 @@ jobs:
       - name: Production build
         run: npm run build
 
-      - name: Run automated tests
-        run: npx tsx --test src/lib/__tests__/content-visibility.test.ts
+      - name: Run database-free auth tests
+        run: npm run test:auth:unit
+
+      - name: Report database integration tests as SKIPPED without a verified isolated target
+        if: vars.WITHIN_TEST_DATABASE_VERIFIED != 'true'
+        run: echo "::notice::SKIPPED: Database migrations and integration tests did not run. Verify an isolated test database and set WITHIN_TEST_DATABASE_VERIFIED=true to enable them."
+
+      - name: Apply pending migrations to the verified test database
+        if: vars.WITHIN_TEST_DATABASE_VERIFIED == 'true'
+        run: npm run db:migrate:test
         env:
-          DATABASE_URL: ${{ secrets.TEST_DATABASE_URL }}
+          TEST_DATABASE_URL: ${{ secrets.TEST_DATABASE_URL }}
+
+      - name: Run database integration tests
+        if: vars.WITHIN_TEST_DATABASE_VERIFIED == 'true'
+        run: npm run test:database
+        env:
+          TEST_DATABASE_URL: ${{ secrets.TEST_DATABASE_URL }}

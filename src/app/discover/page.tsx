@@ -18,7 +18,15 @@ export const dynamic = "force-dynamic";
  * shows honest empty states instead of fabricated catalogs.
  */
 export default async function DiscoverPage() {
-  const entries = await listPublishedContent({ limit: 60 });
+  // The room must open even when the live catalogue cannot be reached.
+  // Same contract as Home's feed: honest notice, no fabricated content.
+  let entries: Awaited<ReturnType<typeof listPublishedContent>> = [];
+  let feedError: string | null = null;
+  try {
+    entries = await listPublishedContent({ limit: 60 });
+  } catch {
+    feedError = "The live catalogue is unavailable right now — try again in a moment.";
+  }
 
   return (
     <UniverseShell preset="sanctuary" worldClass="world-worlds">
@@ -29,7 +37,7 @@ export default async function DiscoverPage() {
         worldClass="world-worlds"
       />
       <div className="pb-28">
-        <DiscoverExperience entries={entries} />
+        <DiscoverExperience entries={entries} error={feedError} />
       </div>
     </UniverseShell>
   );

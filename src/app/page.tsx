@@ -6,7 +6,6 @@ import WithinMark from "@/components/ui/WithinMark";
 import { UNIVERSE_NAV } from "@/lib/navigation";
 import { EntranceProvider } from "@/components/entrance/EntranceProvider";
 import CinematicLoaderGate from "@/components/loader/CinematicLoaderGate";
-import CrystalAtmosphere from "@/components/effects/CrystalAtmosphere";
 import GlassCard from "@/components/ui/GlassCard";
 
 export const metadata: Metadata = {
@@ -27,11 +26,10 @@ export default function LandingPage() {
   return (
     <EntranceProvider immediatelyReady={false}>
       <div className="elysian-app">
-        <AppShell items={UNIVERSE_NAV}>
-          <div className="elysian-landing relative isolate min-h-screen overflow-hidden text-[var(--elysian-ink)]">
-            <CrystalAtmosphere />
-            <div className="relative z-10 mx-auto flex min-h-screen max-w-[1180px] items-center px-4 py-10 sm:px-6 sm:py-16 lg:px-10">
-              <div className="mx-auto w-full max-w-[920px]">
+        <AppShell items={UNIVERSE_NAV} atmosphere="dusk">
+          <div className="elysian-landing relative isolate min-h-screen overflow-x-clip text-[var(--elysian-ink)]">
+            <div className="relative z-10 mx-auto flex min-h-screen max-w-[1180px] px-4 py-10 sm:px-6 sm:py-16 lg:px-10">
+              <div className="mx-auto my-auto w-full max-w-[920px]">
                 <div className="mb-7 flex items-center gap-4 sm:mb-10">
                   <WithinMark variant="mark" size={42} />
                   <div className="text-[11px] font-medium uppercase tracking-[0.38em] text-[var(--elysian-ink-soft)]">
@@ -55,7 +53,7 @@ export default function LandingPage() {
                 </header>
 
                 <div className="mb-4 flex flex-wrap gap-3 sm:mb-12">
-                  <Button href="/home" variant="gradient" size="lg">
+                  <Button href="/home" variant="elysian" size="lg">
                     Enter WithIn
                   </Button>
                   <Button

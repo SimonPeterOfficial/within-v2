@@ -79,7 +79,7 @@ export default function WeatherPanel() {
   return (
     <aside
       aria-label="Weather"
-      className="crystal-elevated crystal-edge depth-medium crystal-sheen relative overflow-hidden rounded-[26px] p-5"
+      className="relative overflow-hidden rounded-[26px] border border-[var(--ely-border-subtle)] bg-[linear-gradient(180deg,rgba(246,240,229,0.05),rgba(246,240,229,0.02))] p-5 shadow-[0_14px_40px_rgba(0,0,0,0.18)] backdrop-blur-md"
     >
       {/* The sky's live tint passes through the glass */}
       <div
@@ -114,10 +114,10 @@ export default function WeatherPanel() {
               {mounted ? glyph : "·"}
             </span>
             <div>
-              <p className="font-display text-[26px] font-medium leading-none text-ui-ink">
+              <p className="font-display text-[26px] font-medium leading-none text-[var(--ely-text-primary)]">
                 {mounted ? `${currentC}°C` : "—"}
               </p>
-              <p className="mt-1 text-[11.5px] font-medium text-ui-ink-soft">
+              <p className="mt-1 text-[11.5px] font-medium text-[var(--ely-text-primary)]-soft">
                 {mounted ? condition : "Reading the sky"}
               </p>
             </div>
@@ -125,25 +125,25 @@ export default function WeatherPanel() {
         </div>
 
         {/* Location — named only when a real fix exists */}
-        <p className="mt-3 flex items-center gap-1.5 text-[12px] font-medium text-ui-ink-soft">
+        <p className="mt-3 flex items-center gap-1.5 text-[12px] font-medium text-[var(--ely-text-primary)]-soft">
           <span aria-hidden>📍</span>
           {hasLiveWeather ? "Your location" : "Temperate estimate"}
         </p>
 
         {/* The 4-day estimate strip */}
-        <div className="mt-4 grid grid-cols-4 gap-2 border-t border-ui-line pt-3.5">
+        <div className="mt-4 grid grid-cols-4 gap-2 border-t border-[var(--ely-border-subtle)] pt-3.5">
           {forecast.slice(0, 4).map((day, index) => (
             <div key={index} className="text-center">
-              <p className="text-[10.5px] font-semibold text-ui-ink-soft">
+              <p className="text-[10.5px] font-semibold text-[var(--ely-text-primary)]-soft">
                 {mounted ? weekday(index + 1) : "···"}
               </p>
               <p aria-hidden className="mt-1 text-base">
                 {clouds > 0.5 ? "⛅" : "☀️"}
               </p>
-              <p className="mt-0.5 text-[11px] font-semibold tabular-nums text-ui-ink">
+              <p className="mt-0.5 text-[11px] font-semibold tabular-nums text-[var(--ely-text-primary)]">
                 {mounted ? `${day.highC}°` : "—"}
               </p>
-              <p className="text-[10px] tabular-nums text-ui-faint">
+              <p className="text-[10px] tabular-nums text-[var(--ely-text-muted)]">
                 {mounted ? `${day.lowC}°` : "—"}
               </p>
             </div>
@@ -151,7 +151,7 @@ export default function WeatherPanel() {
         </div>
 
         {/* The honesty line — labels the source so nothing is misrepresented */}
-        <p className="mt-3.5 text-[9.5px] leading-relaxed text-ui-faint">
+        <p className="mt-3.5 text-[9.5px] leading-relaxed text-[var(--ely-text-muted)]">
           {!mounted
             ? "Climate estimate — not a live forecast."
             : hasLiveWeather

@@ -41,7 +41,7 @@ export function CrystalIconButton({
 }) {
   const cls = [
     "crystal-press crystal-focus relative inline-flex items-center justify-center rounded-full",
-    active ? "text-[#232136]" : "text-[#6f6e88] hover:text-[#232136]",
+    active ? "text-ui-ink" : "text-[#6f6e88] hover:text-ui-ink",
     className,
   ].join(" ");
   const style: CSSProperties = {
@@ -80,7 +80,7 @@ export const CrystalTextarea = forwardRef<HTMLTextAreaElement, {
     <textarea
       ref={ref}
       {...rest}
-      className={`crystal-focus w-full resize-none rounded-2xl bg-white/[0.55] px-4 py-3 text-sm leading-relaxed text-[#232136] outline-none backdrop-blur transition placeholder:text-[#8b8aa0] ${className}`}
+      className={`crystal-focus w-full resize-none rounded-2xl bg-white/[0.55] px-4 py-3 text-sm leading-relaxed text-ui-ink outline-none backdrop-blur transition placeholder:text-ui-faint ${className}`}
       style={{ boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.7), inset 0 1px 0 rgba(255,255,255,0.9), var(--depth-low)" }}
     />
   );
@@ -105,7 +105,7 @@ export function CrystalSelect({
       aria-label={label}
       value={value}
       onChange={(e) => onChange(e.target.value)}
-      className={`crystal-focus w-full appearance-none rounded-2xl bg-white/[0.55] px-4 py-3 text-sm text-[#232136] outline-none backdrop-blur ${className}`}
+      className={`crystal-focus w-full appearance-none rounded-2xl bg-white/[0.55] px-4 py-3 text-sm text-ui-ink outline-none backdrop-blur ${className}`}
       style={{ boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.7), var(--depth-low)" }}
     >
       {options.map((option) => (
@@ -135,7 +135,7 @@ export function CrystalPill({
       onClick={onClick}
       aria-pressed={active}
       className={`crystal-press crystal-focus relative rounded-full px-3.5 py-1.5 text-[12px] font-medium transition-colors ${
-        active ? "text-white" : "text-[#5f5e74] hover:text-[#232136]"
+        active ? "text-white" : "text-ui-soft hover:text-ui-ink"
       } ${className}`}
       style={
         active
@@ -161,7 +161,7 @@ export function CrystalBadge({
   className?: string;
 }) {
   const tones: Record<string, string> = {
-    neutral: "text-[#5f5e74]",
+    neutral: "text-ui-soft",
     mood: "text-white",
     warm: "text-amber-700",
     alert: "text-rose-600",
@@ -197,7 +197,7 @@ export function CrystalAvatar({
   return (
     <span
       aria-hidden
-      className={`flex shrink-0 items-center justify-center rounded-full bg-linear-to-br ${gradient} font-bold text-[#232136] ${
+      className={`flex shrink-0 items-center justify-center rounded-full bg-linear-to-br ${gradient} font-bold text-ui-ink ${
         ring ? "ring-2 ring-white/80" : ""
       }`}
       style={{ width: size, height: size, fontSize: size * 0.36, boxShadow: "var(--depth-low)" }}
@@ -308,8 +308,8 @@ export function CrystalEmptyState({
       <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/70 text-[#7c6ce0] ring-1 ring-white/80">
         <Icon name={icon} size={20} />
       </span>
-      <p className="mt-4 font-display text-lg font-medium text-[#232136]">{title}</p>
-      <p className="mt-1.5 max-w-xs text-[13px] leading-relaxed text-[#5f5e74]">{description}</p>
+      <p className="mt-4 font-display text-lg font-medium text-ui-ink">{title}</p>
+      <p className="mt-1.5 max-w-xs text-[13px] leading-relaxed text-ui-soft">{description}</p>
       {action && <div className="mt-5">{action}</div>}
     </div>
   );
@@ -334,13 +334,13 @@ export function CrystalErrorState({
       <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-rose-100/80 text-rose-500 ring-1 ring-white/80">
         <Icon name="alert" size={20} />
       </span>
-      <p className="mt-4 font-display text-lg font-medium text-[#232136]">{title}</p>
-      <p className="mt-1.5 max-w-sm text-[13px] leading-relaxed text-[#5f5e74]">{description}</p>
+      <p className="mt-4 font-display text-lg font-medium text-ui-ink">{title}</p>
+      <p className="mt-1.5 max-w-sm text-[13px] leading-relaxed text-ui-soft">{description}</p>
       {onRetry && (
         <button
           type="button"
           onClick={onRetry}
-          className="crystal-press crystal-focus mt-5 rounded-full bg-white/70 px-5 py-2 text-[13px] font-semibold text-[#232136] ring-1 ring-white/85"
+          className="crystal-press crystal-focus mt-5 rounded-full bg-white/70 px-5 py-2 text-[13px] font-semibold text-ui-ink ring-1 ring-white/85"
         >
           Try again
         </button>
@@ -411,7 +411,7 @@ export function CrystalModal({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="absolute inset-0 cursor-default bg-[#232136]/30 backdrop-blur-sm"
+            className="absolute inset-0 cursor-default bg-ui-ink/30 backdrop-blur-sm"
           />
           <motion.div
             ref={panelRef}
@@ -476,7 +476,7 @@ export function CrystalSheet({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="absolute inset-0 cursor-default bg-[#232136]/30 backdrop-blur-sm"
+            className="absolute inset-0 cursor-default bg-ui-ink/30 backdrop-blur-sm"
           />
           <motion.div
             role="dialog"
@@ -491,7 +491,7 @@ export function CrystalSheet({
           >
             {/* The grab handle — a slim crystal ridge */}
             <div className="flex justify-center pt-3 sm:hidden">
-              <span aria-hidden className="h-1.5 w-12 rounded-full bg-[#232136]/15" />
+              <span aria-hidden className="h-1.5 w-12 rounded-full bg-ui-ink/15" />
             </div>
             {children}
           </motion.div>
@@ -518,18 +518,18 @@ export function CrystalSection({
   id?: string;
 }) {
   return (
-    <section id={id} className="relative z-10 scroll-mt-24 py-8 text-[#232136]">
+    <section id={id} className="relative z-10 scroll-mt-24 py-8 text-ui-ink">
       <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
         <div>
           {eyebrow && (
-            <p className="text-[10px] font-semibold uppercase tracking-[0.4em] text-[#8b8aa0]">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.4em] text-ui-faint">
               {eyebrow}
             </p>
           )}
-          <h2 className="mt-1.5 font-display text-2xl font-medium tracking-[-0.015em] text-[#232136]">
+          <h2 className="mt-1.5 font-display text-2xl font-medium tracking-[-0.015em] text-ui-ink">
             {title}
           </h2>
-          {line && <p className="mt-1.5 max-w-xl text-[13.5px] leading-relaxed text-[#5f5e74]">{line}</p>}
+          {line && <p className="mt-1.5 max-w-xl text-[13.5px] leading-relaxed text-ui-soft">{line}</p>}
         </div>
         {action}
       </div>

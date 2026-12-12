@@ -11,11 +11,11 @@
 import { NextResponse } from "next/server";
 import { requireUser } from "@/lib/auth/server";
 import { createMirrorEntry, listMirrorEntries } from "@/lib/mirror";
-import { rateLimit } from "@/lib/auth/rate-limit";
+import { rateLimit, rateLimitHeaders } from "@/lib/auth/rate-limit";
 
 /** Explicitly keep personalized reflection data out of any shared cache. */
-function privateJson(body: unknown, status = 200) {
-  return NextResponse.json(body, { status, headers: { "Cache-Control": "no-store" } });
+function privateJson(body: unknown, status = 200, headers: Record<string, string> = {}) {
+  return NextResponse.json(body, { status, headers: { "Cache-Control": "no-store", ...headers } });
 }
 
 export async function GET() {
@@ -32,7 +32,7 @@ export async function POST(request: Request) {
 
   const limited = await rateLimit(`mirror:${user.id}`, 30, 60_000);
   if (!limited.ok) {
-    return privateJson({ ok: false, error: "Slow down a little." }, 429);
+    return privateJson({ ok: false, error: "Slow down a little." }, 429, rateLimitHeaders(limited));
   }
 
   let body: { body?: unknown; prompt?: unknown; moodId?: unknown };

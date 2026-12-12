@@ -19,16 +19,18 @@ import { randomBytes } from "node:crypto";
 import { db } from "@/lib/db";
 import { adminResetTokens } from "@/lib/db/schema";
 import { getDbAdminCredential } from "@/lib/admin/credentials";
-import { rateLimit, clientKeyFrom } from "@/lib/auth/rate-limit";
+import { rateLimitHeaders, rateLimitRequest } from "@/lib/auth/rate-limit";
 
 export async function POST(request: Request) {
   // Rate limit: 3 requests per hour per IP
-  const clientKey = clientKeyFrom(request);
-  const rateResult = await rateLimit(`admin-reset:${clientKey}`, 3, 60 * 60 * 1000);
+  const rateResult = await rateLimitRequest(request, {
+    namespace: "admin-reset", limit: 3, windowMs: 60 * 60_000,
+    fallbackLimit: 30, fallbackWindowMs: 60 * 60_000,
+  });
   if (!rateResult.ok) {
     return NextResponse.json(
       { ok: false, error: "Too many requests. Please try again later." },
-      { status: 429 }
+      { status: 429, headers: rateLimitHeaders(rateResult) }
     );
   }
 

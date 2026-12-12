@@ -49,10 +49,10 @@ export default function TopBar() {
         <span aria-hidden className="chip-glass h-7 w-7 sm:h-6 sm:w-6">
           <Icon name="search" size={14} strokeWidth={2} />
         </span>
-        <span className="hidden text-[13px] text-[#8b8aa0] sm:inline">
+        <span className="hidden text-[13px] text-[var(--ui-ink-soft)] sm:inline">
           Search worlds, people, ideas, or anything…
         </span>
-        <kbd className="ml-auto hidden shrink-0 rounded-full bg-white/55 px-2.5 py-0.5 text-[10px] font-semibold text-[#7d7697] ring-1 ring-white/70 lg:inline">
+        <kbd className="ml-auto hidden shrink-0 rounded-full bg-[var(--ui-surface)] px-2.5 py-0.5 text-[10px] font-semibold text-[var(--ui-ink-soft)] ring-1 ring-[var(--ui-line)] lg:inline">
           ⌘K
         </kbd>
       </button>

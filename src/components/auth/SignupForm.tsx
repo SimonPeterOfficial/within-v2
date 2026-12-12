@@ -81,15 +81,21 @@ export default function SignupForm() {
     if (nextErrors.name || nextErrors.email || nextErrors.password) return;
 
     setLoading(true);
-    const result = await signUp({ name, email, password });
-    setLoading(false);
+    try {
+      const result = await signUp({ name, email, password });
 
-    if (!result.ok) {
-      setFormError(result.error);
+      if (!result.ok) {
+        setFormError(result.error);
+        requestAnimationFrame(() => errorRef.current?.focus());
+        return;
+      }
+      router.push("/onboarding");
+    } catch {
+      setFormError("Account creation could not be completed. Please try again.");
       requestAnimationFrame(() => errorRef.current?.focus());
-      return;
+    } finally {
+      setLoading(false);
     }
-    router.push("/onboarding");
   };
 
   const handleOAuth = async (provider: string) => {

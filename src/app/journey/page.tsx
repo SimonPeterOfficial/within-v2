@@ -21,7 +21,7 @@ export const metadata: Metadata = {
  */
 export default function JourneyPage() {
   return (
-    <div className="crystal-world relative min-h-screen overflow-hidden text-[#232136]">
+    <div className="crystal-world relative min-h-screen overflow-x-clip text-ui-ink">
       {/* Soft environmental light — same world as /home */}
       <div
         aria-hidden

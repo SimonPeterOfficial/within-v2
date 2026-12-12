@@ -6,6 +6,7 @@ import ThreadObserver from "@/components/universe/ThreadObserver";
 import AuriGuide from "@/components/universe/AuriGuide";
 import WorldScape from "@/components/effects/WorldScape";
 import AmbientLight from "@/components/effects/AmbientLight";
+import CrystalAtmosphere from "@/components/effects/CrystalAtmosphere";
 import AuriContextualPresence from "@/components/auri/AuriContextualPresence";
 
 /** Re-exported so shell consumers can type their nav items in one import. */
@@ -14,8 +15,15 @@ export type { SidebarItem } from "@/components/layout/Sidebar";
 type AppShellProps = {
   items: SidebarItem[];
   children: React.ReactNode;
-  /** "calm" quiets the environment (Sanctuary, Mirror, Messages) */
-  atmosphere?: "world" | "calm";
+  /**
+   * The atmosphere is owned here so a page never paints its own background
+   * on top of the shell's.
+   * - "world" — the painted Crystal World (default rooms)
+   * - "calm"  — the same world, veiled for quiet rooms
+   * - "dusk"  — the obsidian ELYSIAN environment (public landing); the
+   *             painted WorldScape is not mounted at all
+   */
+  atmosphere?: "world" | "calm" | "dusk";
 };
 
 /**
@@ -28,15 +36,26 @@ type AppShellProps = {
  *
  * WorldScape is the hand-built SVG scene; AmbientLight adds living
  * luminance. The world is visible immediately — the interface exists
- * INSIDE it, not on top of it.
+ * INSIDE it, not on top of it. `atmosphere="dusk"` swaps the painted
+ * scene for the obsidian ELYSIAN atmosphere instead of stacking both.
  */
 export default function AppShell({ items, children, atmosphere = "world" }: AppShellProps) {
   const calm = atmosphere === "calm";
+  const dusk = atmosphere === "dusk";
   return (
-    <div className={`${calm ? "crystal-world-calm" : "crystal-world"} relative min-h-screen`}>
-      <WorldScape />
+    <div
+      className={`${calm ? "crystal-world-calm" : "crystal-world"} ${dusk ? "elysian-app" : ""} relative min-h-screen`}
+      data-atmosphere={atmosphere}
+    >
+      {dusk ? (
+        <CrystalAtmosphere />
+      ) : (
+        <>
+          <WorldScape />
+          <AmbientLight />
+        </>
+      )}
       <EnvironmentFade calm={calm} />
-      <AmbientLight />
       <WorldTransition />
       <Sidebar items={items} />
       <BottomNav />

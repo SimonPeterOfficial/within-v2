@@ -128,7 +128,7 @@ export default function ForYouShelf() {
           className="crystal-elevated crystal-edge depth-low rounded-3xl p-5"
         >
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="mr-2 flex items-center gap-2 text-[15px] font-semibold text-[#232136]">
+            <span className="mr-2 flex items-center gap-2 text-[15px] font-semibold text-ui-ink">
               <Icon name="library" size={16} className="text-[#7c6ce0]" />
               For You
             </span>
@@ -143,7 +143,7 @@ export default function ForYouShelf() {
                   className={`rounded-full px-3.5 py-1.5 text-[12px] font-medium transition ${
                     active
                       ? "text-white ring-1 ring-[rgba(var(--mood-rgb),0.35)]"
-                      : "text-[#6f6e88] hover:bg-white/50 hover:text-[#232136]"
+                      : "text-[#6f6e88] hover:bg-white/50 hover:text-ui-ink"
                   }`}
                   style={
                     active
@@ -187,10 +187,10 @@ export default function ForYouShelf() {
           className="crystal-elevated crystal-edge depth-low rounded-3xl p-5"
         >
           <div className="flex items-center justify-between">
-            <p className="text-[15px] font-semibold text-[#232136]">Your Spaces</p>
+            <p className="text-[15px] font-semibold text-ui-ink">Your Spaces</p>
             <Link
               href="/communities"
-              className="flex items-center gap-1 text-[12px] text-[#6f6e88] transition hover:text-[#232136]"
+              className="flex items-center gap-1 text-[12px] text-[#6f6e88] transition hover:text-ui-ink"
             >
               View all
               <Icon name="chevronRight" size={12} />
@@ -214,7 +214,7 @@ export default function ForYouShelf() {
                 <span className="w-full truncate text-center text-[10.5px] font-medium text-[#44435e]">
                   {community.name}
                 </span>
-                <span className="text-[9.5px] text-[#8b8aa0]">Community</span>
+                <span className="text-[9.5px] text-ui-faint">Community</span>
               </Link>
             ))}
           </div>

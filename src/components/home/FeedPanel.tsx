@@ -124,10 +124,10 @@ export default function FeedPanel({ entries, error }: FeedPanelProps) {
   return (
     <section
       aria-label="For you"
-      className="crystal-elevated crystal-edge depth-medium crystal-sheen relative overflow-hidden rounded-[26px]"
+      className="relative overflow-hidden rounded-[26px] border border-[var(--ely-border-subtle)] bg-[linear-gradient(180deg,rgba(246,240,229,0.05),rgba(246,240,229,0.02))] shadow-[0_20px_60px_rgba(0,0,0,0.22)] backdrop-blur-md"
     >
       {/* Header + tabs */}
-      <div className="flex items-center justify-between gap-3 border-b border-white/50 px-5 pt-4">
+      <div className="flex items-center justify-between gap-3 border-b border-[var(--ely-border-subtle)] px-5 pt-4">
         <div className="flex items-center gap-1.5" role="tablist" aria-label="Feed lens">
           {(["For You", "Following", "Trending"] as FeedTab[]).map((t) => {
             const active = tab === t;
@@ -139,7 +139,7 @@ export default function FeedPanel({ entries, error }: FeedPanelProps) {
                 aria-selected={active}
                 onClick={() => setTab(t)}
                 className={`crystal-focus relative rounded-lg px-3.5 py-2.5 text-[13px] font-medium transition-colors ${
-                  active ? "text-[#2c2a48]" : "text-[#8b8aa0] hover:text-[#44435e]"
+                  active ? "text-[var(--ely-text-primary)]" : "text-[var(--ely-text-muted)] hover:text-[var(--ely-text-secondary)]"
                 }`}
               >
                 {active && (
@@ -230,7 +230,7 @@ export default function FeedPanel({ entries, error }: FeedPanelProps) {
                 >
                   <Link
                     href={entry.href.startsWith("#") ? "/explore" : entry.href}
-                    className="group flex items-center gap-3 rounded-[18px] bg-white/45 p-2.5 ring-1 ring-white/60 transition hover:bg-white/75"
+                    className="group flex items-center gap-3 rounded-[18px] border border-[var(--ely-border-subtle)] bg-[rgba(246,240,229,0.03)] p-2.5 transition hover:bg-[rgba(246,240,229,0.06)] hover:border-[var(--ely-border)]"
                   >
                     <span
                       aria-hidden
@@ -239,14 +239,14 @@ export default function FeedPanel({ entries, error }: FeedPanelProps) {
                       {entry.emoji}
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate text-[13px] font-semibold text-[#2c2a48]">
+                      <span className="block truncate text-[13px] font-semibold text-[var(--ely-text-primary)]">
                         {entry.title}
                       </span>
-                      <span className="block truncate text-[11px] text-[#8b8aa0]">
+                      <span className="block truncate text-[11px] text-[var(--ely-text-muted)]">
                         {entry.category} · {entry.meta}
                       </span>
                     </span>
-                    <span className="mr-1 flex shrink-0 items-center gap-1 rounded-full bg-white/60 p-2 text-[#5b4bc4] ring-1 ring-white/70 transition group-hover:bg-white">
+                    <span className="mr-1 flex shrink-0 items-center gap-1 rounded-full bg-[rgba(246,240,229,0.04)] p-2 text-[var(--ely-accent-lilac)] ring-1 ring-[var(--ely-border-subtle)] transition group-hover:bg-[rgba(246,240,229,0.08)]">
                       <Icon name="forward" size={12} />
                     </span>
                   </Link>
@@ -255,7 +255,7 @@ export default function FeedPanel({ entries, error }: FeedPanelProps) {
               <li>
                 <Link
                   href="/explore"
-                  className="crystal-focus mt-1 block rounded-[18px] px-3 py-2.5 text-center text-[12px] font-semibold text-[#5b4bc4] transition hover:bg-white/50"
+                  className="crystal-focus mt-1 block rounded-[18px] px-3 py-2.5 text-center text-[12px] font-semibold text-[var(--ely-text-secondary)] transition hover:bg-[rgba(246,240,229,0.05)] hover:text-[var(--ely-text-primary)]"
                 >
                   Open the full feed
                 </Link>

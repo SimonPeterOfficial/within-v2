@@ -40,8 +40,8 @@ export default function FilterBar({ active, onChange, counts, className = "" }: 
             aria-selected={isActive}
             onClick={() => onChange(filter)}
             className={clsx(
-              "relative shrink-0 rounded-full px-4 py-2 text-sm font-medium transition-colors duration-300 outline-none focus-visible:ring-2 focus-visible:ring-[rgba(var(--mood-rgb),0.6)]",
-              isActive ? "text-white" : "text-gray-400 hover:text-white"
+              "relative shrink-0 rounded-full px-4 py-2 text-sm font-medium transition-colors duration-300 outline-none focus-visible:ring-2 focus-visible:ring-[var(--ely-focus-ring)]",
+              isActive ? "text-[var(--ely-text-primary)]" : "text-[var(--ely-text-muted)] hover:text-[var(--ely-text-primary)]"
             )}
           >
             {isActive && (
@@ -49,13 +49,13 @@ export default function FilterBar({ active, onChange, counts, className = "" }: 
                 layoutId="filter-pill"
                 aria-hidden
                 transition={prefersReducedMotion ? { duration: 0 } : { type: "spring", stiffness: 380, damping: 30 }}
-                className="absolute inset-0 rounded-full border border-[rgba(var(--mood-rgb),0.45)] bg-[rgba(var(--mood-rgb),0.16)] shadow-[0_0_16px_rgba(var(--mood-rgb),0.2)]"
+                className="absolute inset-0 rounded-full border border-[rgba(167,139,250,0.28)] bg-[rgba(139,92,246,0.14)] shadow-[0_0_18px_rgba(139,92,246,0.12)]"
               />
             )}
             <span className="relative flex items-center gap-1.5">
               {filter}
               {counts?.[filter] !== undefined && (
-                <span className={clsx("text-[10px]", isActive ? "text-white/70" : "text-gray-600")}>
+                <span className={clsx("text-[10px]", isActive ? "text-[var(--ely-text-secondary)]" : "text-[var(--ely-text-muted)]")}>
                   {counts[filter]}
                 </span>
               )}

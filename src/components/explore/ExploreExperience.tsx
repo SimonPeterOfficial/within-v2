@@ -17,7 +17,7 @@ import {
 } from "@/lib/explore";
 import { getThread, getAnotherDoor, type ThreadConnection } from "@/lib/explore/thread";
 import { fireRipple } from "@/lib/ripple";
-import WorldEnvironment from "@/components/within/crystal/WorldEnvironment";
+import CrystalAtmosphere from "@/components/effects/CrystalAtmosphere";
 import StarField from "@/components/sanctuary/StarField";
 import Button from "@/components/ui/Button";
 import Icon from "@/components/ui/Icon";
@@ -62,7 +62,7 @@ function DiscoveryCard({
         <GlowTrailCard className="crystal-soft crystal-edge depth-medium crystal-press rounded-3xl p-5">
           <span
             aria-hidden
-            className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/[0.05] to-transparent"
+            className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[rgba(246,240,229,0.16)] to-transparent"
           />
 
           {item.cover && (
@@ -74,15 +74,15 @@ function DiscoveryCard({
           )}
 
           <div className="mb-2 flex items-center gap-2">
-            <span className="rounded-full bg-white/[0.06] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-gray-400">
+            <span className="rounded-full bg-[rgba(246,240,229,0.06)] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[var(--ely-text-muted)]">
               {item.type}
             </span>
             <span className={`rounded-full px-2 py-0.5 text-[10px] font-medium ${
               item.serendipity === "relevant"
-                ? "bg-emerald-500/10 text-emerald-400/70"
+                ? "bg-[rgba(167,139,250,0.12)] text-[var(--ely-accent-lilac)]"
                 : item.serendipity === "adjacent"
-                ? "bg-blue-500/10 text-blue-400/70"
-                : "bg-purple-500/10 text-purple-400/70"
+                ? "bg-[rgba(96,165,250,0.10)] text-[rgba(147,197,253,0.9)]"
+                : "bg-[rgba(216,180,254,0.10)] text-[rgba(216,180,254,0.9)]"
             }`}>
               {item.serendipity === "relevant" ? "For you" : item.serendipity === "adjacent" ? "Nearby" : "Surprise"}
             </span>
@@ -91,13 +91,13 @@ function DiscoveryCard({
           <h3 className="font-display text-lg font-medium leading-tight tracking-[-0.01em] text-white/90 group-hover:text-white">
             {item.title}
           </h3>
-          <p className="mt-1.5 text-[13px] leading-relaxed text-gray-400/65 line-clamp-2">
+          <p className="mt-1.5 text-[13px] leading-relaxed text-[var(--ely-text-secondary)] line-clamp-2">
             {item.description}
           </p>
-          <p className="mt-3 text-[11px] font-medium text-emerald-400/50">
+          <p className="mt-3 text-[11px] font-medium text-[var(--ely-accent-lilac)]/80">
             {reasonLabel(item.reason)}
           </p>
-          <div className="mt-3 flex items-center gap-1.5 text-[12px] text-gray-500 group-hover:text-gray-300 transition-colors">
+          <div className="mt-3 flex items-center gap-1.5 text-[12px] text-[var(--ely-text-muted)] group-hover:text-[var(--ely-text-primary)] transition-colors">
             <span>Explore</span>
             <Icon name="forward" size={10} />
           </div>
@@ -110,9 +110,9 @@ function DiscoveryCard({
           <button
             type="button"
             onClick={(e) => { e.stopPropagation(); setShowThread(!showThread); }}
-            className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-[11px] text-gray-500/50 transition-colors hover:bg-white/[0.02] hover:text-gray-400/60"
+            className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-[11px] text-[var(--ely-text-muted)] transition-colors hover:bg-[rgba(246,240,229,0.04)] hover:text-[var(--ely-text-secondary)]"
           >
-            <span className="text-emerald-400/40">🧵</span>
+            <span className="text-[var(--ely-accent-lilac)]/70">🧵</span>
             <span>{showThread ? "Hide thread" : "Follow the thread"}</span>
             <Icon name={showThread ? "refresh" : "forward"} size={8} />
           </button>
@@ -145,13 +145,13 @@ function ThreadLinkMini({ connection }: { connection: ThreadConnection }) {
   return (
     <a
       href={connection.destination}
-      className="flex items-center gap-2 rounded-lg px-3 py-1.5 text-[11px] text-gray-500/60 transition-colors hover:bg-white/[0.02] hover:text-gray-300/70"
+      className="flex items-center gap-2 rounded-lg px-3 py-1.5 text-[11px] text-[var(--ely-text-muted)] transition-colors hover:bg-[rgba(246,240,229,0.04)] hover:text-[var(--ely-text-secondary)]"
     >
       {connection.cover && (
         <span className="text-sm">{connection.cover.emoji}</span>
       )}
       <span className="truncate">{connection.label}</span>
-      <span className="ml-auto text-[10px] text-gray-600/40">{connection.reason}</span>
+      <span className="ml-auto text-[10px] text-[var(--ely-text-muted)]">{connection.reason}</span>
     </a>
   );
 }
@@ -218,7 +218,7 @@ function TakeMeSomewhere({ onDiscover }: { onDiscover: (result: ExploreResult) =
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -4 }}
-            className="mt-3 text-[13px] italic text-white/50"
+            className="mt-3 text-[13px] italic text-[var(--ely-text-muted)]"
           >
             {whisper}
           </motion.p>
@@ -340,8 +340,8 @@ export default function ExploreExperience() {
   }, []);
 
   return (
-    <div className="crystal-world relative min-h-screen overflow-hidden text-[#232136]">
-      <WorldEnvironment variant="world" />
+    <div className="crystal-world elysian-app relative min-h-screen overflow-x-clip text-[var(--ely-text-primary)]" data-atmosphere="dusk">
+      <CrystalAtmosphere />
 
       <div
         aria-hidden
@@ -360,14 +360,14 @@ export default function ExploreExperience() {
             <StarField count={20} seed={42} />
           </motion.div>
 
-          <motion.p variants={blurUp} className="text-[11px] font-semibold uppercase tracking-[0.5em] text-emerald-400/45">
+          <motion.p variants={blurUp} className="text-[11px] font-semibold uppercase tracking-[0.5em] text-[rgba(167,139,250,0.78)]">
             WithIn
           </motion.p>
           <motion.h1 variants={blurUp} className="mt-5 font-display text-4xl font-medium leading-[1.04] tracking-[-0.02em] md:text-5xl">
             Where do you want to{" "}
             <GradientText className="italic">go</GradientText>?
           </motion.h1>
-          <motion.p variants={blurUp} className="mt-4 text-[15px] leading-relaxed text-gray-400/60">
+          <motion.p variants={blurUp} className="mt-4 text-[15px] leading-relaxed text-[var(--ely-text-secondary)]">
             There&apos;s no end here. Only doors.
           </motion.p>
         </motion.div>
@@ -404,17 +404,17 @@ export default function ExploreExperience() {
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0 }}
-                className="flex items-center gap-3 rounded-xl border border-white/[0.06] bg-white/[0.02] p-4"
+                className="flex items-center gap-3 rounded-xl border border-[var(--ely-border-subtle)] bg-[rgba(246,240,229,0.03)] p-4"
               >
                 <div className="relative">
-                  <div className="absolute inset-0 rounded-full bg-[rgba(var(--mood-rgb),0.15)] blur-xl" />
-                  <div className="relative flex h-10 w-10 items-center justify-center rounded-full border border-white/[0.08] bg-white/[0.04]">
+                  <div className="absolute inset-0 rounded-full bg-[rgba(139,92,246,0.18)] blur-xl" />
+                  <div className="relative flex h-10 w-10 items-center justify-center rounded-full border border-[var(--ely-border-subtle)] bg-[rgba(246,240,229,0.04)]">
                     <span className="text-lg">🚪</span>
                   </div>
                 </div>
                 <div className="flex-1 min-w-0">
                   <p className="text-[12px] font-medium text-white/70">Another door</p>
-                  <p className="text-[11px] text-gray-500/50 truncate">{anotherDoor.reason}</p>
+                  <p className="text-[11px] text-[var(--ely-text-muted)] truncate">{anotherDoor.reason}</p>
                 </div>
                 <a
                   href={anotherDoor.destination}
@@ -431,7 +431,7 @@ export default function ExploreExperience() {
                     });
                     setAnotherDoor(null);
                   }}
-                  className="shrink-0 rounded-full border border-white/[0.08] bg-white/[0.03] px-3 py-1.5 text-[11px] font-medium text-gray-400 transition-all duration-300 hover:border-white/[0.15] hover:bg-white/[0.06] hover:text-white"
+                  className="shrink-0 rounded-full border border-[var(--ely-border-subtle)] bg-[rgba(246,240,229,0.04)] px-3 py-1.5 text-[11px] font-medium text-[var(--ely-text-secondary)] transition-all duration-300 hover:border-[var(--ely-border)] hover:bg-[rgba(246,240,229,0.07)] hover:text-[var(--ely-text-primary)]"
                 >
                   Go →
                 </a>
@@ -465,13 +465,13 @@ export default function ExploreExperience() {
               animate={{ opacity: 1 }}
               className="py-20 text-center"
             >
-              <p className="text-[13px] text-gray-500/50">
+              <p className="text-[13px] text-[var(--ely-text-muted)]">
                 Nothing here yet. Try a different path.
               </p>
               <button
                 type="button"
                 onClick={() => setActiveFilters([])}
-                className="mt-3 text-[12px] text-emerald-400/50 hover:text-emerald-300/70 transition-colors"
+                className="mt-3 text-[12px] text-[var(--ely-accent-lilac)]/80 hover:text-[var(--ely-accent-lilac)] transition-colors"
               >
                 Show everything
               </button>
@@ -485,7 +485,7 @@ export default function ExploreExperience() {
             <motion.div
               animate={{ opacity: [0.3, 0.7, 0.3] }}
               transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-              className="text-[13px] text-gray-500/50"
+              className="text-[13px] text-[var(--ely-text-muted)]"
             >
               There&apos;s more…
             </motion.div>
@@ -495,7 +495,7 @@ export default function ExploreExperience() {
         {/* End cap */}
         {!hasMore && (
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-16 text-center">
-            <p className="text-[13px] italic text-gray-500/40">
+            <p className="text-[13px] italic text-[var(--ely-text-muted)]">
               You&apos;ve wandered far. Take a breath.
             </p>
             {/* Hidden door — appears at the end of exploration */}

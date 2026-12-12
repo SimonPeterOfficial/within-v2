@@ -8,7 +8,7 @@
 
 import { NextResponse } from "next/server";
 import { requireUser } from "@/lib/auth/server";
-import { rateLimit } from "@/lib/auth/rate-limit";
+import { rateLimit, rateLimitResponse } from "@/lib/auth/rate-limit";
 import {
   acceptFriendRequest,
   blockUser,
@@ -44,9 +44,8 @@ export async function POST(request: Request) {
 
   // Abuse-sensitive: 20 social mutations per minute.
   const limited = await rateLimit(`social:${user.id}`, 20, 60_000);
-  if (!limited.ok) {
-    return NextResponse.json({ ok: false, error: "Slow down a little." }, { status: 429 });
-  }
+  const limitedResponse = rateLimitResponse(limited, "Slow down a little.");
+  if (limitedResponse) return limitedResponse;
 
   let body: { action?: unknown; userId?: unknown; friendshipId?: unknown };
   try {

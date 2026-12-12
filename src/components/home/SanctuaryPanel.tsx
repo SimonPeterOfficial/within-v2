@@ -42,7 +42,7 @@ export default function SanctuaryPanel() {
   return (
     <section
       aria-label="Sanctuary"
-      className="crystal-elevated crystal-edge depth-medium crystal-sheen relative overflow-hidden rounded-[26px] p-5"
+      className="relative overflow-hidden rounded-[26px] border border-[var(--ely-border-subtle)] bg-[linear-gradient(180deg,rgba(246,240,229,0.05),rgba(246,240,229,0.022))] p-5 shadow-[0_18px_50px_rgba(0,0,0,0.2)] backdrop-blur-md"
     >
       {/* The garden light — sanctuary's own soft green through glass */}
       <div
@@ -50,13 +50,13 @@ export default function SanctuaryPanel() {
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse 70% 45% at 80% 0%, rgba(180,220,190,0.35), transparent 65%)",
+            "radial-gradient(ellipse 70% 45% at 80% 0%, rgba(167,139,250,0.16), transparent 65%), radial-gradient(ellipse 40% 35% at 20% 100%, rgba(216,199,161,0.07), transparent 70%)",
         }}
       />
 
       <div className="relative">
-        <h2 className="font-display text-[17px] font-medium text-[#2c2a48]">Sanctuary</h2>
-        <p className="mt-0.5 text-[12px] text-[#6f6e88]">A space for your inner world.</p>
+        <h2 className="font-display text-[17px] font-medium text-[var(--ely-text-primary)]">Sanctuary</h2>
+        <p className="mt-0.5 text-[12px] text-[var(--ely-text-muted)]">A space for your inner world.</p>
 
         <motion.ul
           variants={staggerContainer(0.06, 0.05)}
@@ -72,7 +72,7 @@ export default function SanctuaryPanel() {
                   className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ring-1 transition ${
                     room.accent
                       ? "text-white ring-white/40"
-                      : "bg-white/55 text-[#5b5f9e] ring-white/70 group-hover:bg-white/85"
+                      : "bg-[rgba(246,240,229,0.05)] text-[var(--ely-text-secondary)] ring-[var(--ely-border-subtle)] group-hover:bg-[rgba(246,240,229,0.09)] group-hover:text-[var(--ely-text-primary)]"
                   }`}
                   style={
                     room.accent
@@ -87,15 +87,15 @@ export default function SanctuaryPanel() {
                   <Icon name={room.icon} size={15} strokeWidth={1.8} />
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-[13px] font-semibold text-[#2c2a48]">
+                  <span className="block truncate text-[13px] font-semibold text-[var(--ely-text-primary)]">
                     {room.title}
                   </span>
-                  <span className="block truncate text-[11px] text-[#8b8aa0]">{room.sub}</span>
+                  <span className="block truncate text-[11px] text-[var(--ely-text-muted)]">{room.sub}</span>
                 </span>
                 <Icon
                   name="chevronRight"
                   size={13}
-                  className="shrink-0 text-[#8b8aa0] transition-transform group-hover:translate-x-0.5"
+                  className="shrink-0 text-[var(--ely-text-muted)] transition-transform group-hover:translate-x-0.5 group-hover:text-[var(--ely-text-secondary)]"
                 />
               </>
             );
@@ -106,14 +106,14 @@ export default function SanctuaryPanel() {
                   <button
                     type="button"
                     onClick={openAuri}
-                    className="group flex w-full items-center gap-3 rounded-[18px] bg-white/45 px-3 py-2.5 text-left ring-1 ring-white/60 transition hover:bg-white/75"
+                    className="group flex w-full items-center gap-3 rounded-[18px] border border-[var(--ely-border-subtle)] bg-[rgba(246,240,229,0.03)] px-3 py-2.5 text-left transition hover:bg-[rgba(246,240,229,0.06)] hover:border-[var(--ely-border)]"
                   >
                     {inner}
                   </button>
                 ) : (
                   <Link
                     href={room.href}
-                    className="group flex items-center gap-3 rounded-[18px] bg-white/45 px-3 py-2.5 ring-1 ring-white/60 transition hover:bg-white/75"
+                    className="group flex items-center gap-3 rounded-[18px] border border-[var(--ely-border-subtle)] bg-[rgba(246,240,229,0.03)] px-3 py-2.5 transition hover:bg-[rgba(246,240,229,0.06)] hover:border-[var(--ely-border)]"
                   >
                     {inner}
                   </Link>

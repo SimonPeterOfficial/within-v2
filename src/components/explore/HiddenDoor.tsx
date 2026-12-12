@@ -219,7 +219,7 @@ export default function HiddenDoor({
             <motion.span
               initial={{ opacity: 0, scale: 0.5 }}
               animate={{ opacity: 0.15, scale: 1.5 }}
-              className="pointer-events-none absolute inset-0 rounded-full bg-[radial-gradient(circle,rgba(var(--mood-rgb),0.3),transparent_70%)]"
+              className="pointer-events-none absolute inset-0 rounded-full bg-[radial-gradient(circle,rgba(167,139,250,0.28),transparent_72%)]"
             />
           )}
         </motion.button>
@@ -232,7 +232,7 @@ export default function HiddenDoor({
             initial={{ opacity: 0, y: 4 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -4 }}
-            className="pointer-events-none absolute -bottom-6 whitespace-nowrap text-[9px] italic text-gray-500/30"
+            className="pointer-events-none absolute -bottom-6 whitespace-nowrap text-[9px] italic text-[var(--ely-text-muted)]/70"
           >
             {label}
           </motion.span>

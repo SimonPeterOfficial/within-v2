@@ -4,14 +4,12 @@
  * Verifies domain event creation, outbox persistence, event processing,
  * idempotent notification handling, and transactional publish behavior.
  *
- * Runs against the real configured database (DATABASE_URL). Every test is
+ * Runs against the explicitly configured test database (TEST_DATABASE_URL). Every test is
  * self-contained: it creates its own fixture rows, asserts, and deletes
  * them, so nothing is left behind.
  */
 
-import dotenv from "dotenv";
-dotenv.config({ path: ".env.local", override: true });
-
+import "../__tests__/test-database";
 import assert from "node:assert";
 import { describe, test } from "node:test";
 import { eq, and } from "drizzle-orm";
@@ -23,7 +21,7 @@ import { db, users, profiles, content, follows, notifications, outboxEvents } fr
 import { hashPassword } from "@/lib/auth/password";
 import { recordEvent, fetchPendingEvents, processBatch } from "@/lib/events/outbox";
 
-const TEST_PREFIX = "test-nexus-";
+const TEST_PREFIX = `test-nexus-${Date.now()}-${Math.random().toString(36).slice(2, 8)}-`;
 
 async function createUserWithProfile(name: string, role: "user" | "creator" | "admin" | "moderator" | "super_admin" = "user") {
   const { hash, salt } = await hashPassword("test-password");

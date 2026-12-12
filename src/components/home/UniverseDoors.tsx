@@ -167,7 +167,7 @@ export default function UniverseDoors() {
                   <Icon name={door.icon} size={14} className="text-[#5b5f9e]" strokeWidth={1.9} />
                   <span className="text-[13px] font-semibold text-[#2c2a48]">{door.name}</span>
                 </div>
-                <p className="mt-0.5 text-[10.5px] leading-snug text-[#5f5e74]">{door.line}</p>
+                <p className="mt-0.5 text-[10.5px] leading-snug text-ui-soft">{door.line}</p>
                 <p className="mt-1.5 flex items-center gap-1 text-[11px] font-semibold text-[#5b4bc4]">
                   {door.action}
                   <Icon

@@ -12,7 +12,12 @@ type GlassTone =
   | "deep-glass"
   | "iridescent-glass"
   | "soft-glass"
-  | "crystal-focus";
+  | "crystal-focus"
+  // ELYSIAN semantic aliases (preferred for new work)
+  | "clear"
+  | "soft-glass-surface"
+  | "deep"
+  | "focus";
 
 export type GlassCardProps = {
   children: React.ReactNode;
@@ -44,7 +49,12 @@ const tones: Record<GlassTone, string> = {
   "deep-glass": "material-deep-glass",
   "iridescent-glass": "material-iridescent-glass",
   "soft-glass": "material-soft-glass",
-  "crystal-focus": "material-crystal-focus"
+  "crystal-focus": "material-crystal-focus",
+  // Semantic ELYSIAN names map to the same material vocabulary.
+  clear: "material-crystal-clear",
+  "soft-glass-surface": "material-soft-glass",
+  deep: "material-deep-glass",
+  focus: "material-crystal-focus"
 };
 
 /**

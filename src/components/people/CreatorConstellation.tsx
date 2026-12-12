@@ -36,7 +36,7 @@ function RelationRow({
   if (items.length === 0) return null;
   return (
     <div>
-      <p className="text-[10px] font-semibold uppercase tracking-[0.35em] text-[#8b8aa0]">{label}</p>
+      <p className="text-[10px] font-semibold uppercase tracking-[0.35em] text-ui-faint">{label}</p>
       <ul className="mt-2.5 flex flex-col gap-2">
         {items.map(({ other }) => (
           <li key={other.id}>
@@ -48,8 +48,8 @@ function RelationRow({
                 <span aria-hidden>{other.emoji}</span>
               </span>
               <span className="min-w-0">
-                <span className="block truncate text-[12.5px] font-semibold text-[#232136]">{other.title}</span>
-                <span className="block truncate text-[10.5px] text-[#8b8aa0]">{other.subtitle}</span>
+                <span className="block truncate text-[12.5px] font-semibold text-ui-ink">{other.title}</span>
+                <span className="block truncate text-[10.5px] text-ui-faint">{other.subtitle}</span>
               </span>
               <Icon
                 name="forward"
@@ -90,7 +90,7 @@ export default function CreatorConstellation({ creatorId, creatorName }: { creat
     >
       <CrystalSurface level="soft" depth="medium" sheen className="p-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.4em] text-[#8b8aa0]">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.4em] text-ui-faint">
             The constellation around {creatorName.split(" ")[0]}
           </p>
           <Link
@@ -110,7 +110,7 @@ export default function CreatorConstellation({ creatorId, creatorName }: { creat
         {/* Common ground — honest discovery, from the visitor's own signals */}
         {nearby.length > 0 && (
           <div className="mt-6 border-t border-white/60 pt-5">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.35em] text-[#8b8aa0]">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.35em] text-ui-faint">
               Near where you&apos;ve been exploring
             </p>
             <ul className="mt-2.5 flex flex-wrap gap-2">
@@ -127,7 +127,7 @@ export default function CreatorConstellation({ creatorId, creatorName }: { creat
                 </li>
               ))}
             </ul>
-            <p className="mt-2 text-[10.5px] text-[#8b8aa0]">
+            <p className="mt-2 text-[10.5px] text-ui-faint">
               Based on what you explored on this device — nothing is sent anywhere.
             </p>
           </div>

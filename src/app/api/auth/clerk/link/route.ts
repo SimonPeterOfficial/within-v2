@@ -20,7 +20,8 @@ import { eq } from "drizzle-orm";
 import { db, users } from "@/lib/db";
 import { verifyPassword } from "@/lib/auth/password";
 import { linkClerkToLocalUser } from "@/lib/auth/clerk";
-import { rateLimit, clientKeyFrom } from "@/lib/auth/rate-limit";
+import { rateLimitRequest, rateLimitResponse } from "@/lib/auth/rate-limit";
+import { readBoundedJson } from "@/lib/auth/request-body";
 
 export const dynamic = "force-dynamic";
 
@@ -35,21 +36,31 @@ export async function POST(request: Request) {
   }
 
   // ── 2. Rate limit ──────────────────────────────────────────────────
-  const limited = await rateLimit(`clerk-link:${clientKeyFrom(request)}`, 10, 60_000);
-  if (!limited.ok) {
-    return NextResponse.json(
-      { ok: false, error: `Too many attempts. Try again in ${limited.retryAfterSeconds}s.` },
-      { status: 429 },
-    );
-  }
+  const limited = await rateLimitRequest(request, {
+    namespace: "clerk-link",
+    limit: 10,
+    windowMs: 60_000,
+    fallbackLimit: 60,
+    fallbackWindowMs: 15 * 60_000,
+    identity: clerkUserId,
+    identityLimit: 10,
+    identityWindowMs: 15 * 60_000,
+  });
+  const limitedResponse = rateLimitResponse(limited, "Too many attempts. Please try again later.");
+  if (limitedResponse) return limitedResponse;
 
   // ── 3. Parse input ─────────────────────────────────────────────────
-  let body: { email?: unknown; password?: unknown };
-  try {
-    body = await request.json();
-  } catch {
+  const parsed = await readBoundedJson(request, 8 * 1024);
+  if (!parsed.ok) {
+    if (parsed.reason === "too_large") {
+      return NextResponse.json({ ok: false, error: "Request body is too large." }, { status: 413 });
+    }
     return NextResponse.json({ ok: false, error: "Invalid request." }, { status: 400 });
   }
+  if (typeof parsed.value !== "object" || parsed.value === null || Array.isArray(parsed.value)) {
+    return NextResponse.json({ ok: false, error: "Invalid request." }, { status: 400 });
+  }
+  const body = parsed.value as { email?: unknown; password?: unknown };
 
   const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
   const password = typeof body.password === "string" ? body.password : "";
@@ -65,8 +76,8 @@ export async function POST(request: Request) {
   const user = rows[0];
   if (!user) {
     return NextResponse.json(
-      { ok: false, error: "No account found with this email address." },
-      { status: 404 },
+      { ok: false, error: "Invalid account credentials." },
+      { status: 401 },
     );
   }
 
@@ -74,15 +85,15 @@ export async function POST(request: Request) {
   // Clerk users have no legacy passwordHash — they can't use this flow.
   if (!user.passwordHash || !user.passwordSalt) {
     return NextResponse.json(
-      { ok: false, error: "This account does not have a legacy password set." },
-      { status: 400 },
+      { ok: false, error: "Invalid account credentials." },
+      { status: 401 },
     );
   }
 
   const valid = await verifyPassword(password, user.passwordSalt, user.passwordHash);
   if (!valid) {
     return NextResponse.json(
-      { ok: false, error: "Incorrect password." },
+      { ok: false, error: "Invalid account credentials." },
       { status: 401 },
     );
   }
@@ -90,8 +101,8 @@ export async function POST(request: Request) {
   // ── 6. Ensure account is active ────────────────────────────────────
   if (user.status !== "active") {
     return NextResponse.json(
-      { ok: false, error: "This account is not active. Contact support for help." },
-      { status: 403 },
+      { ok: false, error: "Invalid account credentials." },
+      { status: 401 },
     );
   }
 

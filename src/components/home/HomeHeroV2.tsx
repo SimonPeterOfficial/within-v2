@@ -372,8 +372,8 @@ function HeroWeatherCard() {
       <div className="flex items-start justify-between">
         <div>
           <p className="font-display text-[26px] font-medium leading-none text-[#2c2a48]">23°C</p>
-          <p className="mt-1 text-[11px] font-medium text-[#5f5e74]">Partly Cloudy</p>
-          <p className="mt-1.5 flex items-center gap-1 text-[11px] text-[#5f5e74]">
+          <p className="mt-1 text-[11px] font-medium text-ui-soft">Partly Cloudy</p>
+          <p className="mt-1.5 flex items-center gap-1 text-[11px] text-ui-soft">
             <span aria-hidden>📍</span> Moonlight Bay
           </p>
         </div>
@@ -394,7 +394,7 @@ function HeroWeatherCard() {
             <p className="text-[9.5px] font-semibold text-[#44435e]">{day.day}</p>
             <p aria-hidden className="text-[13px]">{day.glyph}</p>
             <p className="text-[10px] font-semibold tabular-nums text-[#2c2a48]">{day.hi}°</p>
-            <p className="text-[9px] tabular-nums text-[#8b8aa0]">{day.lo}°</p>
+            <p className="text-[9px] tabular-nums text-ui-faint">{day.lo}°</p>
           </div>
         ))}
       </div>

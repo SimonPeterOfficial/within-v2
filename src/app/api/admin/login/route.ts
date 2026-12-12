@@ -17,25 +17,37 @@ import {
   createAdminSession,
   validateAdminAuthConfig,
 } from "@/lib/admin/auth";
-import { rateLimit, clientKeyFrom } from "@/lib/auth/rate-limit";
+import { rateLimitHeaders, rateLimitRequest } from "@/lib/auth/rate-limit";
+import { readBoundedJson } from "@/lib/auth/request-body";
 
 export async function POST(request: Request) {
   // Fail closed if admin auth is not configured.
   validateAdminAuthConfig();
 
   // Rate limit: 5 attempts per 15 minutes per IP
-  const clientKey = clientKeyFrom(request);
-  const rateResult = await rateLimit(`admin-login:${clientKey}`, 5, 15 * 60 * 1000);
+  const rateResult = await rateLimitRequest(request, {
+    namespace: "admin-login", limit: 5, windowMs: 15 * 60_000,
+    fallbackLimit: 30, fallbackWindowMs: 15 * 60_000,
+  });
   if (!rateResult.ok) {
     return NextResponse.json(
       { ok: false, error: "Too many attempts. Please try again later." },
-      { status: 429 }
+      { status: 429, headers: rateLimitHeaders(rateResult) }
     );
   }
 
   try {
-    const body = await request.json();
-    const { password } = body as { password?: string };
+    const parsed = await readBoundedJson(request, 8 * 1024);
+    if (!parsed.ok) {
+      return NextResponse.json(
+        { ok: false, error: parsed.reason === "too_large" ? "Request body is too large." : "Invalid request." },
+        { status: parsed.reason === "too_large" ? 413 : 400 },
+      );
+    }
+    if (typeof parsed.value !== "object" || parsed.value === null || Array.isArray(parsed.value)) {
+      return NextResponse.json({ ok: false, error: "Invalid request." }, { status: 400 });
+    }
+    const { password } = parsed.value as { password?: string };
 
     if (!password || typeof password !== "string") {
       return NextResponse.json(

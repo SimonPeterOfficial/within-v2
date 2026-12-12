@@ -14,7 +14,7 @@ import {
   getContentLinksForContent,
   type ContentLinkType,
 } from "@/lib/content-links";
-import { rateLimit } from "@/lib/auth/rate-limit";
+import { rateLimit, rateLimitResponse } from "@/lib/auth/rate-limit";
 
 const LINK_TYPES: ContentLinkType[] = ["responds-to", "inspired-by", "contradicts", "references"];
 
@@ -23,9 +23,8 @@ export async function POST(request: Request) {
   if (!user) return NextResponse.json({ ok: false, error: "Sign in required." }, { status: 401 });
 
   const limited = await rateLimit(`content-links:${user.id}`, 60, 60_000);
-  if (!limited.ok) {
-    return NextResponse.json({ ok: false, error: "Slow down a little." }, { status: 429 });
-  }
+  const limitedResponse = rateLimitResponse(limited, "Slow down a little.");
+  if (limitedResponse) return limitedResponse;
 
   let body: {
     sourceContentId?: unknown;

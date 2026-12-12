@@ -13,27 +13,41 @@ export const dynamic = "force-dynamic";
 
 import { NextResponse } from "next/server";
 import { processBatch } from "@/lib/events/outbox";
-import { requireUser } from "@/lib/auth/server";
-import { rateLimit, clientKeyFrom } from "@/lib/auth/rate-limit";
+import { cookies } from "next/headers";
+import {
+  ADMIN_SESSION_COOKIE,
+  validateAdminAuthConfig,
+  verifyAdminSession,
+} from "@/lib/admin/auth";
+import { rateLimitHeaders, rateLimitRequest } from "@/lib/auth/rate-limit";
 
 export async function POST(request: Request) {
-  // Rate limit: 30 process-batch calls per hour per IP
-  const clientKey = clientKeyFrom(request);
-  const rateResult = await rateLimit(`admin:events:process:${clientKey}`, 30, 60 * 60 * 1000);
+  // Use the same dedicated admin session as the other admin event endpoint.
+  const cookieStore = await cookies();
+  const session = await verifyAdminSession(
+    cookieStore.get(ADMIN_SESSION_COOKIE)?.value ?? "",
+  );
+  if (!session) {
+    return NextResponse.json({ ok: false, error: "Admin authentication required." }, { status: 401 });
+  }
+
+  const rateResult = await rateLimitRequest(request, {
+    namespace: "admin-events-process", limit: 30, windowMs: 60 * 60_000,
+    fallbackLimit: 120, fallbackWindowMs: 60 * 60_000,
+  });
   if (!rateResult.ok) {
     return NextResponse.json(
       { ok: false, error: "Too many requests. Please try again later." },
-      { status: 429 }
+      { status: 429, headers: rateLimitHeaders(rateResult) },
     );
   }
-
-  // Only admins can trigger event processing.
-  const user = await requireUser();
-  if (!user) {
-    return NextResponse.json({ ok: false, error: "Unauthorized." }, { status: 401 });
-  }
-  if (!user.role || !["admin", "super_admin"].includes(user.role)) {
-    return NextResponse.json({ ok: false, error: "Admin access required." }, { status: 403 });
+  try {
+    validateAdminAuthConfig();
+  } catch {
+    return NextResponse.json(
+      { ok: false, error: "Admin authentication is not configured." },
+      { status: 503 },
+    );
   }
 
   try {

@@ -137,27 +137,27 @@ export default function WeatherSurface() {
       <div className="absolute inset-0 flex flex-col justify-between p-5">
         <div className="flex items-start justify-between gap-3">
           <CrystalWindow className="rounded-2xl px-4 py-2.5">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.3em] text-[#5f5e74]">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.3em] text-ui-soft">
               Sky conditions
             </p>
-            <p className="font-display text-xl font-medium text-[#232136]">{meta.label}</p>
+            <p className="font-display text-xl font-medium text-ui-ink">{meta.label}</p>
           </CrystalWindow>
           <CrystalWindow className="rounded-2xl px-4 py-2.5 text-right">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.3em] text-[#5f5e74]">Local</p>
-            <p className="font-display text-xl font-medium tabular-nums text-[#232136]">{localTime}</p>
+            <p className="text-[10px] font-semibold uppercase tracking-[0.3em] text-ui-soft">Local</p>
+            <p className="font-display text-xl font-medium tabular-nums text-ui-ink">{localTime}</p>
           </CrystalWindow>
         </div>
 
         <div className="flex items-end justify-between gap-3">
           <CrystalWindow className="max-w-[70%] rounded-2xl px-4 py-2.5">
             <p className="text-[12px] leading-relaxed text-[#44435e]">{meta.line}</p>
-            <p className="mt-1 text-[10px] text-[#8b8aa0]">
+            <p className="mt-1 text-[10px] text-ui-faint">
               Computed from the sun&apos;s real position — WithIn shows the sky, not a forecast.
             </p>
           </CrystalWindow>
           {/* Sun elevation meter */}
           <CrystalWindow className="rounded-2xl px-4 py-2.5">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.3em] text-[#5f5e74]">Sun</p>
+            <p className="text-[10px] font-semibold uppercase tracking-[0.3em] text-ui-soft">Sun</p>
             <div className="mt-1.5 h-1.5 w-24 overflow-hidden rounded-full bg-white/60">
               <div
                 className="h-full rounded-full"
@@ -167,7 +167,7 @@ export default function WeatherSurface() {
                 }}
               />
             </div>
-            <p className="mt-1 text-[10px] tabular-nums text-[#8b8aa0]">
+            <p className="mt-1 text-[10px] tabular-nums text-ui-faint">
               {Math.round(sun.elevation01 * 90)}° elevation
             </p>
           </CrystalWindow>

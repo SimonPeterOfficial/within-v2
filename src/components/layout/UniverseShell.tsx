@@ -25,11 +25,11 @@ type UniverseShellProps = {
  * shifts the atmosphere. The world is visible behind the interface —
  * the interface exists INSIDE it, not on top of it.
  */
-export default function UniverseShell({ children, preset = "sanctuary", nav = UNIVERSE_NAV, worldClass = "" }: UniverseShellProps) {
-  const calm = preset === "sanctuary" || preset === "books";
+export default function UniverseShell({ children, preset: _preset = "sanctuary", nav = UNIVERSE_NAV, worldClass = "" }: UniverseShellProps) {
+  // ELYSIAN Phase 1B: dusk atmosphere for universe destinations. AppShell owns atmosphere.
   return (
-    <div className={`relative min-h-screen overflow-hidden ${worldClass}`}>
-      <AppShell items={nav} atmosphere={calm ? "calm" : "world"}>
+    <div className={`relative min-h-screen overflow-x-clip ${worldClass}`}>
+      <AppShell items={nav} atmosphere="dusk">
         {children}
       </AppShell>
       <AuriOrb />

@@ -174,7 +174,7 @@ export const CrystalButton = forwardRef<HTMLButtonElement, CrystalButtonProps>(
         {variant === "ghost" && (
           <span aria-hidden className="pointer-events-none absolute inset-0 rounded-full bg-white/[0.14]" />
         )}
-        <span className={`relative z-[2] inline-flex items-center gap-2 ${variant === "primary" ? "text-white" : "text-[#232136]"}`}>
+        <span className={`relative z-[2] inline-flex items-center gap-2 ${variant === "primary" ? "text-white" : "text-ui-ink"}`}>
           {children}
         </span>
       </>
@@ -213,7 +213,7 @@ export function CrystalTab({
       onClick={onClick}
       aria-pressed={active}
       className={`relative rounded-full px-4 py-2 text-[12.5px] font-medium crystal-press crystal-focus transition-colors ${
-        active ? "text-white" : "text-[#5f5e74] hover:text-[#232136]"
+        active ? "text-white" : "text-ui-soft hover:text-ui-ink"
       } ${className}`}
     >
       {active && (
@@ -250,7 +250,7 @@ export const CrystalInput = forwardRef<HTMLInputElement, {
     <input
       ref={ref}
       {...rest}
-      className={`crystal-focus w-full rounded-2xl bg-white/[0.55] px-4 py-3 text-sm text-[#232136] outline-none transition placeholder:text-[#8b8aa0] ${className}`}
+      className={`crystal-focus w-full rounded-2xl bg-white/[0.55] px-4 py-3 text-sm text-ui-ink outline-none transition placeholder:text-ui-faint ${className}`}
       style={{ boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.7), inset 0 1px 0 rgba(255,255,255,0.9), var(--depth-low)" }}
     />
   );
@@ -258,5 +258,5 @@ export const CrystalInput = forwardRef<HTMLInputElement, {
 
 /** Muted text token — use inside crystal surfaces for meta/labels. */
 export function CrystalMeta({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <span className={`text-[#5f5e74] ${className}`}>{children}</span>;
+  return <span className={`text-ui-soft ${className}`}>{children}</span>;
 }

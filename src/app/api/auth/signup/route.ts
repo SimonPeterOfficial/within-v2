@@ -10,13 +10,12 @@
 export const dynamic = "force-dynamic";
 
 import { NextResponse } from "next/server";
-import { eq } from "drizzle-orm";
-import { db, profiles, users, type User } from "@/lib/db";
-import { hashPassword } from "@/lib/auth/password";
+import type { User } from "@/lib/db";
 import { createUserSession, touchUserActivity } from "@/lib/auth/server";
-import { rateLimit, clientKeyFrom } from "@/lib/auth/rate-limit";
+import { rateLimit, rateLimitIdentityKey, rateLimitRequest, rateLimitResponse } from "@/lib/auth/rate-limit";
+import { readBoundedJson } from "@/lib/auth/request-body";
+import { registerLocalUser } from "@/lib/auth/registration";
 import {
-  deriveUsername,
   validateEmail,
   validateName,
   validatePassword,
@@ -34,25 +33,31 @@ function toAuthUser(user: User): AuthSession["user"] {
 }
 
 export async function POST(request: Request) {
-  const limited = await rateLimit(`signup:${clientKeyFrom(request)}`, 10, 60_000);
-  if (!limited.ok) {
-    return NextResponse.json(
-      { ok: false, error: `Too many attempts. Try again in ${limited.retryAfterSeconds}s.` },
-      { status: 429 },
-    );
-  }
+  const limited = await rateLimitRequest(request, {
+    namespace: "signup",
+    limit: 10,
+    windowMs: 60_000,
+    fallbackLimit: 120,
+    fallbackWindowMs: 60_000,
+  });
+  const limitedResponse = rateLimitResponse(limited, "Too many attempts. Please try again later.");
+  if (limitedResponse) return limitedResponse;
 
-  let body: { name?: unknown; email?: unknown; password?: unknown };
-  try {
-    body = await request.json();
-  } catch {
+  const parsed = await readBoundedJson(request, 8 * 1024);
+  if (!parsed.ok) {
+    if (parsed.reason === "too_large") {
+      return NextResponse.json({ ok: false, error: "Request body is too large." }, { status: 413 });
+    }
     return NextResponse.json({ ok: false, error: "Invalid request." }, { status: 400 });
   }
+  if (typeof parsed.value !== "object" || parsed.value === null || Array.isArray(parsed.value)) {
+    return NextResponse.json({ ok: false, error: "Invalid request." }, { status: 400 });
+  }
+  const body = parsed.value as { name?: unknown; email?: unknown; password?: unknown };
 
   const name = typeof body.name === "string" ? body.name : "";
   const email = typeof body.email === "string" ? body.email : "";
   const password = typeof body.password === "string" ? body.password : "";
-
   const nameError = validateName(name);
   const emailError = validateEmail(email);
   const passwordError = validatePassword(password);
@@ -63,53 +68,18 @@ export async function POST(request: Request) {
     );
   }
 
-  const normalizedEmail = email.trim().toLowerCase();
+  const emailLimit = await rateLimit(rateLimitIdentityKey("signup-email", email), 5, 60 * 60_000);
+  const emailLimitedResponse = rateLimitResponse(emailLimit, "Too many attempts. Please try again later.");
+  if (emailLimitedResponse) return emailLimitedResponse;
 
-  const existing = await db.select({ id: users.id }).from(users).where(eq(users.email, normalizedEmail)).limit(1);
-  if (existing.length > 0) {
+  const registration = await registerLocalUser({ name, email, password });
+  if (!registration.ok) {
     return NextResponse.json(
       { ok: false, error: "An account with this email already exists." },
       { status: 409 },
     );
   }
-
-  const { hash, salt } = await hashPassword(password);
-
-  // User + profile are created in a single transaction so an account can
-  // never exist without its profile, and a profile can never reference a
-  // missing user. If either insert fails, the whole transaction rolls back
-  // and no partial account remains. Session creation stays outside the
-  // transaction — an httpOnly cookie cannot participate in a DB transaction,
-  // and a failed session issuance must not delete a valid account.
-  const createdUser = await db.transaction(async (tx) => {
-    const [user] = await tx
-      .insert(users)
-      .values({ name: name.trim(), email: normalizedEmail, passwordHash: hash, passwordSalt: salt })
-      .returning();
-    if (!user) {
-      throw new Error("Could not create the account.");
-    }
-
-    // Derive a unique public username; retry with a numeric suffix on clash.
-    let username = deriveUsername(name, normalizedEmail);
-    for (let attempt = 0; attempt < 5; attempt++) {
-      const clash = await tx
-        .select({ id: profiles.id })
-        .from(profiles)
-        .where(eq(profiles.username, username))
-        .limit(1);
-      if (clash.length === 0) break;
-      username = `${deriveUsername(name, normalizedEmail).slice(0, 26)}-${Math.floor(Math.random() * 900) + 100}`;
-    }
-
-    await tx.insert(profiles).values({
-      userId: user.id,
-      username,
-      displayName: user.name,
-    });
-
-    return user;
-  });
+  const createdUser = registration.user;
 
   // Session creation is outside the transaction. If it fails, the account
   // still exists — the user can sign in normally. We do not delete the

@@ -12,11 +12,11 @@ export default function OriginalsComingSoon() {
   if (comingSoon.length === 0) return null;
 
   return (
-    <section className="scroll-mt-24 pb-24 text-white">
+    <section className="scroll-mt-24 pb-24 text-[var(--ely-text-primary)]">
       <Container>
         <div className="flex items-end justify-between">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.35em] text-emerald-400">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.35em] text-[rgba(167,139,250,0.78)]">
               Coming soon
             </p>
             <h2 className="mt-2 font-display text-2xl font-medium tracking-[-0.02em]">
@@ -24,7 +24,7 @@ export default function OriginalsComingSoon() {
             </h2>
           </div>
         </div>
-        <p className="mt-2 text-xs text-gray-600">
+        <p className="mt-2 text-xs text-[var(--ely-text-muted)]">
           Mock catalogue entries — nothing here is a real production date.
         </p>
 

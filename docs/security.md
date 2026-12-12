@@ -19,6 +19,23 @@
   not a permission check.
 - Admin actions require the admin session cookie and are audited.
 
+## Rate limiting
+
+- The default limiter is process-local, sliding-window, and memory bounded.
+  It does not provide deployment-wide enforcement across server instances.
+- X-Forwarded-For and X-Real-IP are ignored unless
+  WITHIN_TRUSTED_CLIENT_IP_HEADER is explicitly set to one of those header
+  names. Set it only after verifying that the deployed proxy overwrites the
+  selected header or appends the real client address as the rightmost
+  X-Forwarded-For value.
+- When no trusted IP is configured or available, routes use conservative
+  fallback and hashed account-identity buckets. Requests receive 429 and
+  Retry-After when a limit is reached.
+- Multi-instance deployments need a shared atomic store for consistent
+  deployment-wide limits. Redis/Valkey or a managed rate-limit service adds
+  service cost and operational dependencies; no shared service is configured
+  by this repository.
+
 ## Privacy boundaries verified by design
 
 - Mirror entries: owner-scoped at query level; never leaked via public

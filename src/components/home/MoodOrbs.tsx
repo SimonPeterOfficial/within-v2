@@ -35,11 +35,11 @@ export default function MoodOrbs() {
   return (
     <aside
       aria-label="Your mood today"
-      className="crystal-elevated crystal-edge depth-medium crystal-sheen relative overflow-hidden rounded-[26px] p-5"
+      className="relative overflow-hidden rounded-[26px] border border-[var(--ely-border-subtle)] bg-[linear-gradient(180deg,rgba(246,240,229,0.05),rgba(246,240,229,0.02))] p-5 shadow-[0_14px_40px_rgba(0,0,0,0.18)] backdrop-blur-md"
     >
       <div className="relative">
-        <p className="font-display text-[16px] font-medium text-[#2c2a48]">Your Mood Today</p>
-        <p className="mt-0.5 text-[12px] text-[#6f6e88]">How are you feeling WithIn?</p>
+        <p className="font-display text-[16px] font-medium text-[var(--ely-text-primary)]">Your Mood Today</p>
+        <p className="mt-0.5 text-[12px] text-[var(--ely-text-muted)]">How are you feeling WithIn?</p>
 
         <div className={`mt-4 flex flex-wrap gap-3 ${expanded ? "max-h-[180px] overflow-y-auto pr-1" : ""}`}>
           {visible.map((mood) => {
@@ -79,7 +79,7 @@ export default function MoodOrbs() {
                   {glyph?.emoji ?? (glyph?.icon ? <Icon name={glyph.icon} size={20} /> : <span>{mood.emoji}</span>)}
                 </span>
                 <span
-                  className={`text-[10.5px] font-semibold ${active ? "text-[#2c2a48]" : "text-[#6f6e88]"}`}
+                  className={`text-[10.5px] font-semibold ${active ? "text-[var(--ely-text-primary)]" : "text-[var(--ely-text-muted)]"}`}
                 >
                   {mood.label}
                 </span>
@@ -98,7 +98,7 @@ export default function MoodOrbs() {
             className="crystal-focus flex w-[54px] flex-col items-center gap-1.5"
           >
             <span
-              className="flex h-[52px] w-[52px] items-center justify-center rounded-full text-[#5f5e74]"
+              className="flex h-[52px] w-[52px] items-center justify-center rounded-full text-[var(--ely-text-secondary)]"
               style={{
                 background: "rgba(255,255,255,0.5)",
                 boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.8), 0 2px 8px rgba(90,100,180,0.12)",
@@ -106,14 +106,14 @@ export default function MoodOrbs() {
             >
               <Icon name={expanded ? "close" : "plus"} size={18} />
             </span>
-            <span className="text-[10.5px] font-semibold text-[#6f6e88]">
+            <span className="text-[10.5px] font-semibold text-[var(--ely-text-muted)]">
               {expanded ? "Less" : "More"}
             </span>
           </motion.button>
         </div>
 
         {/* The honest note */}
-        <p className="mt-3 text-[9.5px] text-[#8b8aa0]">
+        <p className="mt-3 text-[9.5px] text-[var(--ely-text-muted)]">
           Your choice retunes the room&apos;s light.{" "}
           <Link href="/mirror" className="underline-offset-2 hover:underline">
             Mood history lives in the Mirror

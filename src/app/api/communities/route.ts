@@ -6,7 +6,7 @@
 
 import { NextResponse } from "next/server";
 import { requireUser } from "@/lib/auth/server";
-import { rateLimit } from "@/lib/auth/rate-limit";
+import { rateLimit, rateLimitResponse } from "@/lib/auth/rate-limit";
 import { createCommunity, listCommunities, listMyCommunities } from "@/lib/communities";
 
 export async function GET(request: Request) {
@@ -25,9 +25,8 @@ export async function POST(request: Request) {
 
   // Community creation is abuse-sensitive: 3 per hour.
   const limited = await rateLimit(`community-create:${user.id}`, 3, 3_600_000);
-  if (!limited.ok) {
-    return NextResponse.json({ ok: false, error: "Take a breath — try again later." }, { status: 429 });
-  }
+  const limitedResponse = rateLimitResponse(limited, "Take a breath — try again later.");
+  if (limitedResponse) return limitedResponse;
 
   let body: { name?: unknown; description?: unknown; emoji?: unknown; visibility?: unknown };
   try {

@@ -420,7 +420,7 @@ export default function MessagingExperience() {
                     return (
                       <div key={message.id} className={`flex ${mine ? "justify-end" : "justify-start"}`}>                        <div
                           className={`max-w-[80%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${
-                            mine ? "text-white" : "crystal-soft crystal-edge text-[#232136]"
+                            mine ? "text-white" : "crystal-soft crystal-edge text-ui-ink"
                           }`}
                           style={
                             mine
@@ -432,7 +432,7 @@ export default function MessagingExperience() {
                           }
                         >
                           <p className="whitespace-pre-wrap break-words">{message.body}</p>
-                          <p className={`mt-1 text-[10px] ${mine ? "text-white/70" : "text-[#8b8aa0]"}`}>
+                          <p className={`mt-1 text-[10px] ${mine ? "text-white/70" : "text-ui-faint"}`}>
                             {timeAgo(message.createdAt)}
                           </p>
                         </div>
@@ -466,7 +466,7 @@ export default function MessagingExperience() {
                     rows={1}
                     maxLength={4000}
                     placeholder="Write something true…"
-                    className="crystal-focus max-h-32 flex-1 resize-none rounded-2xl bg-white/[0.55] px-4 py-2.5 text-sm text-[#232136] placeholder:text-[#8b8aa0] outline-none backdrop-blur-md"
+                    className="crystal-focus max-h-32 flex-1 resize-none rounded-2xl bg-white/[0.55] px-4 py-2.5 text-sm text-ui-ink placeholder:text-ui-faint outline-none backdrop-blur-md"
                     style={{ boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.7), inset 0 1px 0 rgba(255,255,255,0.9), var(--depth-low)" }}
                   />
                   <Button type="submit" size="sm" disabled={!draft.trim() || sending} ariaLabel="Send message">

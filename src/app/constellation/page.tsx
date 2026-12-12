@@ -21,7 +21,7 @@ export const metadata: Metadata = {
  */
 export default function ConstellationPage() {
   return (
-    <div className="crystal-world relative min-h-screen overflow-hidden text-[#232136]">
+    <div className="crystal-world relative min-h-screen overflow-x-clip text-ui-ink">
       {/* Soft environmental light — same world as /home */}
       <div
         aria-hidden
@@ -35,10 +35,10 @@ export default function ConstellationPage() {
       <div className="relative z-10 pb-28 pt-14">
         <Container>
           <header className="mx-auto max-w-2xl text-center">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.4em] text-[#8b8aa0]">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.4em] text-ui-faint">
               The human constellation
             </p>
-            <h1 className="mt-3 font-display text-4xl font-medium tracking-[-0.02em] text-[#232136] md:text-5xl">
+            <h1 className="mt-3 font-display text-4xl font-medium tracking-[-0.02em] text-ui-ink md:text-5xl">
               There are{" "}
               <span
                 className="bg-clip-text italic text-transparent"
@@ -71,10 +71,10 @@ export default function ConstellationPage() {
           {/* Community entrances — threshold experiences, not profile cards */}
           <section aria-label="Step inside a room" className="mt-12">
             <div className="mx-auto max-w-3xl text-center">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.4em] text-[#8b8aa0]">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.4em] text-ui-faint">
                 Community entrances
               </p>
-              <h2 className="mt-2 font-display text-2xl font-medium text-[#232136]">
+              <h2 className="mt-2 font-display text-2xl font-medium text-ui-ink">
                 Some doors, gently open
               </h2>
             </div>

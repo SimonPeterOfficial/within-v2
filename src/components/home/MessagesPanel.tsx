@@ -59,11 +59,11 @@ export default function MessagesPanel() {
   return (
     <section
       aria-label="Messages"
-      className="crystal-elevated crystal-edge depth-medium crystal-sheen relative overflow-hidden rounded-[26px] p-5"
+      className="relative overflow-hidden rounded-[26px] border border-[var(--ely-border-subtle)] bg-[linear-gradient(180deg,rgba(246,240,229,0.055),rgba(246,240,229,0.025))] p-5 shadow-[0_18px_50px_rgba(0,0,0,0.2)] backdrop-blur-md"
     >
       <div className="flex items-center justify-between">
-        <h2 className="font-display text-[17px] font-medium text-[#2c2a48]">Messages</h2>
-        <div className="flex items-center gap-1 text-[#8b8aa0]">
+        <h2 className="font-display text-[17px] font-medium text-[var(--ely-text-primary)]">Messages</h2>
+        <div className="flex items-center gap-1 text-ui-faint">
           <Link
             href="/conversations"
             aria-label="Search conversations"
@@ -83,7 +83,7 @@ export default function MessagesPanel() {
 
       <Link
         href="/conversations"
-        className="crystal-focus mt-3 flex items-center gap-2 rounded-full bg-white/45 px-3.5 py-2 text-[12px] text-[#8b8aa0] ring-1 ring-white/60 transition hover:bg-white/70"
+        className="crystal-focus mt-3 flex items-center gap-2 rounded-full border border-[var(--ely-border-subtle)] bg-[rgba(246,240,229,0.03)] px-3.5 py-2 text-[12px] text-[var(--ely-text-muted)] transition hover:bg-[rgba(246,240,229,0.06)]"
         aria-hidden
         tabIndex={-1}
       >
@@ -95,8 +95,8 @@ export default function MessagesPanel() {
       <ul className="mt-3 flex flex-col gap-0.5">
         {status !== "authenticated" ? (
           <li className="py-6 text-center">
-            <p className="text-[13px] font-medium text-[#44435e]">Your conversations live here.</p>
-            <p className="mt-1 text-[11.5px] leading-relaxed text-[#8b8aa0]">
+            <p className="text-[13px] font-medium text-[var(--ely-text-secondary)]">Your conversations live here.</p>
+            <p className="mt-1 text-[11.5px] leading-relaxed text-[var(--ely-text-muted)]">
               Sign in to see the people you&apos;re talking with.
             </p>
             <Link
@@ -115,24 +115,24 @@ export default function MessagesPanel() {
           // Loading — quiet skeleton rows
           [0, 1, 2].map((row) => (
             <li key={row} className="flex items-center gap-3 px-1 py-2.5" aria-hidden>
-              <span className="h-10 w-10 animate-pulse rounded-full bg-white/60" />
+              <span className="h-10 w-10 animate-pulse rounded-full bg-[rgba(246,240,229,0.08)]" />
               <span className="flex-1">
-                <span className="block h-2.5 w-24 animate-pulse rounded-full bg-white/60" />
-                <span className="mt-1.5 block h-2 w-40 animate-pulse rounded-full bg-white/40" />
+                <span className="block h-2.5 w-24 animate-pulse rounded-full bg-[rgba(246,240,229,0.08)]" />
+                <span className="mt-1.5 block h-2 w-40 animate-pulse rounded-full bg-[rgba(246,240,229,0.06)]" />
               </span>
             </li>
           ))
         ) : error ? (
-          <li className="py-6 text-center text-[12.5px] text-[#8b8aa0]">
+          <li className="py-6 text-center text-[12.5px] text-[var(--ely-text-muted)]">
             Messages couldn&apos;t load just now.
-            <Link href="/conversations" className="crystal-focus ml-1 font-semibold text-[#5b4bc4] hover:underline">
+            <Link href="/conversations" className="crystal-focus ml-1 font-semibold text-[var(--ely-accent-lilac)] hover:underline">
               Retry
             </Link>
           </li>
         ) : (conversations ?? []).length === 0 ? (
           <li className="py-6 text-center">
-            <p className="text-[13px] font-medium text-[#44435e]">No conversations yet.</p>
-            <p className="mt-1 text-[11.5px] text-[#8b8aa0]">
+            <p className="text-[13px] font-medium text-[var(--ely-text-secondary)]">No conversations yet.</p>
+            <p className="mt-1 text-[11.5px] text-[var(--ely-text-muted)]">
               When someone says hello, it lands here.
             </p>
           </li>
@@ -144,24 +144,24 @@ export default function MessagesPanel() {
               <li key={conversation.id}>
                 <Link
                   href={`/conversations?id=${conversation.id}`}
-                  className="group flex items-center gap-3 rounded-2xl px-1.5 py-2.5 transition hover:bg-white/50"
+                  className="group flex items-center gap-3 rounded-2xl px-1.5 py-2.5 transition hover:bg-[rgba(246,240,229,0.05)]"
                 >
                   <span
                     aria-hidden
-                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-linear-to-br ${gradient} text-[13px] font-bold text-white ring-1 ring-white/70`}
+                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-linear-to-br ${gradient} text-[13px] font-bold text-white ring-1 ring-[rgba(246,240,229,0.14)]`}
                   >
                     {name.charAt(0).toUpperCase()}
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-[13px] font-semibold text-[#2c2a48]">
+                    <span className="block truncate text-[13px] font-semibold text-[var(--ely-text-primary)]">
                       {name}
                     </span>
-                    <span className="block truncate text-[11.5px] text-[#8b8aa0]">
+                    <span className="block truncate text-[11.5px] text-[var(--ely-text-muted)]">
                       {conversation.lastMessage?.body ?? "A conversation waiting quietly."}
                     </span>
                   </span>
                   <span className="flex shrink-0 flex-col items-end gap-1">
-                    <span className="text-[10px] font-medium text-[#8b8aa0]">
+                    <span className="text-[10px] font-medium text-[var(--ely-text-muted)]">
                       {timeAgo(conversation.updatedAt)}
                     </span>
                     {conversation.unread > 0 && (

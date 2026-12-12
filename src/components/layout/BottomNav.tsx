@@ -86,7 +86,7 @@ export default function BottomNav() {
                 {/* Icon — the center item rides slightly higher, like a key */}
                 <span
                   className={`relative transition-all duration-300 ${
-                    isActive ? "text-[#5b4bc4]" : "text-[#6f6e88]"
+                    isActive ? "text-[var(--ely-accent-violet)]" : "text-[var(--ui-ink-soft)]"
                   } ${isCenter ? "-translate-y-1" : ""}`}
                   style={
                     isActive
@@ -101,7 +101,7 @@ export default function BottomNav() {
                 <span
                   className={`text-[10px] font-medium tracking-wide transition-all duration-300 ${
                     isCenter ? "-translate-y-0.5" : ""
-                  } ${isActive ? "text-[#3d3a5e]" : "text-[#8b8aa0]/80"}`}
+                  } ${isActive ? "text-[var(--ui-ink)]" : "text-[var(--ui-ink-soft)]/80"}`}
                 >
                   {item.label}
                 </span>

@@ -58,10 +58,30 @@
   --color-ui-raised: var(--ui-raised);
   --color-ui-line: var(--ui-line);
 
-  /* Focus ring — consistent, visible, mood-tuned. */
-  --color-focus-ring: rgba(var(--mood-rgb), 0.6);
+  /* Focus ring — ELYSIAN lilac is canonical; mood may still tint content. */
+  --color-focus-ring: var(--ely-focus-ring);
   --focus-ring-width: 2px;
   --focus-ring-offset: 2px;
+
+  /* ── ELYSIAN semantic colors → Tailwind utilities (bg-ely-bg, text-ely-ink…) */
+  --color-ely-bg: var(--ely-bg);
+  --color-ely-bg-elevated: var(--ely-bg-elevated);
+  --color-ely-surface-deep: var(--ely-surface-deep);
+  --color-ely-surface-soft: var(--ely-surface-soft);
+  --color-ely-surface-clear: var(--ely-surface-clear);
+  --color-ely-ink: var(--ely-text-primary);
+  --color-ely-ink-soft: var(--ely-text-secondary);
+  --color-ely-ink-muted: var(--ely-text-muted);
+  --color-ely-border: var(--ely-border);
+  --color-ely-border-subtle: var(--ely-border-subtle);
+  --color-ely-border-strong: var(--ely-border-strong);
+  --color-ely-violet: var(--ely-accent-violet);
+  --color-ely-indigo: var(--ely-accent-indigo);
+  --color-ely-lilac: var(--ely-accent-lilac);
+  --color-ely-success: var(--ely-success);
+  --color-ely-warning: var(--ely-warning);
+  --color-ely-danger: var(--ely-danger);
+  --shadow-ely-ambient: var(--ely-shadow-ambient);
 }
 
 html {
@@ -70,34 +90,69 @@ html {
 
 :root {
   color-scheme: dark;
-  --background: #050505;
-  --foreground: #ededed;
+
+  /* ═══════════════════════════════════════════════════════════════════
+     ELYSIAN — canonical semantic tokens (Phase 1)
+     Declared first so page ground and legacy aliases can reference them.
+     Edit HEX/RGBA values here only.
+     ═══════════════════════════════════════════════════════════════════ */
+  --ely-bg: #050408;
+  --ely-bg-elevated: #0b0911;
+  --ely-surface-deep: rgba(9, 8, 15, 0.72);
+  --ely-surface-soft: rgba(246, 240, 229, 0.055);
+  --ely-surface-clear: rgba(246, 240, 229, 0.035);
+  --ely-text-primary: #f6f0e5;
+  --ely-text-secondary: #c9c3b8;
+  --ely-text-muted: #8a8478;
+  --ely-accent-violet: #8b5cf6;
+  --ely-accent-indigo: #6366f1;
+  --ely-accent-lilac: #a78bfa;
+  --ely-border: rgba(246, 240, 229, 0.14);
+  --ely-border-subtle: rgba(246, 240, 229, 0.08);
+  --ely-border-strong: rgba(246, 240, 229, 0.24);
+  --ely-shadow-ambient: 0 24px 70px rgba(0, 0, 0, 0.28);
+  --ely-shadow-soft: 0 12px 40px rgba(0, 0, 0, 0.22);
+  --ely-glow-violet: rgba(168, 85, 247, 0.25);
+  --ely-glow-violet-strong: rgba(168, 85, 247, 0.45);
+  --ely-focus-ring: rgba(167, 139, 250, 0.72);
+  --ely-overlay: rgba(5, 4, 8, 0.62);
+  --ely-success: #34d399;
+  --ely-warning: #f59e0b;
+  --ely-danger: #f43f5e;
+  --ely-ivory-rgb: 246, 240, 229;
+  --ely-violet-rgb: 139, 92, 246;
+  --ely-indigo-rgb: 99, 102, 241;
+  --ely-lilac-rgb: 167, 139, 250;
+
+  /* Page ground — aligned to ELYSIAN; crystal/light scopes may override. */
+  --background: var(--ely-bg);
+  --foreground: var(--ely-text-primary);
   /* Theme-aware surfaces — flipped by [data-theme] on <html> */
   --surface: rgba(255, 255, 255, 0.05);
   --line: rgba(255, 255, 255, 0.1);
-  --ink-muted: #9ca3af;
+  --ink-muted: var(--ely-text-muted);
   /* Emotional theme — "R, G, B" triple. Mood selections overwrite this live. */
   --mood-rgb: 168, 85, 247;
 
   /* ── Dreamscape semantic tokens ──────────────────────────────────────
-     The named vocabulary of the visual engine. New surfaces speak in
-     --within-* so the whole universe stays tuned from one room. */
+     The named vocabulary of the visual engine. Shared accents point at
+     ELYSIAN where values match so chrome never drifts. */
   --within-bg: var(--background);
   --within-surface: var(--surface);
   --within-surface-elevated: rgba(255, 255, 255, 0.09);
   --within-text: var(--foreground);
   --within-text-muted: var(--ink-muted);
-  --within-purple: #a78bfa;
-  --within-violet: #8b5cf6;
+  --within-purple: var(--ely-accent-lilac);
+  --within-violet: var(--ely-accent-violet);
   --within-teal: #2dd4bf;
-  --within-emerald: #34d399;
+  --within-emerald: var(--ely-success);
   --within-cyan: #22d3ee;
-  --within-indigo: #6366f1;
+  --within-indigo: var(--ely-accent-indigo);
   /* Sanctuary vocabulary — Celestial Serenity (docs/vision/sanctuary-spec.md §2).
      Triplets (R, G, B) so any alpha can be composed on call. */
-  --within-violet-rgb: 139, 92, 246;
+  --within-violet-rgb: var(--ely-violet-rgb);
   --within-gold-rgb: 218, 190, 132;
-  --within-ivory-rgb: 246, 240, 229;
+  --within-ivory-rgb: var(--ely-ivory-rgb);
   --within-lavender-rgb: 196, 186, 224;
   --within-sage-rgb: 137, 168, 148;
   --within-border: rgba(255, 255, 255, 0.1);
@@ -193,18 +248,21 @@ html {
   --portal-glow: rgba(var(--mood-rgb), 0.35);
   --portal-border: rgba(255, 255, 255, 0.5);
 
-  /* ── ELYSIAN — Landing surface tokens ───────────────────────────────
-     Controlled illumination for the entrance experience: obsidian
-     darkness, violet/indigo light, warm ivory typography. */
-  --elysian-bg: #02030a;
-  --elysian-surface: rgba(255, 255, 255, 0.03);
-  --elysian-line: rgba(255, 255, 255, 0.08);
-  --elysian-ink: #f7f5f0;           /* warm ivory — primary text */
-  --elysian-ink-soft: #c9c3b8;      /* muted ivory — supporting text */
-  --elysian-ink-faint: #8a8478;     /* faint ivory — auxiliary text */
-  --elysian-glow: rgba(168, 85, 247, 0.25);   /* controlled violet light */
-  --elysian-glow-strong: rgba(168, 85, 247, 0.45);
-  --elysian-horizon: rgba(247, 245, 240, 0.06); /* soft ivory horizon band */
+  /* Legacy ELYSIAN aliases — keep for compatibility with existing components.
+     All values point at the canonical --ely-* block at the top of :root. */
+  --elysian-bg: var(--ely-bg);
+  --elysian-surface: var(--ely-surface-clear);
+  --elysian-line: var(--ely-border-subtle);
+  --elysian-ink: var(--ely-text-primary);
+  --elysian-ink-soft: var(--ely-text-secondary);
+  --elysian-ink-faint: var(--ely-text-muted);
+  --elysian-glow: var(--ely-glow-violet);
+  --elysian-glow-strong: var(--ely-glow-violet-strong);
+  --elysian-horizon: rgba(247, 245, 240, 0.06);
+  --elysian-glass-clear: var(--ely-surface-clear);
+  --elysian-glass-deep: var(--ely-surface-deep);
+  --elysian-glass-soft: var(--ely-surface-soft);
+  --elysian-glass-edge: var(--ely-border);
 }
 
 /* Light theme — the same universe, a brighter room */
@@ -2920,14 +2978,8 @@ html[data-breath="awake"] .aurora-root {
    The shared atmosphere stays quiet behind each room. The material classes
    are distinct surfaces for deliberate reuse, not a blanket card treatment. */
 .elysian-landing {
-  --elysian-bg: #050408;
-  --elysian-ink: #f6f0e5;
-  --elysian-ink-soft: #c9c3b8;
-  --elysian-glass-clear: rgba(246, 240, 229, 0.035);
-  --elysian-glass-deep: rgba(9, 8, 15, 0.72);
-  --elysian-glass-soft: rgba(246, 240, 229, 0.055);
-  --elysian-glass-edge: rgba(246, 240, 229, 0.14);
-  background: var(--elysian-bg);
+  /* Palette comes from the :root ELYSIAN foundation — no local redefinition. */
+  background: var(--ely-bg);
 }
 
 .elysian-atmosphere {
@@ -2939,7 +2991,7 @@ html[data-breath="awake"] .aurora-root {
   background:
     radial-gradient(ellipse 76% 58% at 61% 2%, rgba(86, 62, 125, 0.19), transparent 74%),
     radial-gradient(ellipse 54% 36% at 8% 70%, rgba(194, 179, 153, 0.045), transparent 78%),
-    linear-gradient(156deg, #0b0911 0%, #07060b 42%, #040407 100%);
+    linear-gradient(156deg, var(--ely-bg-elevated) 0%, #07060b 42%, var(--ely-bg) 100%);
 }
 
 .elysian-atmosphere::before {
@@ -2998,19 +3050,19 @@ html[data-breath="awake"] .aurora-root {
 }
 
 .material-crystal-clear {
-  border-color: rgba(246, 240, 229, 0.16);
-  background: var(--elysian-glass-clear, rgba(246, 240, 229, 0.035));
+  border-color: var(--ely-border);
+  background: var(--ely-surface-clear);
   backdrop-filter: blur(8px) saturate(1.12);
   -webkit-backdrop-filter: blur(8px) saturate(1.12);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.13), inset 0 -1px 0 rgba(164, 143, 198, 0.045);
 }
 
 .material-deep-glass {
-  border-color: var(--elysian-glass-edge, rgba(246, 240, 229, 0.14));
-  background: linear-gradient(145deg, rgba(246, 240, 229, 0.055), var(--elysian-glass-deep, rgba(9, 8, 15, 0.72)) 36%, rgba(16, 13, 24, 0.78));
+  border-color: var(--ely-border);
+  background: linear-gradient(145deg, var(--ely-surface-soft), var(--ely-surface-deep) 36%, rgba(16, 13, 24, 0.78));
   backdrop-filter: blur(18px) saturate(1.16);
   -webkit-backdrop-filter: blur(18px) saturate(1.16);
-  box-shadow: inset 0 1px 0 rgba(246, 240, 229, 0.12), inset 0 -1px 0 rgba(130, 107, 162, 0.08), 0 24px 70px rgba(0, 0, 0, 0.28);
+  box-shadow: inset 0 1px 0 rgba(246, 240, 229, 0.12), inset 0 -1px 0 rgba(130, 107, 162, 0.08), var(--ely-shadow-ambient);
 }
 
 .material-iridescent-glass {
@@ -3024,8 +3076,8 @@ html[data-breath="awake"] .aurora-root {
 }
 
 .material-soft-glass {
-  border-color: rgba(246, 240, 229, 0.1);
-  background: var(--elysian-glass-soft, rgba(246, 240, 229, 0.055));
+  border-color: var(--ely-border-subtle);
+  background: var(--ely-surface-soft);
   backdrop-filter: blur(12px) saturate(1.1);
   -webkit-backdrop-filter: blur(12px) saturate(1.1);
   box-shadow: inset 0 1px 0 rgba(246, 240, 229, 0.07);
@@ -3086,18 +3138,25 @@ html[data-breath="awake"] .aurora-root {
 /* The public landing shares AppShell navigation, while using its own dusk
    environment. Keep the shared shell's light painted scene off this route. */
 .elysian-app > .crystal-world,
-.elysian-app > .crystal-world-calm {
-  color: var(--elysian-ink);
-  background: #050408;
-  --ui-ink: var(--elysian-ink);
-  --ui-ink-soft: var(--elysian-ink-soft);
-  --ui-ink-faint: var(--elysian-ink-faint);
-  --ui-surface: var(--elysian-glass-clear);
-  --ui-raised: var(--elysian-glass-soft);
-  --ui-line: var(--elysian-glass-edge);
+.elysian-app > .crystal-world-calm,
+.elysian-app.crystal-world,
+.elysian-app.crystal-world-calm {
+  color: var(--ely-text-primary);
+  background: var(--ely-bg);
+  --ui-ink: var(--ely-text-primary);
+  --ui-ink-soft: var(--ely-text-secondary);
+  --ui-ink-faint: var(--ely-text-muted);
+  --ui-surface: var(--ely-surface-clear);
+  --ui-raised: var(--ely-surface-soft);
+  --ui-line: var(--ely-border);
 }
+/* Guard: the landing selects AppShell's "dusk" atmosphere, so the painted
+   scene is not mounted. Kept so a future caller reusing .elysian-app can
+   never stack the light world behind the obsidian one. */
 .elysian-app > .crystal-world > .worldscape,
-.elysian-app > .crystal-world > .spatial-layer {
+.elysian-app > .crystal-world > .spatial-layer,
+.elysian-app.crystal-world > .worldscape,
+.elysian-app.crystal-world > .spatial-layer {
   display: none;
 }
 .elysian-app nav[aria-label="Primary"],

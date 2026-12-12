@@ -5,7 +5,7 @@
  * moderation-pending, or non-public content, and that access to a single
  * content item respects status + visibility + ownership/moderation.
  *
- * Runs against the real configured database (DATABASE_URL). Every test is
+ * Runs against the explicitly configured test database (TEST_DATABASE_URL). Every test is
  * self-contained: it creates its own fixture rows, asserts, and deletes
  * them, so nothing is left behind and no test depends on shared state.
  *
@@ -14,11 +14,9 @@
  * fixtures before the subtests execute. Hence each test cleans up itself.
  */
 
-import dotenv from "dotenv";
-dotenv.config({ path: ".env.local", override: true });
-
+import "./test-database";
 import assert from "node:assert";
-import { eq, like } from "drizzle-orm";
+import { eq } from "drizzle-orm";
 import { describe, test } from "node:test";
 import {
   createContentLink,
@@ -36,7 +34,7 @@ type ContentStatus =
   | "hidden"
   | "archived";
 
-const TEST_PREFIX = "test-visibility-";
+const TEST_PREFIX = `test-visibility-${Date.now()}-${Math.random().toString(36).slice(2, 8)}-`;
 
 async function bootstrap() {
   const { db, users, profiles, content: contentTable, contentLinks } = await import("@/lib/db");
@@ -67,11 +65,6 @@ describe("Content discovery visibility", async () => {
     listPublishedByCreator,
     findSerendipity,
   } = await bootstrap();
-
-  // Idempotency: remove any fixture data left behind by an interrupted prior run.
-  await db.delete(contentTable).where(like(contentTable.title, `${TEST_PREFIX}%`));
-  await db.delete(profiles).where(like(profiles.username, `${TEST_PREFIX}%`));
-  await db.delete(users).where(like(users.email, `${TEST_PREFIX}%@example.invalid`));
 
   async function createUserWithProfile(name: string, role: "user" | "creator" | "moderator" | "admin" | "super_admin" = "user") {
     const unique = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
@@ -106,7 +99,7 @@ describe("Content discovery visibility", async () => {
       .values({
         creatorId,
         type: "story",
-        title: overrides.title ?? `${TEST_PREFIX}story`,
+        title: overrides.title ?? `${TEST_PREFIX}story-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
         status: overrides.status ?? "published",
         visibility: overrides.visibility ?? "public",
       })

@@ -79,19 +79,25 @@ export default function LoginForm() {
     if (nextErrors.email || nextErrors.password) return;
 
     setLoading(true);
-    const result = await signIn({ email, password, remember });
-    setLoading(false);
+    try {
+      const result = await signIn({ email, password, remember });
 
-    if (!result.ok) {
-      setFormError(result.error);
+      if (!result.ok) {
+        setFormError(result.error);
+        requestAnimationFrame(() => errorRef.current?.focus());
+        return;
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      const next = params.get("next");
+      const target = next && next.startsWith("/") && !next.startsWith("//") ? next : "/home";
+      router.push(target);
+    } catch {
+      setFormError("Sign-in could not be completed. Please try again.");
       requestAnimationFrame(() => errorRef.current?.focus());
-      return;
+    } finally {
+      setLoading(false);
     }
-
-    const params = new URLSearchParams(window.location.search);
-    const next = params.get("next");
-    const target = next && next.startsWith("/") && !next.startsWith("//") ? next : "/home";
-    router.push(target);
   };
 
   const handleOAuth = async (provider: string) => {

@@ -101,7 +101,7 @@ export default function AuriRail() {
           <p className="font-display text-[15px] italic leading-snug text-[#3a3462]">
             “You are not alone. There is always a place within you.”
           </p>
-          <p className="mt-1 text-right text-[10px] font-semibold uppercase tracking-[0.3em] text-[#8b8aa0]">
+          <p className="mt-1 text-right text-[10px] font-semibold uppercase tracking-[0.3em] text-ui-faint">
             The Household
           </p>
         </div>

@@ -118,7 +118,7 @@ export default function AuriContextualPresence() {
           </svg>
         </motion.div>
         {/* The state label */}
-        <span className="text-[10px] font-medium tracking-wide text-[#8b8aa0]">
+        <span className="text-[10px] font-medium tracking-wide text-ui-faint">
           {STATE_LABEL[state]}
         </span>
       </div>

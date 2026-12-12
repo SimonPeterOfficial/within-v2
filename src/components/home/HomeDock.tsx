@@ -149,7 +149,7 @@ export default function HomeDock() {
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={`group flex min-w-[64px] flex-col items-center gap-0.5 rounded-full px-3 py-1.5 transition ${
-                  active ? "text-[#5b4bc4]" : "text-[#8b8aa0] hover:text-[#44435e]"
+                  active ? "text-[#5b4bc4]" : "text-ui-faint hover:text-[#44435e]"
                 }`}
               >
                 <Icon name={item.icon} size={17} strokeWidth={active ? 2.2 : 1.8} />
@@ -187,14 +187,14 @@ export default function HomeDock() {
           </span>
           <span className="leading-tight">
             <span className="block text-[11.5px] font-semibold text-[#2c2a48]">Sound</span>
-            <span className="block text-[9.5px] text-[#8b8aa0]">{soundOn ? "On" : "Off"}</span>
+            <span className="block text-[9.5px] text-ui-faint">{soundOn ? "On" : "Off"}</span>
           </span>
           <button
             type="button"
             onClick={toggleSound}
             aria-label={soundOn ? "Turn sound off" : "Turn sound on"}
             aria-pressed={soundOn}
-            className="crystal-focus ml-1 rounded-full p-1.5 text-[#5f5e74] transition hover:bg-white/60"
+            className="crystal-focus ml-1 rounded-full p-1.5 text-ui-soft transition hover:bg-white/60"
           >
             <Icon name={soundOn ? "pause" : "play"} size={13} />
           </button>

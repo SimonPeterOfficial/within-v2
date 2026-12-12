@@ -6,7 +6,7 @@
 
 import { NextResponse } from "next/server";
 import { requireUser } from "@/lib/auth/server";
-import { rateLimit } from "@/lib/auth/rate-limit";
+import { rateLimit, rateLimitResponse } from "@/lib/auth/rate-limit";
 import { listConversations, openConversationWith } from "@/lib/messaging";
 
 export async function GET() {
@@ -22,9 +22,8 @@ export async function POST(request: Request) {
   if (!user) return NextResponse.json({ ok: false, error: "Sign in required." }, { status: 401 });
 
   const limited = await rateLimit(`conversations:${user.id}`, 20, 60_000);
-  if (!limited.ok) {
-    return NextResponse.json({ ok: false, error: "Slow down a little." }, { status: 429 });
-  }
+  const limitedResponse = rateLimitResponse(limited, "Slow down a little.");
+  if (limitedResponse) return limitedResponse;
 
   let body: { userId?: unknown };
   try {

@@ -104,7 +104,7 @@ export default function MobileNav() {
                 <span
                   className={`text-[10px] font-medium tracking-wide transition-all duration-300 ${
                     isCenter ? "-translate-y-0.5" : ""
-                  } ${isActive ? "text-[#3d3a5e]" : "text-[#8b8aa0]/80"}`}
+                  } ${isActive ? "text-[#3d3a5e]" : "text-ui-faint/80"}`}
                 >
                   {item.label}
                 </span>

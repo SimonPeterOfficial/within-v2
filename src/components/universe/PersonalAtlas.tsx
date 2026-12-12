@@ -83,10 +83,10 @@ export default function PersonalAtlas() {
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p className="text-[10px] font-semibold uppercase tracking-[0.4em] text-[#8b8aa0]">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.4em] text-ui-faint">
             Personal exploration atlas
           </p>
-          <p className="mt-1 font-display text-xl font-medium text-[#232136]">
+          <p className="mt-1 font-display text-xl font-medium text-ui-ink">
             {empty ? "Your map is waiting" : "Where you've been"}
           </p>
         </div>
@@ -94,7 +94,7 @@ export default function PersonalAtlas() {
           <button
             type="button"
             onClick={() => setConfirmClear(true)}
-            className="crystal-focus rounded-full px-3 py-1.5 text-[11px] font-medium text-[#8b8aa0] ring-1 ring-white/60 transition hover:bg-white/50 hover:text-rose-500"
+            className="crystal-focus rounded-full px-3 py-1.5 text-[11px] font-medium text-ui-faint ring-1 ring-white/60 transition hover:bg-white/50 hover:text-rose-500"
           >
             Clear my atlas
           </button>
@@ -134,8 +134,8 @@ export default function PersonalAtlas() {
                 key={stat.label}
                 className="rounded-2xl bg-white/45 px-4 py-3 ring-1 ring-white/60"
               >
-                <p className="font-display text-xl font-medium text-[#232136]">{stat.value}</p>
-                <p className="text-[10.5px] font-medium uppercase tracking-[0.18em] text-[#8b8aa0]">
+                <p className="font-display text-xl font-medium text-ui-ink">{stat.value}</p>
+                <p className="text-[10.5px] font-medium uppercase tracking-[0.18em] text-ui-faint">
                   {stat.label}
                 </p>
               </div>
@@ -185,7 +185,7 @@ export default function PersonalAtlas() {
                       className="min-w-0 flex-1 text-left"
                       aria-label={`Follow thread ${thread.name}`}
                     >
-                      <span className="block truncate text-[13px] font-semibold text-[#232136]">
+                      <span className="block truncate text-[13px] font-semibold text-ui-ink">
                         {thread.name}
                         {isActive && (
                           <span className="ml-2 text-[10px] font-medium uppercase tracking-[0.2em] text-[#7c6ce0]">
@@ -193,7 +193,7 @@ export default function PersonalAtlas() {
                           </span>
                         )}
                       </span>
-                      <span className="block truncate text-[11px] text-[#8b8aa0]">
+                      <span className="block truncate text-[11px] text-ui-faint">
                         {thread.steps.length} step{thread.steps.length === 1 ? "" : "s"} · began with{" "}
                         {thread.origin.title}
                       </span>
@@ -211,7 +211,7 @@ export default function PersonalAtlas() {
                           archiveThread(thread.id);
                           refresh();
                         }}
-                        className="crystal-focus rounded-full p-1.5 text-[#8b8aa0] transition hover:bg-white/60 hover:text-[#44435e]"
+                        className="crystal-focus rounded-full p-1.5 text-ui-faint transition hover:bg-white/60 hover:text-[#44435e]"
                         aria-label={`Archive ${thread.name}`}
                       >
                         <Icon name="close" size={12} />
@@ -226,7 +226,7 @@ export default function PersonalAtlas() {
           {/* Types you explore most — quiet, honest */}
           {atlas.recentTypes.length > 0 && (
             <div className="mt-5 flex flex-wrap items-center gap-2">
-              <span className="text-[11px] font-medium text-[#8b8aa0]">You wander most in:</span>
+              <span className="text-[11px] font-medium text-ui-faint">You wander most in:</span>
               {atlas.recentTypes.map(({ type, count }) => (
                 <span
                   key={type}
@@ -245,7 +245,7 @@ export default function PersonalAtlas() {
               role="alertdialog"
               aria-label="Clear exploration history"
             >
-              <p className="text-[12.5px] font-medium text-[#232136]">
+              <p className="text-[12.5px] font-medium text-ui-ink">
                 Clear your whole atlas? This erases every thread, step and
                 bookmark — on this device only. It cannot be undone.
               </p>
@@ -269,7 +269,7 @@ export default function PersonalAtlas() {
           )}
         </>
       )}      {/* Honesty footer — where this data lives */}
-      <p className="mt-5 text-[11px] leading-relaxed text-[#8b8aa0]">
+      <p className="mt-5 text-[11px] leading-relaxed text-ui-faint">
         Kept privately on this device — never uploaded, never sold.
       </p>
     </CrystalSurface>

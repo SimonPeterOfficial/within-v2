@@ -9,7 +9,7 @@
 
 import { NextResponse } from "next/server";
 import { requireUser } from "@/lib/auth/server";
-import { rateLimit } from "@/lib/auth/rate-limit";
+import { rateLimit, rateLimitResponse } from "@/lib/auth/rate-limit";
 import {
   getConversationPartner,
   listMessages,
@@ -51,9 +51,8 @@ export async function POST(request: Request, { params }: Params) {
 
   // Messages are the most abuse-sensitive surface: 30 per minute.
   const limited = await rateLimit(`messages:${user.id}`, 30, 60_000);
-  if (!limited.ok) {
-    return NextResponse.json({ ok: false, error: "Slow down a little." }, { status: 429 });
-  }
+  const limitedResponse = rateLimitResponse(limited, "Slow down a little.");
+  if (limitedResponse) return limitedResponse;
 
   const { id } = await params;
   let body: { body?: unknown };

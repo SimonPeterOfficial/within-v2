@@ -13,14 +13,15 @@ export const dynamic = "force-dynamic";
 import { NextResponse } from "next/server";
 import { requireUser } from "@/lib/auth/server";
 import { answerLyraQuestion } from "@/lib/lyra/answer";
-import { rateLimit } from "@/lib/auth/rate-limit";
+import { rateLimit, rateLimitResponse } from "@/lib/auth/rate-limit";
 
 export async function POST(request: Request) {
   const user = await requireUser();
   if (!user) return NextResponse.json({ ok: false, error: "Sign in required." }, { status: 401 });
 
   const limited = await rateLimit(`lyra:ask:${user.id}`, 30, 60_000);
-  if (!limited.ok) return NextResponse.json({ ok: false, error: "Too many questions — pause a moment." }, { status: 429 });
+  const limitedResponse = rateLimitResponse(limited, "Too many questions — pause a moment.");
+  if (limitedResponse) return limitedResponse;
 
   let body: { question?: string };
   try {

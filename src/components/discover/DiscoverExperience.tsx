@@ -36,7 +36,14 @@ const statusTone = (status?: string): "mood" | "emerald" | "warm" | "neutral" | 
  * static catalog when nothing is provided — one surface, two honest data
  * sources, zero duplicated UI.
  */
-export default function DiscoverExperience({ entries }: { entries?: UniverseEntry[] }) {
+export default function DiscoverExperience({
+  entries,
+  error = null,
+}: {
+  entries?: UniverseEntry[];
+  /** Truthful notice when the live catalogue could not be read. */
+  error?: string | null;
+}) {
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<UniverseFilter>("All");
   const [view, setView] = useState<"grid" | "constellation">("grid");
@@ -79,6 +86,15 @@ export default function DiscoverExperience({ entries }: { entries?: UniverseEntr
 
   return (
     <Container>
+      {error && (
+        <p
+          role="status"
+          className="mx-auto mb-6 max-w-2xl text-center text-[13px] leading-relaxed text-ui-soft"
+        >
+          {error}
+        </p>
+      )}
+
       {/* Search — the whole universe behind one field */}
       <div className="mx-auto max-w-2xl">
         <SearchField value={query} onChange={setQuery} autoFocus />
@@ -91,10 +107,10 @@ export default function DiscoverExperience({ entries }: { entries?: UniverseEntr
       {/* View toggle — Grid or Constellation */}
       {!searching && (
         <div className="mt-6 flex items-center gap-3">
-          <span className="text-[11px] font-semibold uppercase tracking-[0.3em] text-[rgba(var(--mood-rgb),0.6)]">
+          <span className="text-[11px] font-semibold uppercase tracking-[0.3em] text-[rgba(167,139,250,0.72)]">
             View
           </span>
-          <div className="flex items-center rounded-xl border border-white/[0.14] bg-white/[0.03] p-1 backdrop-blur">
+          <div className="flex items-center rounded-xl border border-[var(--ely-border-subtle)] bg-[rgba(246,240,229,0.03)] p-1 backdrop-blur">
             <button
               type="button"
               onClick={() => setView("grid")}
@@ -102,8 +118,8 @@ export default function DiscoverExperience({ entries }: { entries?: UniverseEntr
               aria-pressed={view === "grid"}
               className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-colors ${
                 view === "grid"
-                  ? "bg-white/[0.12] text-white ring-1 ring-[rgba(var(--mood-rgb),0.5)]"
-                  : "text-[rgba(var(--mood-rgb),0.4)] hover:bg-white/[0.06]"
+                  ? "bg-[rgba(139,92,246,0.18)] text-[var(--ely-text-primary)] ring-1 ring-[rgba(167,139,250,0.28)]"
+                  : "text-[var(--ely-text-muted)] hover:bg-[rgba(246,240,229,0.06)] hover:text-[var(--ely-text-primary)]"
               }`}
             >
               <Icon name="book" size={13} />
@@ -115,8 +131,8 @@ export default function DiscoverExperience({ entries }: { entries?: UniverseEntr
               aria-pressed={view === "constellation"}
               className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-colors ${
                 view === "constellation"
-                  ? "bg-white/[0.12] text-white ring-1 ring-[rgba(var(--mood-rgb),0.5)]"
-                  : "text-[rgba(var(--mood-rgb),0.4)] hover:bg-white/[0.06]"
+                  ? "bg-[rgba(139,92,246,0.18)] text-[var(--ely-text-primary)] ring-1 ring-[rgba(167,139,250,0.28)]"
+                  : "text-[var(--ely-text-muted)] hover:bg-[rgba(246,240,229,0.06)] hover:text-[var(--ely-text-primary)]"
               }`}
             >
               <Icon name="sparkles" size={13} />
@@ -129,7 +145,7 @@ export default function DiscoverExperience({ entries }: { entries?: UniverseEntr
       {!searching && !serendipityDismissed && (
         <div className="mt-12">
           {serendipityLoading ? (
-            <div className="flex items-center gap-3 text-xs text-gray-400/70">
+            <div className="flex items-center gap-3 text-xs text-[var(--ely-text-muted)]">
               <span className="h-3 w-3 rounded-full border-[2px] border-current animate-spin" />
               <span>Something unexpected is gathering…</span>
             </div>
@@ -138,14 +154,14 @@ export default function DiscoverExperience({ entries }: { entries?: UniverseEntr
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-              className="relative overflow-hidden rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur"
+              className="relative overflow-hidden rounded-3xl border border-[var(--ely-border-subtle)] bg-[linear-gradient(180deg,rgba(246,240,229,0.05),rgba(246,240,229,0.02))] p-6 backdrop-blur-md shadow-[0_16px_45px_rgba(0,0,0,0.18)]"
             >
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-2">
-                  <div className="h-8 w-8 rounded-full bg-[linear-gradient(135deg,#a78bfa_0%,#34d399_100%)] flex items-center justify-center">
+                  <div className="h-8 w-8 rounded-full bg-[linear-gradient(135deg,#8b5cf6_0%,#d8c7a1_100%)] flex items-center justify-center">
                     <Icon name="sparkles" size={14} className="text-white" />
                   </div>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-[#a78bfa]">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-[var(--ely-accent-lilac)]">
                     This crossed your path
                   </p>
                 </div>
@@ -153,7 +169,7 @@ export default function DiscoverExperience({ entries }: { entries?: UniverseEntr
                   type="button"
                   onClick={() => setSerendipityDismissed(true)}
                   aria-label="Dismiss serendipity suggestion"
-                  className="rounded-full p-1 text-gray-400 transition hover:bg-white/10 hover:text-white"
+                  className="rounded-full p-1 text-[var(--ely-text-muted)] transition hover:bg-[rgba(246,240,229,0.08)] hover:text-[var(--ely-text-primary)]"
                 >
                   <Icon name="close" size={12} />
                 </button>
@@ -168,7 +184,7 @@ export default function DiscoverExperience({ entries }: { entries?: UniverseEntr
                     meta={item.category ?? undefined}
                     href={`/content/${item.id}`}
                     cover={{
-                      gradient: item.coverGradient ?? "from-white/10 via-white/5 to-transparent",
+                      gradient: item.coverGradient ?? "from-[rgba(167,139,250,0.22)] via-[rgba(246,240,229,0.06)] to-transparent",
                       emoji: item.coverEmoji ?? "✦",
                     }}
                     variant="compact"
@@ -183,7 +199,7 @@ export default function DiscoverExperience({ entries }: { entries?: UniverseEntr
               </div>
             </motion.div>
           ) : (
-            <div className="flex items-center justify-center gap-2 text-xs text-gray-500/60 py-4">
+            <div className="flex items-center justify-center gap-2 text-xs text-[var(--ely-text-muted)] py-4">
               <span aria-hidden>✦</span>
               <span>The path is quiet here. Explore a shelf instead.</span>
               <span aria-hidden>✦</span>
@@ -201,7 +217,7 @@ export default function DiscoverExperience({ entries }: { entries?: UniverseEntr
             <div className="mt-16">
               <div className="flex items-end justify-between">
                 <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.35em] text-emerald-400">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.35em] text-[rgba(167,139,250,0.78)]">
                     Featured
                   </p>
                   <h2 className="mt-2 font-display text-2xl font-medium tracking-[-0.02em]">
@@ -253,7 +269,7 @@ export default function DiscoverExperience({ entries }: { entries?: UniverseEntr
             <div className="mt-16">
               <div className="flex items-end justify-between">
                 <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.35em] text-emerald-400">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.35em] text-[rgba(167,139,250,0.78)]">
                     New
                   </p>
                   <h2 className="mt-2 font-display text-2xl font-medium tracking-[-0.02em]">
@@ -368,7 +384,7 @@ export default function DiscoverExperience({ entries }: { entries?: UniverseEntr
       </div>
 
       {searching && results.length > 0 && (
-        <p className="mt-8 text-center text-xs text-gray-600">
+        <p className="mt-8 text-center text-xs text-[var(--ely-text-muted)]">
           {results.length} {results.length === 1 ? "thing" : "things"} found
           {serverDriven ? "." : " — all kept in this browser, nothing sent anywhere."}
         </p>

@@ -12,8 +12,6 @@ import WhileYouWereAway from "@/components/sanctuary/WhileYouWereAway";
 import AuriOrb from "@/components/sanctuary/AuriOrb";
 import HomeDock from "@/components/home/HomeDock";
 import MicroDiscoveries from "@/components/effects/MicroDiscoveries";
-import EnvironmentLayers from "@/components/effects/EnvironmentLayers";
-import AmbientLight from "@/components/effects/AmbientLight";
 import ContextualRail from "@/components/home/ContextualRail";
 import { UNIVERSE_NAV } from "@/lib/navigation";
 import { listPublishedContent } from "@/lib/content-service";
@@ -66,12 +64,7 @@ export default async function HomePage() {
   ];
 
   return (
-    <div className="crystal-world relative min-h-screen overflow-hidden text-[#232136]">
-      {/* ═══ The living environment ═══ */}
-      <EnvironmentLayers />
-      <AmbientLight />
-
-      <AppShell items={shellItems}>
+    <AppShell items={shellItems} atmosphere="dusk">
         <TopBar />
 
         {/* Continuity — renders only when something real happened since the
@@ -79,13 +72,12 @@ export default async function HomePage() {
         <WhileYouWereAway />
 
         {/* ═══ Hero + right rail — spatial composition ═══ */}
-        <div className="relative z-10 mx-auto grid w-full max-w-[1440px] gap-4 px-4 py-4 xl:px-6 lg:grid-cols-[1fr_300px]">
-          <div className="flex min-w-0 flex-col gap-4">
+        <div className="relative z-10 mx-auto grid w-full max-w-[1440px] gap-5 px-4 py-5 xl:px-6 lg:grid-cols-[minmax(0,1fr)_320px]">
+          <div className="flex min-w-0 flex-col gap-5">
             <HomeHero featured={featured[0]} />
-            {/* ModuleShelf provides a compact, accessible module navigator — replaces WorldPortals here. */}
             <ModuleShelf items={shellItems} available={availableRoutes} />
           </div>
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-5">
             <HomeRail />
             <ContextualRail
               title="Continue exploring"
@@ -99,17 +91,16 @@ export default async function HomePage() {
         </div>
 
         {/* ═══ The trio row — feed · messages · sanctuary ═══ */}
-        <div className="relative z-10 mx-auto grid w-full max-w-[1440px] gap-4 px-4 pb-6 xl:px-6 lg:grid-cols-[1.6fr_0.85fr_0.75fr] lg:pb-28">
+        <div className="relative z-10 mx-auto grid w-full max-w-[1440px] gap-5 px-4 pb-8 xl:px-6 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,0.85fr)_minmax(0,0.8fr)]">
           <FeedPanel entries={entries} error={feedError} />
           <MessagesPanel />
           <SanctuaryPanel />
         </div>
-      </AppShell>
 
       <HomeDock />
       <ReturningGreeting />
       <AuriOrb />
       <MicroDiscoveries />
-    </div>
+    </AppShell>
   );
 }

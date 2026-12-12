@@ -36,28 +36,26 @@ export default async function StudioPage() {
   await touchUserActivity(user.id);
 
   return (
-    <div className="crystal-world relative min-h-screen overflow-hidden text-[#232136]">
-      <AppShell items={shellItems}>
-        <WorldHero
-          eyebrow="Studio"
-          title="Your creative workspace"
-          subtitle="Drafts, publishing, and honest numbers — a quiet, focused place to create."
-          worldClass="world-studio"
-        />
-        <div className="relative z-10 px-4 pb-28 md:px-6">
-          <StudioWorkspace creatorName={user.name} />
-          <div className="mt-6">
-            <ContextualRail
-              title="Your creative universe"
-              destinations={[
-                { label: "Creators", href: "/creators", icon: "star", line: "Real people. Real stories." },
-                { label: "Originals", href: "/originals", icon: "originals", line: "Films, series & more" },
-                { label: "Communities", href: "/communities", icon: "users", line: "Find your people" },
-              ]}
-            />
-          </div>
+    <AppShell items={shellItems}>
+      <WorldHero
+        eyebrow="Studio"
+        title="Your creative workspace"
+        subtitle="Drafts, publishing, and honest numbers — a quiet, focused place to create."
+        worldClass="world-studio"
+      />
+      <div className="relative z-10 px-4 pb-28 md:px-6">
+        <StudioWorkspace creatorName={user.name} />
+        <div className="mt-6">
+          <ContextualRail
+            title="Your creative universe"
+            destinations={[
+              { label: "Creators", href: "/creators", icon: "star", line: "Real people. Real stories." },
+              { label: "Originals", href: "/originals", icon: "originals", line: "Films, series & more" },
+              { label: "Communities", href: "/communities", icon: "users", line: "Find your people" },
+            ]}
+          />
         </div>
-      </AppShell>
-    </div>
+      </div>
+    </AppShell>
   );
 }

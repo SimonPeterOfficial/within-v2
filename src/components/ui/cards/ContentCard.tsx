@@ -219,7 +219,7 @@ export default function ContentCard({
           <Link
             href={href!}
             aria-label={title}
-            className="flex h-full flex-col rounded-[calc(1.5rem-1px)] outline-none focus-visible:ring-2 focus-visible:ring-[rgba(var(--mood-rgb),0.6)] focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+            className="flex h-full flex-col rounded-[calc(1.5rem-1px)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--ely-focus-ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[#07060c]"
           >
             {surface}
           </Link>

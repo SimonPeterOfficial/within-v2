@@ -40,7 +40,7 @@ export function WithInLoading({
           <div className="h-2.5 w-1/2 rounded-full bg-white/30" />
         </div>
       </div>
-      <p className="mt-4 text-[12px] text-[#8b8aa0]">{label}…</p>
+      <p className="mt-4 text-[12px] text-ui-faint">{label}…</p>
     </div>
   );
 }
@@ -78,11 +78,11 @@ export function WithInEmpty({
         <Icon name={icon} size={22} className="text-[#8b7ce6]" strokeWidth={1.5} />
       </div>
       <h3 className="mt-4 font-display text-[18px] font-medium text-[#2c2a48]">{title}</h3>
-      <p className="mt-2 text-[13px] leading-relaxed text-[#8b8aa0]">{description}</p>
+      <p className="mt-2 text-[13px] leading-relaxed text-ui-faint">{description}</p>
       {action && (
         <a
           href={action.href}
-          className="crystal-focus mt-5 inline-flex items-center gap-2 rounded-full bg-white/55 px-5 py-2.5 text-[13px] font-semibold text-[#232136] ring-1 ring-white/70 transition hover:bg-white/80"
+          className="crystal-focus mt-5 inline-flex items-center gap-2 rounded-full bg-white/55 px-5 py-2.5 text-[13px] font-semibold text-ui-ink ring-1 ring-white/70 transition hover:bg-white/80"
         >
           {action.label}
           <Icon name="forward" size={12} />
@@ -124,12 +124,12 @@ export function WithInError({
         <Icon name="close" size={22} className="text-rose-400" strokeWidth={1.5} />
       </div>
       <h3 className="mt-4 font-display text-[18px] font-medium text-[#2c2a48]">{title}</h3>
-      <p className="mt-2 text-[13px] leading-relaxed text-[#8b8aa0]">{description}</p>
+      <p className="mt-2 text-[13px] leading-relaxed text-ui-faint">{description}</p>
       {onRetry && (
         <button
           type="button"
           onClick={onRetry}
-          className="crystal-focus mt-5 inline-flex items-center gap-2 rounded-full bg-white/55 px-5 py-2.5 text-[13px] font-semibold text-[#232136] ring-1 ring-white/70 transition hover:bg-white/80"
+          className="crystal-focus mt-5 inline-flex items-center gap-2 rounded-full bg-white/55 px-5 py-2.5 text-[13px] font-semibold text-ui-ink ring-1 ring-white/70 transition hover:bg-white/80"
         >
           Try again
           <Icon name="forward" size={12} />

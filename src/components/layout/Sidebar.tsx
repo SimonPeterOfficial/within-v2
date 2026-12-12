@@ -178,11 +178,11 @@ export default function Sidebar({ items }: SidebarProps) {
             <span
               key={item.label}
               className={`relative block w-full ${
-                item.divider ? "before:absolute before:inset-x-4 before:top-0 before:h-px before:bg-white/[0.1]" : ""
+                item.divider ? "before:absolute before:inset-x-4 before:top-0 before:h-px before:bg-[var(--ui-line)]" : ""
               }`}
             >
               {item.group && items[index - 1]?.group !== item.group && (
-                <p className="px-3 pb-1 pt-3 text-[9px] font-semibold uppercase tracking-[0.34em] text-[#8b8aa0]/80">
+                <p className="px-3 pb-1 pt-3 text-[9px] font-semibold uppercase tracking-[0.34em] text-[var(--ui-ink-soft)]/80">
                   {item.group}
                 </p>
               )}
@@ -208,8 +208,8 @@ export default function Sidebar({ items }: SidebarProps) {
         </div>
 
         {/* ── You — the presence bubble ─────────────────────────────── */}
-        <div className="group/usercard relative shrink-0 border-t border-white/40 p-2">
-          <p className="px-2.5 pb-1 pt-1 text-[8px] font-semibold uppercase tracking-[0.34em] text-[#8b8aa0]/75">
+        <div className="group/usercard relative shrink-0 border-t border-[var(--ui-line)] p-2">
+          <p className="px-2.5 pb-1 pt-1 text-[8px] font-semibold uppercase tracking-[0.34em] text-[var(--ui-ink-soft)]/75">
             Your world
           </p>
           <button
@@ -217,7 +217,7 @@ export default function Sidebar({ items }: SidebarProps) {
             onClick={() => setUserCardOpen((openState) => !openState)}
             aria-expanded={userCardOpen}
             aria-label="Your account"
-            className="crystal-focus flex w-full items-center gap-2.5 rounded-2xl px-1 py-1.5 text-left transition hover:bg-white/45"
+            className="crystal-focus flex w-full items-center gap-2.5 rounded-2xl px-1 py-1.5 text-left transition hover:bg-[var(--ui-surface)]"
           >
             <span className="relative shrink-0">
               <span className="flex h-9 w-9 items-center justify-center rounded-full bg-linear-to-br from-[#e9c9a8] to-[#cfa8e2] text-[12px] font-bold text-[#3a3160] ring-2 ring-white/80">
@@ -232,14 +232,14 @@ export default function Sidebar({ items }: SidebarProps) {
               <span className="block truncate text-[12.5px] font-semibold ink-title">
                 {user?.name ?? "You"}
               </span>
-              <span className="block truncate text-[10.5px] text-[#8b8aa0]">
+              <span className="block truncate text-[10.5px] text-[var(--ui-ink-soft)]">
                 Online
               </span>
             </span>
             <Icon
               name="dots"
               size={14}
-              className={`hidden shrink-0 text-[#8b8aa0] transition-transform lg:block ${userCardOpen ? "rotate-90" : ""}`}
+              className={`hidden shrink-0 text-[var(--ui-ink-soft)] transition-transform lg:block ${userCardOpen ? "rotate-90" : ""}`}
             />
           </button>
 
@@ -281,7 +281,7 @@ export default function Sidebar({ items }: SidebarProps) {
           </AnimatePresence>
 
           {/* The worlds' promise */}
-          <p className="pb-1.5 pt-1 text-center text-[9px] font-semibold uppercase tracking-[0.28em] text-[#8b8aa0]/80">
+          <p className="pb-1.5 pt-1 text-center text-[9px] font-semibold uppercase tracking-[0.28em] text-[var(--ui-ink-soft)]/80">
             Explore · Connect · Grow
           </p>
         </div>
@@ -350,7 +350,7 @@ export default function Sidebar({ items }: SidebarProps) {
                       className="relative block w-full"
                     >
                       {item.group && items[index - 1]?.group !== item.group && (
-                        <p className="px-3 pb-1 pt-3 text-[9px] font-semibold uppercase tracking-[0.34em] text-[#8b8aa0]/80">
+                        <p className="px-3 pb-1 pt-3 text-[9px] font-semibold uppercase tracking-[0.34em] text-[var(--ui-ink-soft)]/80">
                           {item.group}
                         </p>
                       )}
@@ -380,7 +380,7 @@ export default function Sidebar({ items }: SidebarProps) {
               </nav>
 
               <div className="mt-6 border-t border-white/50 p-3">
-                <p className="px-2.5 pb-1.5 text-[8px] font-semibold uppercase tracking-[0.34em] text-[#8b8aa0]/75">
+                <p className="px-2.5 pb-1.5 text-[8px] font-semibold uppercase tracking-[0.34em] text-[var(--ui-ink-soft)]/75">
                   Your world
                 </p>
                 {isAuthenticated ? (
@@ -397,7 +397,7 @@ export default function Sidebar({ items }: SidebarProps) {
                       </span>
                       <div className="min-w-0">
                         <p className="truncate text-sm font-semibold ink-title">{user?.name}</p>
-                        <p className="truncate text-xs text-[#8b8aa0]">{user?.email}</p>
+                        <p className="truncate text-xs text-[var(--ui-ink-soft)]">{user?.email}</p>
                       </div>
                     </div>
                     <button
@@ -420,7 +420,7 @@ export default function Sidebar({ items }: SidebarProps) {
                   </Link>
                 )}
                 <div className="mt-3 flex items-center justify-between">
-                  <p className="text-[9px] font-semibold uppercase tracking-[0.28em] text-[#8b8aa0]/80">
+                  <p className="text-[9px] font-semibold uppercase tracking-[0.28em] text-[var(--ui-ink-soft)]/80">
                     Explore · Connect · Grow
                   </p>
                   <ThemeToggle />

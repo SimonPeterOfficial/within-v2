@@ -22,16 +22,58 @@ import type {
 
 const API = "/api/auth";
 
-async function postJson<T>(path: string, body: unknown): Promise<T> {
-  const response = await fetch(`${API}${path}`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(body),
-  });
-  return (await response.json()) as T;
+type ApiFailure = { ok: false; error: string };
+
+function apiFailure(error: string): ApiFailure {
+  return { ok: false, error };
 }
 
-type ApiResult = { ok: true; session: AuthSession } | { ok: false; error: string };
+/**
+ * Posts JSON and always resolves to a usable result.
+ *
+ * A failed sign-in must never leave the form waiting: network errors, non-JSON
+ * 500s from the server, and unexpected response shapes are converted into a
+ * normal `{ ok: false, error }` result that every caller already understands.
+ */
+async function postJson<T>(path: string, body: unknown): Promise<T | ApiFailure> {
+  let response: Response;
+  try {
+    response = await fetch(`${API}${path}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+  } catch {
+    return apiFailure("The server is unreachable. Check your connection and try again.");
+  }
+
+  let data: unknown;
+  try {
+    data = await response.json();
+  } catch {
+    return apiFailure(
+      response.ok
+        ? "The server returned an unexpected response. Please try again."
+        : `The server could not complete the request (${response.status}).`,
+    );
+  }
+
+  if (!response.ok) {
+    if (
+      data &&
+      typeof data === "object" &&
+      "error" in data &&
+      typeof (data as { error?: unknown }).error === "string"
+    ) {
+      return apiFailure((data as { error: string }).error);
+    }
+    return apiFailure(`The server could not complete the request (${response.status}).`);
+  }
+
+  return data as T;
+}
+
+type ApiResult = { ok: true; session: AuthSession } | ApiFailure;
 
 function toAuthResult(result: ApiResult): AuthResult {
   return result.ok ? { ok: true, session: result.session } : { ok: false, error: result.error };

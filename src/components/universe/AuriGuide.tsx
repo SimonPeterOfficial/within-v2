@@ -126,7 +126,7 @@ export default function AuriGuide() {
               <Link
                 href={whisper.destination}
                 onClick={() => setWhisper(null)}
-                className="crystal-focus rounded-full bg-white/60 px-3 py-1.5 text-[11.5px] font-semibold text-[#232136] ring-1 ring-white/80 transition hover:bg-white/85"
+                className="crystal-focus rounded-full bg-white/60 px-3 py-1.5 text-[11.5px] font-semibold text-ui-ink ring-1 ring-white/80 transition hover:bg-white/85"
               >
                 {whisper.cta}
               </Link>
@@ -146,7 +146,7 @@ export default function AuriGuide() {
             <button
               type="button"
               onClick={dismiss}
-              className="crystal-focus text-[10.5px] text-[#8b8aa0] transition hover:text-[#44435e]"
+              className="crystal-focus text-[10.5px] text-ui-faint transition hover:text-[#44435e]"
             >
               Not now
             </button>

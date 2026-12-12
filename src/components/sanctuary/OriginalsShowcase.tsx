@@ -26,7 +26,7 @@ export default function OriginalsShowcase() {
   const prefersReducedMotion = useReducedMotionSafe();
 
   return (
-    <section id="originals" className="relative scroll-mt-24 overflow-hidden py-24 text-white">
+    <section id="originals" className="relative scroll-mt-24 overflow-hidden py-24 text-[var(--ely-text-primary)]">
       <StarField count={28} seed={11} />
 
       {/* Section divider */}
@@ -41,13 +41,13 @@ export default function OriginalsShowcase() {
           viewport={{ once: true, amount: 0.3 }}
           className="text-center mb-12"
         >
-          <p className="text-[11px] font-semibold uppercase tracking-[0.35em] text-emerald-400/50">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.35em] text-[rgba(167,139,250,0.78)]">
             WithIn Originals
           </p>
           <h2 className="mt-5 font-display text-3xl font-medium leading-[1.08] tracking-[-0.02em] md:text-5xl">
             Made to be felt
           </h2>
-          <p className="mt-4 text-[15px] leading-relaxed text-gray-400/70 md:text-base">
+          <p className="mt-4 text-[15px] leading-relaxed text-[var(--ely-text-secondary)] md:text-base">
             Films, series, and books crafted for the way you feel.
           </p>
         </motion.div>
@@ -89,19 +89,19 @@ export default function OriginalsShowcase() {
 
                 <div className="relative z-10 flex h-full flex-col justify-between">
                   <div className="flex items-center gap-2">
-                    <span className="neo-chip rounded-full px-3 py-1 text-[10px] uppercase tracking-[0.2em] text-white">
+                    <span className="rounded-full border border-[rgba(246,240,229,0.16)] bg-[rgba(10,8,14,0.35)] px-3 py-1 text-[10px] uppercase tracking-[0.2em] text-[var(--ely-text-primary)] backdrop-blur">
                       ✦ WithIn Original
                     </span>
                   </div>
                   <div>
                     <h3 className="text-3xl font-black tracking-tight">{featured.title}</h3>
-                    <p className="mt-1.5 text-sm text-white/65">
+                    <p className="mt-1.5 text-sm text-[rgba(246,240,229,0.72)]">
                       {featured.type} · {featured.duration}
                     </p>
-                    <p className="mt-0.5 text-xs text-white/40">
+                    <p className="mt-0.5 text-xs text-[rgba(246,240,229,0.52)]">
                       A {featured.type.toLowerCase()} by {featured.creator}
                     </p>
-                    <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/70">
+                    <p className="mt-4 max-w-sm text-sm leading-relaxed text-[rgba(246,240,229,0.78)]">
                       {featured.description}
                     </p>
                   </div>
@@ -111,12 +111,12 @@ export default function OriginalsShowcase() {
           </BentoCard>
 
           <BentoCard size="tall" className="md:col-span-1">
-            <div className="flex h-full flex-col gap-4 rounded-2xl border border-white/[0.06] bg-white/[0.03] p-7 backdrop-blur-xl">
-              <p className="text-[11px] uppercase tracking-[0.3em] text-emerald-400/70">
+            <div className="flex h-full flex-col gap-4 rounded-2xl border border-[var(--ely-border-subtle)] bg-[linear-gradient(180deg,rgba(246,240,229,0.055),rgba(246,240,229,0.02))] p-7 backdrop-blur-xl shadow-[0_16px_45px_rgba(0,0,0,0.18)]">
+              <p className="text-[11px] uppercase tracking-[0.3em] text-[rgba(167,139,250,0.78)]">
                 Featured original
               </p>
               <h4 className="font-display text-lg font-medium leading-snug">{featured.title}</h4>
-              <p className="text-sm leading-relaxed text-gray-500">
+              <p className="text-sm leading-relaxed text-[var(--ely-text-muted)]">
                 {featured.description}
               </p>
               <Button href={`/originals/${featured.id}`} variant="primary" size="md" className="mt-auto w-fit">
@@ -157,10 +157,10 @@ export default function OriginalsShowcase() {
                 </div>
                 <div className="mt-2.5 flex items-center justify-between">
                   <div className="min-w-0">
-                    <h4 className="truncate text-sm font-semibold text-white/90">{original.title}</h4>
-                    <p className="truncate text-[11px] text-gray-500">{original.creator}</p>
+                    <h4 className="truncate text-sm font-semibold text-[var(--ely-text-primary)]">{original.title}</h4>
+                    <p className="truncate text-[11px] text-[var(--ely-text-muted)]">{original.creator}</p>
                   </div>
-                  <p className="ml-3 shrink-0 text-[11px] text-gray-500">{original.duration}</p>
+                  <p className="ml-3 shrink-0 text-[11px] text-[var(--ely-text-muted)]">{original.duration}</p>
                 </div>
               </div>
             ))}

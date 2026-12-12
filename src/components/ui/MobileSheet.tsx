@@ -65,12 +65,12 @@ export default function MobileSheet({ open, onClose, title, children }: MobileSh
             {/* Header */}
             {title && (
               <div className="mb-4 flex items-center justify-between">
-                <h2 className="font-display text-[18px] font-medium text-[#232136]">{title}</h2>
+                <h2 className="font-display text-[18px] font-medium text-ui-ink">{title}</h2>
                 <button
                   type="button"
                   onClick={onClose}
                   aria-label="Close"
-                  className="crystal-focus flex h-9 w-9 items-center justify-center rounded-full border border-white/60 bg-white/50 text-[#5f5e74] transition hover:bg-white/75 hover:text-[#232136]"
+                  className="crystal-focus flex h-9 w-9 items-center justify-center rounded-full border border-white/60 bg-white/50 text-ui-soft transition hover:bg-white/75 hover:text-ui-ink"
                 >
                   <Icon name="close" size={16} />
                 </button>

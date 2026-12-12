@@ -23,7 +23,7 @@ export default function WorldBreadcrumb({
   if (items.length <= 1) return null;
 
   return (
-    <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-[11px] text-[#8b8aa0]">
+    <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-[11px] text-ui-faint">
       {items.map((item, i) => (
         <span key={item.label} className="flex items-center gap-1.5">
           {i > 0 && <Icon name="chevronRight" size={10} className="text-[#b0b0c0]" />}
@@ -35,7 +35,7 @@ export default function WorldBreadcrumb({
               {item.label}
             </Link>
           ) : (
-            <span className="text-[#5f5e74]">{item.label}</span>
+            <span className="text-ui-soft">{item.label}</span>
           )}
         </span>
       ))}

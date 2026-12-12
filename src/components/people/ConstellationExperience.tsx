@@ -80,7 +80,7 @@ export default function ConstellationExperience() {
           aria-pressed={kindFilter === "all"}
           className={`crystal-focus rounded-full px-3.5 py-1.5 text-[12px] font-semibold ring-1 transition ${
             kindFilter === "all"
-              ? "bg-[#232136] text-white ring-[#232136]"
+              ? "bg-ui-ink text-white ring-ui-ink"
               : "bg-white/50 text-[#44435e] ring-white/70 hover:bg-white/75"
           }`}
         >
@@ -94,7 +94,7 @@ export default function ConstellationExperience() {
             aria-pressed={kindFilter === kind}
             className={`crystal-focus flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[12px] font-semibold ring-1 transition ${
               kindFilter === kind
-                ? "bg-[#232136] text-white ring-[#232136]"
+                ? "bg-ui-ink text-white ring-ui-ink"
                 : "bg-white/50 text-[#44435e] ring-white/70 hover:bg-white/75"
             }`}
           >
@@ -180,7 +180,7 @@ export default function ConstellationExperience() {
                     <span aria-hidden>{node.emoji}</span>
                   </span>
                   <span
-                    className={`pointer-events-none absolute left-1/2 top-full mt-1.5 -translate-x-1/2 whitespace-nowrap rounded-lg bg-white/80 px-2 py-0.5 text-[10.5px] font-semibold text-[#232136] opacity-0 ring-1 ring-white/70 backdrop-blur transition-opacity group-hover:opacity-100 ${
+                    className={`pointer-events-none absolute left-1/2 top-full mt-1.5 -translate-x-1/2 whitespace-nowrap rounded-lg bg-white/80 px-2 py-0.5 text-[10.5px] font-semibold text-ui-ink opacity-0 ring-1 ring-white/70 backdrop-blur transition-opacity group-hover:opacity-100 ${
                       isFocus ? "opacity-100" : ""
                     }`}
                   >
@@ -201,11 +201,11 @@ export default function ConstellationExperience() {
                 className="absolute left-4 top-4 max-w-[280px]"
               >
                 <div className="rounded-2xl bg-white/75 px-4 py-3 ring-1 ring-white/80 backdrop-blur">
-                  <p className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.3em] text-[#8b8aa0]">
+                  <p className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.3em] text-ui-faint">
                     <Icon name="discover" size={11} className="text-[#7c6ce0]" />
                     Focused on
                   </p>
-                  <p className="mt-1 truncate font-display text-[15px] font-medium text-[#232136]">
+                  <p className="mt-1 truncate font-display text-[15px] font-medium text-ui-ink">
                     {focus.center.title}
                   </p>
                   <button
@@ -221,7 +221,7 @@ export default function ConstellationExperience() {
           </AnimatePresence>
 
           {/* Scale note — the sky is curated, not a popularity map */}
-          <p className="absolute bottom-3 right-4 text-[10px] font-medium text-[#8b8aa0]">
+          <p className="absolute bottom-3 right-4 text-[10px] font-medium text-ui-faint">
             A curated landscape, not a popularity map.
           </p>
         </div>
@@ -238,10 +238,10 @@ export default function ConstellationExperience() {
             className="mt-4"
           >
             <CrystalSurface level="soft" depth="medium" className="p-5">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.4em] text-[#8b8aa0]">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.4em] text-ui-faint">
                 {KIND_META[focus.center.kind].label} · connections
               </p>
-              <p className="mt-1 font-display text-lg font-medium text-[#232136]">
+              <p className="mt-1 font-display text-lg font-medium text-ui-ink">
                 {focus.center.title}
               </p>
               <p className="mt-0.5 text-[12.5px] text-[#6f6e88]">{focus.center.subtitle}</p>
@@ -257,10 +257,10 @@ export default function ConstellationExperience() {
                         <span aria-hidden>{other.emoji}</span>
                       </span>
                       <span className="min-w-0">
-                        <span className="block truncate text-[12.5px] font-semibold text-[#232136]">
+                        <span className="block truncate text-[12.5px] font-semibold text-ui-ink">
                           {other.title}
                         </span>
-                        <span className="block truncate text-[10.5px] text-[#8b8aa0]">
+                        <span className="block truncate text-[10.5px] text-ui-faint">
                           {relationLabel(relation, "out")}
                         </span>
                       </span>
@@ -273,7 +273,7 @@ export default function ConstellationExperience() {
                   </li>
                 ))}
                 {focus.relationships.length === 0 && (
-                  <li className="text-[12px] text-[#8b8aa0]">
+                  <li className="text-[12px] text-ui-faint">
                     No mapped connections yet — a quiet corner of the sky.
                   </li>
                 )}
@@ -309,14 +309,14 @@ function ListNode({ node, onFocus }: { node: ConstellationNode; onFocus: (id: st
     <div className="border-t border-white/60 py-3 first:border-t-0">
       <div className="flex items-center justify-between gap-3">
         <Link href={node.href} className="min-w-0 flex-1">
-          <span className="flex items-center gap-2 text-[13px] font-semibold text-[#232136] hover:text-[#5b4bc4]">
+          <span className="flex items-center gap-2 text-[13px] font-semibold text-ui-ink hover:text-[#5b4bc4]">
             <span aria-hidden>{node.emoji}</span>
             <span className="truncate">{node.title}</span>
-            <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#8b8aa0]">
+            <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-ui-faint">
               {node.kind}
             </span>
           </span>
-          <span className="mt-0.5 block truncate pl-6 text-[11.5px] text-[#8b8aa0]">
+          <span className="mt-0.5 block truncate pl-6 text-[11.5px] text-ui-faint">
             {node.subtitle}
           </span>
         </Link>

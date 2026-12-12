@@ -17,24 +17,36 @@ import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { adminResetTokens } from "@/lib/db/schema";
 import { eq } from "drizzle-orm";
-import { rateLimit, clientKeyFrom } from "@/lib/auth/rate-limit";
+import { rateLimitHeaders, rateLimitRequest } from "@/lib/auth/rate-limit";
+import { readBoundedJson } from "@/lib/auth/request-body";
 
 export async function POST(request: Request) {
   // Rate limit: 5 attempts per hour per IP
-  const clientKey = clientKeyFrom(request);
-  const rateResult = await rateLimit(`admin-reset-confirm:${clientKey}`, 5, 60 * 60 * 1000);
+  const rateResult = await rateLimitRequest(request, {
+    namespace: "admin-reset-confirm", limit: 5, windowMs: 60 * 60_000,
+    fallbackLimit: 50, fallbackWindowMs: 60 * 60_000,
+  });
   if (!rateResult.ok) {
     return NextResponse.json(
       { ok: false, error: "Too many requests. Please try again later." },
-      { status: 429 }
+      { status: 429, headers: rateLimitHeaders(rateResult) }
     );
   }
 
   try {
-    const body = await request.json();
-    const { token, newPassword } = body as { token?: string; newPassword?: string };
+    const parsed = await readBoundedJson(request, 8 * 1024);
+    if (!parsed.ok) {
+      return NextResponse.json(
+        { ok: false, error: parsed.reason === "too_large" ? "Request body is too large." : "Invalid request." },
+        { status: parsed.reason === "too_large" ? 413 : 400 },
+      );
+    }
+    if (typeof parsed.value !== "object" || parsed.value === null || Array.isArray(parsed.value)) {
+      return NextResponse.json({ ok: false, error: "Invalid request." }, { status: 400 });
+    }
+    const { token, newPassword } = parsed.value as { token?: string; newPassword?: string };
 
-    if (!token || !newPassword) {
+    if (typeof token !== "string" || !token || typeof newPassword !== "string" || !newPassword) {
       return NextResponse.json(
         { ok: false, error: "Token and new password are required." },
         { status: 400 }

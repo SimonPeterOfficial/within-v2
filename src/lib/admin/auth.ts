@@ -18,7 +18,6 @@
 import { cookies } from "next/headers";
 import { createSignedToken, verifySignedToken } from "@/lib/auth/session-token";
 import { verifyPassword } from "@/lib/auth/password";
-import { getDbAdminCredential } from "@/lib/admin/credentials";
 
 /* ── Configuration ───────────────────────────────────────────────────── */
 
@@ -79,6 +78,7 @@ export type AdminSession = {
  * reset-confirm); falls back to ADMIN_PASSWORD so first boot still works.
  */
 export async function verifyAdminCredentials(password: string): Promise<boolean> {
+  const { getDbAdminCredential } = await import("@/lib/admin/credentials");
   const override = await getDbAdminCredential();
   if (override) {
     return verifyPassword(password, override.salt, override.hash);

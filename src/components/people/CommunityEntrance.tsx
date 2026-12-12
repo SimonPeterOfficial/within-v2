@@ -60,10 +60,10 @@ export default function CommunityEntrance({ community }: { community: CommunityI
         </div>
 
         <div className="p-6 pt-4">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.4em] text-[#8b8aa0]">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.4em] text-ui-faint">
             {community.category} · {community.members.toLocaleString()} members
           </p>
-          <h3 className="mt-1.5 font-display text-xl font-medium text-[#232136]">
+          <h3 className="mt-1.5 font-display text-xl font-medium text-ui-ink">
             {community.name}
           </h3>
           <p className="mt-0.5 text-[13px] italic text-[#6f6e88]">{community.tagline}</p>
@@ -82,7 +82,7 @@ export default function CommunityEntrance({ community }: { community: CommunityI
 
               {gathered.length > 0 && (
                 <div className="mt-4">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.35em] text-[#8b8aa0]">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.35em] text-ui-faint">
                     Gathered around
                   </p>
                   <ul className="mt-2 flex flex-wrap gap-2">
@@ -117,7 +117,7 @@ export default function CommunityEntrance({ community }: { community: CommunityI
                 <button
                   type="button"
                   onClick={() => setEntered(false)}
-                  className="crystal-focus rounded-full px-3 py-2 text-[12px] font-medium text-[#8b8aa0] transition hover:text-[#44435e]"
+                  className="crystal-focus rounded-full px-3 py-2 text-[12px] font-medium text-ui-faint transition hover:text-[#44435e]"
                 >
                   Step back out
                 </button>
@@ -134,19 +134,19 @@ export default function CommunityEntrance({ community }: { community: CommunityI
                   type="button"
                   onClick={() => setEntered(true)}
                   aria-expanded={entered}
-                  className="crystal-focus inline-flex items-center gap-1.5 rounded-full bg-white/60 px-4 py-2 text-[12.5px] font-semibold text-[#232136] ring-1 ring-white/80 transition hover:bg-white/90"
+                  className="crystal-focus inline-flex items-center gap-1.5 rounded-full bg-white/60 px-4 py-2 text-[12.5px] font-semibold text-ui-ink ring-1 ring-white/80 transition hover:bg-white/90"
                 >
                   Look inside
                   <Icon name="forward" size={12} />
                 </button>
                 <Link
                   href="/communities"
-                  className="crystal-focus rounded-full px-3 py-2 text-[12px] font-medium text-[#8b8aa0] transition hover:text-[#44435e]"
+                  className="crystal-focus rounded-full px-3 py-2 text-[12px] font-medium text-ui-faint transition hover:text-[#44435e]"
                 >
                   All communities
                 </Link>
               </div>
-              <p className="mt-3 flex items-center gap-1.5 text-[10.5px] text-[#8b8aa0]">
+              <p className="mt-3 flex items-center gap-1.5 text-[10.5px] text-ui-faint">
                 <Icon name="users" size={11} />
                 Membership is always yours to choose — nothing here joins for you.
               </p>

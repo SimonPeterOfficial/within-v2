@@ -50,10 +50,10 @@ export default function ThreadLinks({
     >
       {/* Header */}
       <motion.div variants={blurUp} className="mb-4 flex items-center gap-2">
-        <span className="text-[11px] font-semibold uppercase tracking-[0.3em] text-emerald-400/45">
+        <span className="text-[11px] font-semibold uppercase tracking-[0.3em] text-[rgba(167,139,250,0.78)]">
           {title}
         </span>
-        <div className="h-px flex-1 bg-gradient-to-r from-emerald-400/10 to-transparent" />
+        <div className="h-px flex-1 bg-gradient-to-r from-[rgba(167,139,250,0.2)] to-transparent" />
       </motion.div>
 
       {/* Connections */}
@@ -87,7 +87,7 @@ function ThreadLink({ connection }: { connection: ThreadConnection }) {
       variants={blurUp}
       href={connection.destination}
       onClick={handleClick}
-      className="group flex items-center gap-3 rounded-xl border border-white/[0.04] bg-white/[0.015] p-3 transition-all duration-300 hover:border-white/[0.1] hover:bg-white/[0.04]"
+      className="group flex items-center gap-3 rounded-xl border border-[var(--ely-border-subtle)] bg-[rgba(246,240,229,0.025)] p-3 transition-all duration-300 hover:border-[var(--ely-border)] hover:bg-[rgba(246,240,229,0.05)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ely-focus-ring)]"
     >
       {/* Cover */}
       {connection.cover && (
@@ -100,10 +100,10 @@ function ThreadLink({ connection }: { connection: ThreadConnection }) {
 
       {/* Content */}
       <div className="min-w-0 flex-1">
-        <p className="text-[13px] font-medium text-white/85 group-hover:text-white truncate">
+        <p className="text-[13px] font-medium text-[var(--ely-text-primary)] group-hover:text-white truncate">
           {connection.label}
         </p>
-        <p className="text-[11px] text-gray-500/50 truncate">
+        <p className="text-[11px] text-[var(--ely-text-muted)] truncate">
           {connection.reason}
         </p>
       </div>
@@ -112,7 +112,7 @@ function ThreadLink({ connection }: { connection: ThreadConnection }) {
       <Icon
         name="forward"
         size={12}
-        className="shrink-0 text-gray-600 group-hover:text-emerald-400/60 transition-colors"
+        className="shrink-0 text-[var(--ely-text-muted)] transition-colors group-hover:text-[var(--ely-accent-lilac)]"
       />
     </motion.a>
   );
@@ -145,15 +145,15 @@ export function AnotherDoor({ connection, onAccept, className = "" }: AnotherDoo
         <div className="flex items-center gap-3">
           {/* Subtle glow */}
           <div className="relative">
-            <div className="absolute inset-0 rounded-full bg-[rgba(var(--mood-rgb),0.15)] blur-xl" />
-            <div className="relative flex h-10 w-10 items-center justify-center rounded-full border border-white/[0.08] bg-white/[0.04]">
+            <div className="absolute inset-0 rounded-full bg-[rgba(139,92,246,0.18)] blur-xl" />
+            <div className="relative flex h-10 w-10 items-center justify-center rounded-full border border-[var(--ely-border-subtle)] bg-[rgba(246,240,229,0.04)]">
               <span className="text-lg">🚪</span>
             </div>
           </div>
 
           <div className="flex-1 min-w-0">
-            <p className="text-[12px] font-medium text-white/70">Another door</p>
-            <p className="text-[11px] text-gray-500/50 truncate">
+            <p className="text-[12px] font-medium text-[var(--ely-text-secondary)]">Another door</p>
+            <p className="text-[11px] text-[var(--ely-text-muted)] truncate">
               {connection.reason}
             </p>
           </div>
@@ -164,7 +164,7 @@ export function AnotherDoor({ connection, onAccept, className = "" }: AnotherDoo
               fireRipple(e);
               onAccept();
             }}
-            className="shrink-0 rounded-full border border-white/[0.08] bg-white/[0.03] px-3 py-1.5 text-[11px] font-medium text-gray-400 transition-all duration-300 hover:border-white/[0.15] hover:bg-white/[0.06] hover:text-white"
+            className="shrink-0 rounded-full border border-[var(--ely-border-subtle)] bg-[rgba(246,240,229,0.04)] px-3 py-1.5 text-[11px] font-medium text-[var(--ely-text-secondary)] transition-all duration-300 hover:border-[var(--ely-border)] hover:bg-[rgba(246,240,229,0.07)] hover:text-[var(--ely-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ely-focus-ring)]"
           >
             Go →
           </button>

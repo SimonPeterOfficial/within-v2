@@ -3,8 +3,8 @@
  *
  * Two independent authentication gates, one shared signing primitive:
  *
- *   /admin/:path*   → requires Clerk authentication OR a valid, unexpired
- *                     admin session cookie (`within-admin-session`)
+ *   /admin/:path*   → requires a valid, unexpired admin session cookie
+ *                     (`within-admin-session`)
  *   /profile, /settings → requires Clerk authentication OR a valid,
  *                     unexpired user session cookie (`within-session`)
  *
@@ -85,17 +85,16 @@ export async function middleware(request: NextRequest) {
 
   // ── Admin gate ──
   if (pathname.startsWith("/admin")) {
-    // Login page and admin API routes authenticate themselves.
-    if (pathname === "/admin/login" || pathname.startsWith("/api/admin")) {
+    // The login page is the only public page in the admin area.
+    if (pathname === "/admin/login") {
       return NextResponse.next();
     }
-    // Allow if Clerk-authenticated OR legacy admin session.
-    // Actual admin role authorization is enforced server-side.
-    const isClerkAuthenticated = clerkUserId !== null;
+    // Clerk proves identity, not administrative authority. Page access uses
+    // the same dedicated admin session as the admin API routes.
     const adminCookie = request.cookies.get(ADMIN_SESSION_COOKIE);
     const isLegacyAdmin =
       adminCookie?.value && (await verifyAdminSession(adminCookie.value));
-    if (!isClerkAuthenticated && !isLegacyAdmin) {
+    if (!isLegacyAdmin) {
       return NextResponse.redirect(new URL("/admin/login", request.url));
     }
     return NextResponse.next();

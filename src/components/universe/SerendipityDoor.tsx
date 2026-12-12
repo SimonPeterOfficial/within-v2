@@ -177,14 +177,14 @@ export default function SerendipityDoor() {
   return (
     <CrystalSurface level="soft" depth="medium" sheen className="overflow-hidden p-5">
         <div className="flex items-center justify-between gap-3">
-          <p className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.4em] text-[#8b8aa0]">
+          <p className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.4em] text-ui-faint">
             <Icon name="discover" size={13} className="text-[#7c6ce0]" />
             The Serendipity Door
           </p>
           <button
             type="button"
             onClick={dismiss}
-            className="crystal-focus rounded-full px-2.5 py-1 text-[10.5px] font-medium text-[#8b8aa0] transition hover:bg-white/50 hover:text-[#44435e]"
+            className="crystal-focus rounded-full px-2.5 py-1 text-[10.5px] font-medium text-ui-faint transition hover:bg-white/50 hover:text-[#44435e]"
           >
             Not interested
           </button>
@@ -199,10 +199,10 @@ export default function SerendipityDoor() {
             {entry.emoji}
           </span>
           <div className="min-w-0 flex-1">
-            <p className="truncate font-display text-[17px] font-medium text-[#232136]">
+            <p className="truncate font-display text-[17px] font-medium text-ui-ink">
               {entry.title}
             </p>
-            <p className="mt-0.5 truncate text-[12px] text-[#8b8aa0]">
+            <p className="mt-0.5 truncate text-[12px] text-ui-faint">
               {entry.by} · {entry.meta}
             </p>
             <p className="mt-1.5 text-[12px] italic leading-relaxed text-[#6f6e88]">
@@ -235,7 +235,7 @@ export default function SerendipityDoor() {
           <button
             type="button"
             onClick={dismiss}
-            className="crystal-focus rounded-full px-3 py-2 text-[12px] font-medium text-[#8b8aa0] transition hover:text-[#44435e]"
+            className="crystal-focus rounded-full px-3 py-2 text-[12px] font-medium text-ui-faint transition hover:text-[#44435e]"
           >
             Skip
           </button>
@@ -243,7 +243,7 @@ export default function SerendipityDoor() {
             type="button"
             onClick={() => setWhyOpen((open) => !open)}
             aria-expanded={whyOpen}
-            className="crystal-focus ml-auto text-[11.5px] font-medium text-[#8b8aa0] underline-offset-2 transition hover:text-[#5b4bc4] hover:underline"
+            className="crystal-focus ml-auto text-[11.5px] font-medium text-ui-faint underline-offset-2 transition hover:text-[#5b4bc4] hover:underline"
           >
             Why this?
           </button>

@@ -119,8 +119,8 @@ function FilterChip({
       {active && (
         <motion.span
           layoutId={prefersReducedMotion ? undefined : "filter-indicator"}
-          className="h-1.5 w-1.5 rounded-full bg-[rgba(var(--mood-rgb),0.8)]"
-          style={{ boxShadow: "0 0 6px rgba(var(--mood-rgb), 0.5)" }}
+          className="h-1.5 w-1.5 rounded-full bg-[rgba(216,180,254,0.9)]"
+          style={{ boxShadow: "0 0 8px rgba(167,139,250,0.45)" }}
           transition={prefersReducedMotion ? { duration: 0 } : { type: "spring", stiffness: 400, damping: 25 }}
         />
       )}

@@ -205,8 +205,8 @@ export default function CommandPalette() {
             transition={{ duration: prefersReducedMotion ? 0.1 : 0.25, ease: [0.16, 1, 0.3, 1] }}
             className="crystal-foreground crystal-edge depth-high relative w-full max-w-lg overflow-hidden rounded-modal backdrop-blur-2xl"
           >            {/* Input row */}
-            <div className="flex items-center gap-3 border-b border-[#232136]/10 px-5 py-4">
-              <Icon name="search" size={16} className="shrink-0 text-[#8b8aa0]" />
+            <div className="flex items-center gap-3 border-b border-ui-ink/10 px-5 py-4">
+              <Icon name="search" size={16} className="shrink-0 text-ui-faint" />
               <input
                 ref={inputRef}
                 type="text"
@@ -218,9 +218,9 @@ export default function CommandPalette() {
                 onKeyDown={onKeyDownList}
                 placeholder="Where to? Try “music”, “auri”, a title…"
                 aria-label="Search commands and the universe"
-                className="min-w-0 flex-1 bg-transparent text-sm text-[#232136] outline-none placeholder:text-[#8b8aa0]"
+                className="min-w-0 flex-1 bg-transparent text-sm text-ui-ink outline-none placeholder:text-ui-faint"
               />
-              <kbd className="hidden shrink-0 rounded-md border border-[#232136]/15 bg-white/50 px-1.5 py-0.5 text-[10px] font-medium text-[#8b8aa0] sm:block">
+              <kbd className="hidden shrink-0 rounded-md border border-ui-ink/15 bg-white/50 px-1.5 py-0.5 text-[10px] font-medium text-ui-faint sm:block">
                 Esc
               </kbd>
             </div>
@@ -229,8 +229,8 @@ export default function CommandPalette() {
             <div ref={listRef} role="listbox" aria-label="Results" className="max-h-[46vh] overflow-y-auto p-2">
               {flat.length === 0 ? (
                 <div className="px-4 py-10 text-center">
-                  <p className="text-sm text-[#5f5e74]">Nothing answers to that.</p>
-                  <p className="mt-1.5 text-xs text-[#8b8aa0]">
+                  <p className="text-sm text-ui-soft">Nothing answers to that.</p>
+                  <p className="mt-1.5 text-xs text-ui-faint">
                     Try a mood, a place, or a fragment of a title.
                   </p>
                 </div>
@@ -242,7 +242,7 @@ export default function CommandPalette() {
                   return (
                     <div key={command.id}>
                       {showGroup && (
-                        <p className="px-3 pb-1 pt-3 text-[10px] font-semibold uppercase tracking-[0.25em] text-[#8b8aa0]">
+                        <p className="px-3 pb-1 pt-3 text-[10px] font-semibold uppercase tracking-[0.25em] text-ui-faint">
                           {command.group}
                         </p>
                       )}
@@ -255,7 +255,7 @@ export default function CommandPalette() {
                         onClick={() => go(command)}
                         className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-colors ${
                           isActive
-                            ? "bg-white/70 text-[#232136] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.85)]"
+                            ? "bg-white/70 text-ui-ink shadow-[inset_0_0_0_1px_rgba(255,255,255,0.85)]"
                             : "text-[#44435e] hover:bg-white/45"
                         }`}>
                         <span
@@ -269,9 +269,9 @@ export default function CommandPalette() {
                         </span>
                         <span className="min-w-0 flex-1">
                           <span className="block truncate text-sm font-medium">{command.label}</span>
-                          <span className="block truncate text-[11px] text-[#8b8aa0]">{command.hint}</span>
+                          <span className="block truncate text-[11px] text-ui-faint">{command.hint}</span>
                         </span>
-                        {isActive && <Icon name="forward" size={12} className="shrink-0 text-[#8b8aa0]" />}
+                        {isActive && <Icon name="forward" size={12} className="shrink-0 text-ui-faint" />}
                       </button>
                     </div>
                   );
@@ -280,13 +280,13 @@ export default function CommandPalette() {
             </div>
 
             {/* Footer hints */}
-            <div className="flex items-center gap-4 border-t border-white/60 px-5 py-2.5 text-[10px] text-[#8b8aa0]">
+            <div className="flex items-center gap-4 border-t border-white/60 px-5 py-2.5 text-[10px] text-ui-faint">
               <span className="flex items-center gap-1.5">
-                <kbd className="rounded border border-[#232136]/15 bg-white/50 px-1 py-0.5">↑↓</kbd>
+                <kbd className="rounded border border-ui-ink/15 bg-white/50 px-1 py-0.5">↑↓</kbd>
                 navigate
               </span>
               <span className="flex items-center gap-1.5">
-                <kbd className="rounded border border-[#232136]/15 bg-white/50 px-1 py-0.5">↵</kbd>
+                <kbd className="rounded border border-ui-ink/15 bg-white/50 px-1 py-0.5">↵</kbd>
                 open
               </span>
               <span className="ml-auto hidden sm:block">WithIn, one keystroke away</span>

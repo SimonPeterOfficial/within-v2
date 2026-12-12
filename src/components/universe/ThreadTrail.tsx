@@ -70,7 +70,7 @@ function ThreadNode({
     >
       <span
         className={`relative flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl transition-all duration-300 group-hover:-translate-y-0.5 ${
-          state === "current" ? "text-white" : "text-[#5f5e74]"
+          state === "current" ? "text-white" : "text-ui-soft"
         }`}
         style={
           state === "current"
@@ -95,10 +95,10 @@ function ThreadNode({
         )}
       </span>
       <span className="min-w-0">
-        <span className="block truncate text-[13.5px] font-semibold text-[#232136] group-hover:text-[#5b4bc4]">
+        <span className="block truncate text-[13.5px] font-semibold text-ui-ink group-hover:text-[#5b4bc4]">
           {step.title}
         </span>
-        <span className="block truncate text-[11px] text-[#8b8aa0]">
+        <span className="block truncate text-[11px] text-ui-faint">
           {state === "current" ? "You are here · " : ""}
           {step.reason}
         </span>
@@ -137,10 +137,10 @@ export function ThreadTrail({
       {/* Header */}
       <div className="flex items-center justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.4em] text-[#8b8aa0]">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.4em] text-ui-faint">
             Your thread
           </p>
-          <p className="mt-0.5 truncate font-display text-lg font-medium text-[#232136]">
+          <p className="mt-0.5 truncate font-display text-lg font-medium text-ui-ink">
             {thread.name}
           </p>
         </div>
@@ -197,7 +197,7 @@ export function ThreadTrail({
           <Icon
             name={compassOpen ? "chevronLeft" : "chevronRight"}
             size={13}
-            className="text-[#8b8aa0]"
+            className="text-ui-faint"
           />
         </button>
 
@@ -212,7 +212,7 @@ export function ThreadTrail({
             >
               <div className="mt-3 flex flex-col gap-2">
                 {forks.length === 0 && (
-                  <p className="px-2 text-[12px] text-[#8b8aa0]">
+                  <p className="px-2 text-[12px] text-ui-faint">
                     This is the edge of the mapped universe — wander somewhere new.
                   </p>
                 )}
@@ -227,10 +227,10 @@ export function ThreadTrail({
                       <Icon name={TYPE_ICONS[fork.type] ?? "sparkles"} size={14} />
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate text-[12.5px] font-semibold text-[#232136]">
+                      <span className="block truncate text-[12.5px] font-semibold text-ui-ink">
                         {fork.label}
                       </span>
-                      <span className="block truncate text-[10.5px] text-[#8b8aa0]">{fork.why}</span>
+                      <span className="block truncate text-[10.5px] text-ui-faint">{fork.why}</span>
                     </span>
                     <Icon name="forward" size={12} className="shrink-0 text-[#c0bfd4] group-hover:text-[#7c6ce0]" />
                   </button>
@@ -244,7 +244,7 @@ export function ThreadTrail({
       {/* Origin return — the thread never traps you */}
       <Link
         href={stepHref(origin)}
-        className="mt-4 flex items-center gap-1.5 text-[11px] font-medium text-[#8b8aa0] transition hover:text-[#5b4bc4]"
+        className="mt-4 flex items-center gap-1.5 text-[11px] font-medium text-ui-faint transition hover:text-[#5b4bc4]"
       >
         <Icon name="back" size={11} />
         Return to where it began — {origin.title}
@@ -318,8 +318,8 @@ export function ThreadAtlasCard() {
   return (
     <CrystalSurface level="soft" depth="low" className="p-5">
       <div className="flex items-center justify-between">
-        <p className="text-[13px] font-semibold text-[#232136]">Your paths</p>
-        <span className="text-[11px] text-[#8b8aa0]">{threads.length} saved</span>
+        <p className="text-[13px] font-semibold text-ui-ink">Your paths</p>
+        <span className="text-[11px] text-ui-faint">{threads.length} saved</span>
       </div>
       <ul className="mt-3 flex flex-col gap-1.5">
         {threads.slice(0, 4).map((thread) => (
@@ -337,7 +337,7 @@ export function ThreadAtlasCard() {
                 archiveThread(thread.id);
                 setThreads(listThreads());
               }}
-              className="shrink-0 text-[10.5px] text-[#8b8aa0] transition hover:text-rose-400"
+              className="shrink-0 text-[10.5px] text-ui-faint transition hover:text-rose-400"
               aria-label={`Archive ${thread.name}`}
             >
               Archive

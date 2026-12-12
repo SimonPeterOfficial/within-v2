@@ -2,15 +2,14 @@
  * Server-side sessions — the real authentication boundary.
  *
  * Everything authenticated flows through here:
- *   - `getSessionUser()` reads the httpOnly cookie, verifies the HMAC
- *     signature, then loads the user FRESH from the database (never trusting
- *     the token's role alone), rejecting suspended/deleted accounts.
+ *   - `getSessionUser()` verifies the HMAC cookie, checks its server-side
+ *     session record, then loads the user fresh and rejects inactive accounts.
  *   - API routes call `requireUser()`; server components call
  *     `getSessionUser()`. Both return null when unauthenticated.
  *
  * Security properties:
  *   - httpOnly + secure (production) + SameSite=Lax cookie
- *   - HMAC-SHA256 signed, expiring after 30 days
+ *   - HMAC-SHA256 signed, expiring after 12 hours (ordinary) or 30 days (remembered)
  *   - Suspended accounts are rejected even with a valid token
  *   - No secrets in client JavaScript
  */
@@ -21,51 +20,141 @@ import { eq } from "drizzle-orm";
 import { db, auditLogs, notifications, users, type AuditTargetType, type NewAuditLog, type NewNotification, type User } from "@/lib/db";
 import {
   SESSION_COOKIE,
-  SESSION_MAX_AGE_MS,
-  createSessionToken,
   verifySessionToken,
 } from "./session-token";
+import { sessionCookieOptions } from "./session-cookie";
+import { resolveClerkUser } from "./clerk";
+import { isLegacySessionActive, issueLegacySession, revokeAllLegacySessions as revokeAllSessions, revokePresentedLegacySession } from "./sessions";
 
-/** Reads the authenticated user from the session cookie, or null. */
-export async function getSessionUser(): Promise<User | null> {
-  const store = await cookies();
-  const token = store.get(SESSION_COOKIE)?.value;
-  if (!token) return null;
+type ClerkResolvedUser = { user: User } | null;
 
+type SessionUserDeps = {
+  /** Test seam / explicit resolver override. Defaults to legacy cookie lookup. */
+  getLegacy?: () => Promise<User | null>;
+  /** Test seam / explicit resolver override. Defaults to Clerk mapping resolver. */
+  resolveClerk?: () => Promise<ClerkResolvedUser>;
+  /** Credential-presence overrides distinguish absent from invalid credentials. */
+  hasLegacyCredential?: () => Promise<boolean>;
+  hasClerkCredential?: () => Promise<boolean>;
+};
+
+/** Reads the authenticated user from the legacy session cookie, or null. */
+export async function resolveLegacySessionToken(token: string): Promise<User | null> {
   const payload = await verifySessionToken(token);
   if (!payload) return null;
+
+  const active = await isLegacySessionActive({ id: payload.sid, userId: payload.sub });
+  if (!active) return null;
 
   const user = await db.select().from(users).where(eq(users.id, payload.sub)).limit(1);
   const found = user[0];
   if (!found) return null;
   // A suspended or deleted account must not keep using an old session.
-  if (found.status !== "active") return null;
+  if (found.status !== "active") {
+    await revokeAllSessions(found.id);
+    return null;
+  }
 
   return found;
 }
 
+async function getLegacySessionUser(): Promise<User | null> {
+  const store = await cookies();
+  const token = store.get(SESSION_COOKIE)?.value;
+  return token ? resolveLegacySessionToken(token) : null;
+}
+
+/**
+ * Resolves the current request's local WITHIN user.
+ *
+ * Supports both auth paths during coexistence:
+ *   1. Legacy signed `within-session` cookie -> local active user.
+ *   2. Clerk-authenticated identity -> mapped local active user (by clerkId).
+ *
+ * Returns null when unauthenticated, unmapped, suspended, deleted, or missing.
+ * Never silently links/merges accounts; Clerk mapping is explicit only.
+ */
+export async function getSessionUser(deps: SessionUserDeps = {}): Promise<User | null> {
+  let store: Awaited<ReturnType<typeof cookies>> | null = null;
+  try {
+    store = await cookies();
+  } catch {
+    // Explicit dependency overrides allow the resolver to be tested outside
+    // a Next request scope; production requests always have a cookie store.
+  }
+
+  // Presence is evaluated independently from successful verification. An
+  // invalid presented credential must never silently fall back to another
+  // identity on the same request.
+  const legacyCookiePresent = Boolean(store?.get(SESSION_COOKIE)?.value);
+  const clerkCookiePresent = Boolean(store?.get("__session")?.value);
+  const legacy = deps.getLegacy
+    ? await deps.getLegacy()
+    : legacyCookiePresent
+      ? await getLegacySessionUser()
+      : null;
+  const clerkResolved = deps.resolveClerk
+    ? await deps.resolveClerk()
+    : clerkCookiePresent
+      ? await resolveClerkUser()
+      : null;
+  const legacyPresent = deps.hasLegacyCredential
+    ? await deps.hasLegacyCredential()
+    : deps.getLegacy
+      ? legacy !== null
+      : legacyCookiePresent;
+  const clerkPresent = deps.hasClerkCredential
+    ? await deps.hasClerkCredential()
+    : deps.resolveClerk
+      ? clerkResolved !== null
+      : clerkCookiePresent;
+
+  if (!legacyPresent && !clerkPresent) return null;
+  if (legacyPresent && !legacy) return null;
+  if (clerkPresent && !clerkResolved) return null;
+  if (legacyPresent && clerkPresent) {
+    return legacy!.id === clerkResolved!.user.id ? legacy : null;
+  }
+  return legacyPresent ? legacy : clerkResolved!.user;
+}
+
 /** For API routes: the authenticated user, or null (caller returns 401). */
-export async function requireUser(): Promise<User | null> {
-  return getSessionUser();
+export async function requireUser(deps: SessionUserDeps = {}): Promise<User | null> {
+  return getSessionUser(deps);
 }
 
 /** Creates the session cookie for a user — called right after sign in/up. */
-export async function createUserSession(user: User): Promise<void> {
+export async function createUserSession(
+  user: User,
+  options: { remember?: boolean } = {},
+): Promise<void> {
   const store = await cookies();
-  const token = await createSessionToken(user.id, user.role);
-  store.set(SESSION_COOKIE, token, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
-    path: "/",
-    maxAge: SESSION_MAX_AGE_MS / 1000,
+  const remember = options.remember !== false;
+  const { token } = await issueLegacySession({
+    userId: user.id,
+    role: user.role,
+    remember,
   });
+  store.set(SESSION_COOKIE, token, sessionCookieOptions({
+    remember,
+    secure: process.env.NODE_ENV === "production",
+  }));
 }
 
-/** Destroys the session cookie — real logout, not a redirect. */
+/** Revoke one presented legacy session, then clear its browser cookie. */
 export async function destroyUserSession(): Promise<void> {
   const store = await cookies();
-  store.delete(SESSION_COOKIE);
+  const token = store.get(SESSION_COOKIE)?.value;
+  try {
+    if (token) await revokePresentedLegacySession(token);
+  } finally {
+    store.delete(SESSION_COOKIE);
+  }
+}
+
+/** Revoke every legacy session after a password or account-security change. */
+export async function revokeAllLegacySessions(userId: string): Promise<void> {
+  await revokeAllSessions(userId);
 }
 
 /** Touches last_active_at — cheap, done on authenticated mutations. */

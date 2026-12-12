@@ -186,11 +186,11 @@ function DiscoveryDoor({ item }: { item: ExploreItem }) {
       )}
       <div className="p-3">
         <div className="flex items-center gap-2">
-          <span className="rounded-full bg-white/70 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-[#5f5e74] ring-1 ring-white/80">
+          <span className="rounded-full bg-white/70 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-ui-soft ring-1 ring-white/80">
             {item.type}
           </span>
         </div>
-        <h4 className="mt-1.5 text-[13px] font-medium text-[#2c2a48] group-hover:text-[#232136]">
+        <h4 className="mt-1.5 text-[13px] font-medium text-[#2c2a48] group-hover:text-ui-ink">
           {item.title}
         </h4>
         <p className="mt-1 text-[11px] text-[#6f6e88] line-clamp-2">
@@ -211,7 +211,7 @@ function NavDoor({ door }: { door: NonNullable<Message["door"]> }) {
   return (
     <a
       href={door.destination}
-      className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-white/60 bg-white/45 px-3 py-1.5 text-[11px] font-medium text-[#5f5e74] transition-all duration-300 hover:border-[rgba(var(--mood-rgb),0.35)] hover:bg-white/70 hover:text-[#2c2a48]"
+      className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-white/60 bg-white/45 px-3 py-1.5 text-[11px] font-medium text-ui-soft transition-all duration-300 hover:border-[rgba(var(--mood-rgb),0.35)] hover:bg-white/70 hover:text-[#2c2a48]"
     >
       <span>{door.emoji}</span>
       <span>{door.label}</span>
@@ -250,7 +250,7 @@ function MessageBubble({ message, auriState }: { message: Message; auriState: Au
               ? "ml-auto max-w-[85%] rounded-2xl bg-white/70 px-5 py-3.5 text-[#2c2a48] ring-1 ring-white/80 backdrop-blur"
               : isAuri
               ? "max-w-[92%] font-display text-[15px] italic leading-relaxed text-[#3d3a5e]"
-              : "text-center text-[12px] italic text-[#8b8aa0]"
+              : "text-center text-[12px] italic text-ui-faint"
           }`}
         >
           {message.text}
@@ -622,7 +622,7 @@ export default function WithinExperience() {
   const showAmbientWhisper = idle && messages.length > 0 && !isTyping;
 
   return (
-    <div className="crystal-world relative flex min-h-screen flex-col overflow-hidden text-[#232136]">
+    <div className="crystal-world relative flex min-h-screen flex-col overflow-hidden text-ui-ink">
       {/* Living atmosphere — the luminous crystal world, softer in this room */}
       <WorldEnvironment variant="calm" />
 
@@ -662,7 +662,7 @@ export default function WithinExperience() {
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ delay: 0.5, duration: 0.8 }}
-                  className="mt-6 text-center text-[13px] italic text-[#8b8aa0]"
+                  className="mt-6 text-center text-[13px] italic text-ui-faint"
                 >
                   Auri is here.
                 </motion.p>
@@ -683,7 +683,7 @@ export default function WithinExperience() {
                 <motion.div
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
-                  className="flex items-center gap-2 text-[#8b8aa0]"
+                  className="flex items-center gap-2 text-ui-faint"
                 >
                   <AuriOwl size={16} particles={false} state="thinking" />
                   <span className="text-[11px] italic">thinking…</span>
@@ -730,7 +730,7 @@ export default function WithinExperience() {
               }}
               onFocus={resetIdle}
               placeholder={messages.length <= 1 ? "Tell Auri what you're feeling…" : "Whisper something…"}
-              className="relative w-full rounded-full border border-white/70 bg-white/60 px-5 py-3 text-[13px] text-[#2c2a48] shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] placeholder-[#8b8aa0] outline-none backdrop-blur-md transition-all duration-500 focus:border-[rgba(var(--mood-rgb),0.45)] focus:bg-white/80 focus:placeholder-[#6f6e88]"
+              className="relative w-full rounded-full border border-white/70 bg-white/60 px-5 py-3 text-[13px] text-[#2c2a48] shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] placeholder-ui-faint outline-none backdrop-blur-md transition-all duration-500 focus:border-[rgba(var(--mood-rgb),0.45)] focus:bg-white/80 focus:placeholder-[#6f6e88]"
               aria-label="Message Auri"
             />
           </div>

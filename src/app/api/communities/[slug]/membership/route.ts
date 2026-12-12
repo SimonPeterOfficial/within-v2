@@ -10,7 +10,7 @@ import { NextResponse } from "next/server";
 import { eq } from "drizzle-orm";
 import { db, communities } from "@/lib/db";
 import { requireUser } from "@/lib/auth/server";
-import { rateLimit } from "@/lib/auth/rate-limit";
+import { rateLimit, rateLimitResponse } from "@/lib/auth/rate-limit";
 import { joinCommunity, leaveCommunity } from "@/lib/communities";
 
 type Params = { params: Promise<{ slug: string }> };
@@ -25,9 +25,8 @@ export async function POST(_request: Request, { params }: Params) {
   if (!user) return NextResponse.json({ ok: false, error: "Sign in required." }, { status: 401 });
 
   const limited = await rateLimit(`community-join:${user.id}`, 15, 60_000);
-  if (!limited.ok) {
-    return NextResponse.json({ ok: false, error: "Slow down a little." }, { status: 429 });
-  }
+  const limitedResponse = rateLimitResponse(limited, "Slow down a little.");
+  if (limitedResponse) return limitedResponse;
 
   const { slug } = await params;
   const communityId = await communityIdFromSlug(slug);

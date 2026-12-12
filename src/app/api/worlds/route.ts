@@ -6,7 +6,7 @@
 import { NextResponse } from "next/server";
 import { requireUser } from "@/lib/auth/server";
 import { createWorld, listPublicWorlds } from "@/lib/worlds";
-import { rateLimit } from "@/lib/auth/rate-limit";
+import { rateLimit, rateLimitResponse } from "@/lib/auth/rate-limit";
 
 export async function GET(request: Request) {
   const limit = Number(new URL(request.url).searchParams.get("limit")) || 24;
@@ -19,9 +19,8 @@ export async function POST(request: Request) {
   if (!user) return NextResponse.json({ ok: false, error: "Sign in required." }, { status: 401 });
 
   const limited = await rateLimit(`worlds:create:${user.id}`, 20, 60_000);
-  if (!limited.ok) {
-    return NextResponse.json({ ok: false, error: "Slow down — try again shortly." }, { status: 429 });
-  }
+  const limitedResponse = rateLimitResponse(limited, "Slow down — try again shortly.");
+  if (limitedResponse) return limitedResponse;
 
   let body: { title?: string; description?: string };
   try {
