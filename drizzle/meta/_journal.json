@@ -71,6 +71,13 @@
       "when": 1797074604981,
       "tag": "0009_wakeful_lady_vermin",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1797155732575,
+      "tag": "0010_repair_auth_schema",
+      "breakpoints": true
     }
   ]
 }

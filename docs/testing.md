@@ -56,9 +56,9 @@ such as `within_auth_test` or an isolated provider branch created without
 copying production data. The project has no required database-name convention.
 An empty database is strongly recommended: the test migration command applies
 pending migrations but does not reset or clean an existing database. The
-journal currently contains migrations `0000` through `0008` (nine migrations).
-On an empty database, expect all nine to be applied, including `0007` and
-`0008`.
+journal currently contains migrations `0000` through `0010` (eleven migrations).
+On an empty database, expect all eleven to be applied, including `0007`,
+`0008`, and the idempotent `0010` auth-schema reconciliation.
 
 Before configuring a connection, verify the provider project/instance and
 database name in its console. In that database's SQL editor, run this read-only
@@ -115,7 +115,7 @@ Expected results:
   consistency and does not connect to PostgreSQL.
 - `db:migrate:test` connects using only `TEST_DATABASE_URL` and applies all
   pending migrations. On the new empty database, expect migrations `0000` to
-  `0008`. This is the first database write; recheck the provider identity
+  `0010`. This is the first database write; recheck the provider identity
   immediately before running it.
 - `test:database` runs the existing database integration tests serially. They
   create fixtures with unique per-run identifiers and clean up rows by their
@@ -135,7 +135,7 @@ WHERE table_schema = 'public'
 ORDER BY column_name;
 ```
 
-Expect nine migration records and all three `users` columns with type `text`
+Expect eleven migration records and all three `users` columns with type `text`
 and `YES` for `is_nullable`. `db:check` does not inspect the database's applied
 state; the SQL checks and successful integration tests provide that evidence.
 
