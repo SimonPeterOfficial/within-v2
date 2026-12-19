@@ -18,17 +18,17 @@ const clerkConfigured = Boolean(
 export default function ClerkSignInPage() {
   if (!clerkConfigured) {
     return (
-      <div className="min-h-full flex items-center justify-center bg-black text-white p-6">
+      <div className="min-h-svh flex items-center justify-center bg-[var(--ely-bg)] text-[var(--ely-text-primary)] p-6">
         <div className="max-w-md text-center">
-          <h1 className="font-display text-2xl font-medium mb-4">
+          <h1 className="font-display text-2xl font-medium mb-4 text-[var(--ely-text-primary)]">
             Clerk sign-in not yet configured
           </h1>
-          <p className="mb-6 text-gray-400">
+          <p className="mb-6 text-[var(--ely-text-secondary)]">
             Please set up Clerk keys to use this sign-in method.
           </p>
           <Link
             href="/login"
-            className="inline-flex items-center gap-2 rounded-xl border border-white/[0.08] bg-white/[0.03] px-4 py-2 text-[13px] font-medium text-white hover:bg-white/[0.06]"
+            className="inline-flex items-center gap-2 rounded-full border border-[var(--ely-border-subtle)] bg-[var(--ely-surface-clear)] px-4 py-2 text-[13px] font-medium text-[var(--ely-text-secondary)] hover:bg-[var(--ely-surface-soft)] hover:text-[var(--ely-text-primary)] transition-all duration-200"
           >
             <span>←</span> Use legacy sign-in
           </Link>

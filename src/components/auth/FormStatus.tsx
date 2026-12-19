@@ -24,8 +24,8 @@ export default function FormStatus({ variant, children }: FormStatusProps) {
       transition={{ duration: 0.35, ease: "easeOut" }}
       className={`flex items-center justify-center gap-2 rounded-full border px-4 py-3 text-center text-sm ${
         isError
-          ? "border-rose-400/45 bg-rose-400/12 text-rose-600"
-          : "border-emerald-500/40 bg-emerald-500/10 text-emerald-700"
+          ? "border-[var(--ely-danger)]/30 bg-[var(--ely-danger)]/10 text-[var(--ely-danger)]"
+          : "border-[var(--ely-success)]/30 bg-[var(--ely-success)]/10 text-[var(--ely-success)]"
       }`}
     >
       <Icon name={isError ? "alert" : "check"} size={15} />

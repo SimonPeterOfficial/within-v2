@@ -35,7 +35,7 @@ export default function AuthInput({
 
   return (
     <div className="text-left">
-      <label htmlFor={id} className="tagline-caps mb-2 block text-[9px]">
+      <label htmlFor={id} className="tagline-caps mb-2 block text-[9px] text-[var(--ely-text-muted)]">
         {label}
       </label>
       <span className="relative block">
@@ -49,19 +49,22 @@ export default function AuthInput({
           required={required}
           aria-invalid={Boolean(error)}
           aria-describedby={error ? `${id}-error` : undefined}
-          className={`crystal-focus w-full rounded-full bg-white/[0.55] px-5 py-3 pr-14 text-sm text-[#232136] placeholder-[#8b8aa0] outline-none backdrop-blur transition focus:bg-white/[0.72] ${
+          className={`w-full rounded-full px-5 py-3 pr-14 text-sm text-[var(--ui-ink)] placeholder-[var(--ui-ink-soft)] outline-none backdrop-blur transition focus:bg-[var(--ui-surface)] ${
             error
-              ? "ring-1 ring-rose-400/70"
-              : "ring-1 ring-white/70 hover:ring-white/90"
+              ? "border border-[var(--ely-danger)] hover:border-[var(--ely-danger)] focus:border-[var(--ely-danger)] focus-visible:ring-1 focus-visible:ring-[var(--ely-focus-ring)] focus-visible:ring-offset-1 focus-visible:ring-offset-[var(--ely-bg)]"
+              : "border border-[var(--ely-border-subtle)] hover:border-[var(--ely-border)] focus:border-[var(--ely-border)] focus-visible:ring-1 focus-visible:ring-[var(--ely-focus-ring)] focus-visible:ring-offset-1 focus-visible:ring-offset-[var(--ely-bg)]"
           }`}
-          style={{ boxShadow: "inset 0 1px 0 rgba(255,255,255,0.9), var(--depth-low)" }}
+          style={{
+            background: "rgba(var(--ely-ivory-rgb), 0.04)",
+            boxShadow: "inset 0 1px 0 rgba(255,255,255,0.06), 0 0 0 1px transparent"
+          }}
         />
         {toggle && (
           <button
             type="button"
             onClick={() => setRevealed((current) => !current)}
             aria-label={revealed ? "Hide password" : "Show password"}
-            className="ink-faint absolute right-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full transition hover:bg-white/40 hover:ink-title"
+            className="text-[var(--ely-text-muted)] absolute right-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full transition hover:bg-[var(--ely-surface-soft)] hover:text-[var(--ely-text-primary)]"
           >
             {revealed ? <EyeOff className="h-4 w-4" aria-hidden /> : <Eye className="h-4 w-4" aria-hidden />}
           </button>
@@ -74,7 +77,7 @@ export default function AuthInput({
           initial={{ opacity: 0, y: -4 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.25 }}
-          className="mt-2 px-5 text-xs text-rose-500"
+          className="mt-2 px-5 text-xs text-[var(--ely-danger)]"
         >
           {error}
         </motion.p>

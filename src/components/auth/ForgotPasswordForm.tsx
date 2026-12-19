@@ -51,10 +51,10 @@ export default function ForgotPasswordForm() {
         transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
         className="text-center"
       >
-        <h1 className="font-display text-[30px] font-medium leading-[1.12] tracking-[-0.02em] ink-title">
-          Find your way <span className="italic text-[#8a7bd6]">back</span>.
+        <h1 className="font-display text-[30px] font-medium leading-[1.12] tracking-[-0.02em] text-[var(--ely-text-primary)]">
+          Find your way <span className="italic text-[var(--ely-accent-lilac)]">back</span>.
         </h1>
-        <p className="mt-3 text-[14px] leading-relaxed ink-body">
+        <p className="mt-3 text-[14px] leading-relaxed text-[var(--ely-text-secondary)]">
           Enter your email and we&apos;ll send you a reset link.
         </p>
       </motion.div>
@@ -74,7 +74,7 @@ export default function ForgotPasswordForm() {
               action={
                 <a
                   href="/login"
-                  className="pill-glass crystal-focus w-full px-5 py-3.5 text-[13px] font-semibold"
+                  className="w-full px-5 py-3.5 text-[13px] font-semibold rounded-full border border-[var(--ely-border)] bg-[var(--ely-bg-elevated)] text-[var(--ely-text-primary)] hover:bg-[var(--ely-surface-soft)] transition-all duration-200"
                 >
                   Back to log in
                 </a>
@@ -113,11 +113,11 @@ export default function ForgotPasswordForm() {
             <button
               type="submit"
               disabled={loading}
-              className="pill-lit crystal-press crystal-focus relative w-full py-3.5 text-[13px] font-semibold disabled:opacity-40"
+              className="relative w-full py-3.5 text-[13px] font-semibold rounded-full border border-[var(--ely-border)] bg-[var(--ely-bg-elevated)] text-[var(--ely-text-primary)] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] hover:bg-[var(--ely-surface-soft)] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_0_24px_var(--ely-glow-violet)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ely-focus-ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--ely-bg)] disabled:opacity-40 disabled:pointer-events-none transition-all duration-200"
             >
               {loading ? (
                 <span className="inline-flex items-center gap-2">
-                  <span className="h-4 w-4 animate-spin rounded-full border-2 border-[#392f66]/25 border-t-[#392f66]/85" />
+                  <span className="h-4 w-4 animate-spin rounded-full border-2 border-[var(--ely-border-subtle)] border-t-[var(--ely-accent-violet)]" />
                   Sending…
                 </span>
               ) : (
@@ -125,9 +125,9 @@ export default function ForgotPasswordForm() {
               )}
             </button>
 
-            <p className="text-center text-[13px] ink-body">
+            <p className="text-center text-[13px] text-[var(--ely-text-secondary)]">
               Remembered it after all?{" "}
-              <Link href="/login" className="font-semibold ink-title transition hover:text-[#7c6ce0]">
+              <Link href="/login" className="font-semibold text-[var(--ely-text-primary)] transition hover:text-[var(--ely-accent-violet)]">
                 Log in
               </Link>
             </p>

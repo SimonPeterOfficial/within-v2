@@ -73,14 +73,14 @@ export default function AccountLinkPage() {
   }
 
   return (
-    <div className="min-h-full flex flex-col bg-black text-white">
+    <section className="min-h-svh flex flex-col bg-[var(--ely-bg)] text-[var(--ely-text-primary)]">
       <div className="flex-1 flex items-center justify-center px-4">
         <div className="w-full max-w-md space-y-6">
           <div className="text-center">
-            <h1 className="font-display text-2xl font-medium tracking-[-0.02em]">
+            <h1 className="font-display text-2xl font-medium tracking-[-0.02em] text-[var(--ely-text-primary)]">
               Link your account
             </h1>
-            <p className="mt-2 text-[14px] text-gray-400/70">
+            <p className="mt-2 text-[14px] text-[var(--ely-text-secondary)]">
               Your Clerk identity needs to be linked to your existing
               WITHIN account to preserve your data and permissions.
             </p>
@@ -88,13 +88,13 @@ export default function AccountLinkPage() {
 
           <form onSubmit={handleSubmit} className="space-y-4" noValidate>
             {formError && (
-              <div className="p-3 rounded-lg border border-red-500/30 bg-red-500/10 text-sm text-red-400/90">
+              <div className="p-3 rounded-full border border-[var(--ely-danger)]/30 bg-[var(--ely-danger)]/10 text-sm text-[var(--ely-danger)]">
                 {formError}
               </div>
             )}
 
             <div className="space-y-2">
-              <label className="block text-xs font-medium uppercase tracking-wider text-gray-500">
+              <label className="block text-xs font-medium uppercase tracking-wider text-[var(--ely-text-muted)]">
                 Email
               </label>
               <input
@@ -105,16 +105,16 @@ export default function AccountLinkPage() {
                   setEmail(e.target.value);
                   clearError("email");
                 }}
-                className="w-full rounded-xl border border-white/[0.08] bg-white/[0.03] py-3 px-4 text-white placeholder-gray-500 focus:outline-none focus:border-emerald-400"
+                className="w-full rounded-full border border-[var(--ely-border-subtle)] bg-[var(--ely-surface-clear)] py-3 px-4 text-[var(--ui-ink)] placeholder-[var(--ui-ink-soft)] focus:outline-none focus:border-[var(--ely-border)] focus-visible:ring-1 focus-visible:ring-[var(--ely-focus-ring)] focus-visible:ring-offset-1 focus-visible:ring-offset-[var(--ely-bg)]"
                 placeholder="you@example.com"
               />
               {errors.email && (
-                <p className="text-[11px] text-red-400/70">{errors.email}</p>
+                <p className="text-[11px] text-[var(--ely-danger)]">{errors.email}</p>
               )}
             </div>
 
             <div className="space-y-2">
-              <label className="block text-xs font-medium uppercase tracking-wider text-gray-500">
+              <label className="block text-xs font-medium uppercase tracking-wider text-[var(--ely-text-muted)]">
                 Password
               </label>
               <input
@@ -125,35 +125,35 @@ export default function AccountLinkPage() {
                   setPassword(e.target.value);
                   clearError("password");
                 }}
-                className="w-full rounded-xl border border-white/[0.08] bg-white/[0.03] py-3 px-4 text-white placeholder-gray-500 focus:outline-none focus:border-emerald-400"
+                className="w-full rounded-full border border-[var(--ely-border-subtle)] bg-[var(--ely-surface-clear)] py-3 px-4 text-[var(--ui-ink)] placeholder-[var(--ui-ink-soft)] focus:outline-none focus:border-[var(--ely-border)] focus-visible:ring-1 focus-visible:ring-[var(--ely-focus-ring)] focus-visible:ring-offset-1 focus-visible:ring-offset-[var(--ely-bg)]"
                 placeholder="••••••••"
               />
               {errors.password && (
-                <p className="text-[11px] text-red-400/70">{errors.password}</p>
+                <p className="text-[11px] text-[var(--ely-danger)]">{errors.password}</p>
               )}
             </div>
 
             <button
               type="submit"
               disabled={loading}
-              className="w-full rounded-xl bg-gradient-to-r from-purple-600 to-emerald-500 py-3.5 text-[13px] font-semibold text-white transition-all duration-300 hover:brightness-110 active:scale-[0.98] disabled:opacity-40"
+              className="w-full rounded-full py-3.5 text-[13px] font-semibold border border-[var(--ely-border)] bg-[var(--ely-bg-elevated)] text-[var(--ely-text-primary)] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] hover:bg-[var(--ely-surface-soft)] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_0_24px_var(--ely-glow-violet)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ely-focus-ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--ely-bg)] disabled:opacity-50 disabled:pointer-events-none transition-all duration-200"
             >
               {loading ? "Linking…" : "Link accounts"}
             </button>
           </form>
 
-          <p className="text-center text-[12px] text-gray-500/60">
+          <p className="text-center text-[12px] text-[var(--ely-text-muted)]">
             Don&apos;t have a WITHIN account yet? Sign in with Clerk again to
             create one.
           </p>
           <button
             onClick={() => signOut()}
-            className="text-center text-[12px] font-medium text-emerald-400 hover:text-emerald-300 underline"
+            className="text-center text-[12px] font-medium text-[var(--ely-success)] hover:text-[var(--ely-success)] underline transition-colors"
           >
             Sign out and try again
           </button>
         </div>
       </div>
-    </div>
+    </section>
   );
 }
