@@ -1,17 +1,21 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import { useReducedMotionSafe } from "@/lib/useReducedMotionSafe";
 
 /**
  * WorldTransition — moving between routes feels like the same world
  * changing state, not a page reloading.
  *
- * A template-mounted light veil breathes once per route change: the
- * environment dims a whisper as you leave and brightens as you arrive.
- * The per-world tint tells the body which room it entered, so the shell's
- * environment can settle differently for Sanctuary vs. Discovery.
+ * WorldTransition owns the per-route ambient tint only: a soft wash that
+ * tells the body which room it entered, so the shell's environment settles
+ * differently per destination.
+ *
+ * Route-transition veils are owned by PortalTransition (the signature
+ * aperture threshold in the root layout). WorldTransition intentionally does
+ * NOT render an arrival veil, to avoid overlapping animations and duplicate
+ * visual effects with PortalTransition.
  */
 
 const WORLD_TINT: Record<string, string> = {
@@ -33,7 +37,6 @@ export default function WorldTransition() {
 
   return (
     <>
-      {/* Per-world ambient tint — the room's own light */}
       <motion.div
         aria-hidden
         key={pathname}
@@ -43,18 +46,6 @@ export default function WorldTransition() {
         transition={{ duration: prefersReducedMotion ? 0 : 1.6, ease: "easeOut" }}
         style={{ background: `radial-gradient(ellipse 90% 60% at 50% 0%, ${tint}, transparent 70%)` }}
       />
-      {/* The arrival veil — a single soft breath on route change */}
-      <AnimatePresence mode="wait">
-        <motion.div
-          aria-hidden
-          key={pathname}
-          className="pointer-events-none fixed inset-0 z-[80] bg-white/40"
-          initial={{ opacity: prefersReducedMotion ? 0 : 0.5 }}
-          animate={{ opacity: 0 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: prefersReducedMotion ? 0 : 0.9, ease: "easeOut" }}
-        />
-      </AnimatePresence>
     </>
   );
 }

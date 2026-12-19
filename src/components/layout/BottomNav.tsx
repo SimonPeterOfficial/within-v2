@@ -7,6 +7,7 @@ import { useReducedMotionSafe } from "@/lib/useReducedMotionSafe";
 import Icon from "@/components/ui/Icon";
 import type { IconName } from "@/components/ui/Icon";
 import { recordVisit } from "@/lib/light-memory";
+import { UNIVERSE_NAV } from "@/lib/navigation";
 
 /**
  * The mobile bottom navigation — WithIn's spatial dock.
@@ -21,13 +22,17 @@ export default function BottomNav() {
   const prefersReducedMotion = useReducedMotionSafe();
 
   // A thumb-friendly subset of the unified nav for the mobile dock.
-  const PRIMARY_NAV: { label: string; href: string; icon: IconName }[] = [
-    { label: "Home", href: "/home", icon: "home" },
-    { label: "Discover", href: "/discover", icon: "discover" },
-    { label: "Within", href: "/within", icon: "sparkles" },
-    { label: "Connections", href: "/connections", icon: "users" },
-    { label: "Profile", href: "/profile", icon: "profile" },
-  ];
+  // Entries are derived from UNIVERSE_NAV (the single source of truth) in the
+  // curated dock order, so labels, icons, hrefs, and active states can never
+  // drift from the shell.
+  const PRIMARY_NAV_HREFS = ["/home", "/discover", "/within", "/connections", "/profile"] as const;
+
+  const PRIMARY_NAV: { label: string; href: string; icon: IconName }[] = PRIMARY_NAV_HREFS.flatMap(
+    (href) => {
+      const item = UNIVERSE_NAV.find((i) => i.href === href);
+      return item ? [{ label: item.label, href: item.href, icon: item.icon }] : [];
+    }
+  );
 
   return (
     <nav

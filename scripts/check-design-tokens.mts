@@ -37,6 +37,8 @@ const pairs: Array<[string, string, string]> = [
   ["accent.lilac", elysian.accent.lilac, "accent-lilac"],
   ["border.default", elysian.border.default, "border"],
   ["border.subtle", elysian.border.subtle, "border-subtle"],
+  ["border.strong", elysian.border.strong, "border-strong"],
+  ["overlay", elysian.overlay, "overlay"],
   ["shadow.ambient", elysian.shadow.ambient, "shadow-ambient"],
   ["shadow.soft", elysian.shadow.soft, "shadow-soft"],
   ["glow.violet", elysian.glow.violet, "glow-violet"],

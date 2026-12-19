@@ -1614,6 +1614,23 @@ html[data-breath="awake"] .aurora-root {
   color: rgb(var(--within-ivory-rgb));
 }
 
+/* Sanctuary is rendered through AppShell with atmosphere="calm", which
+   applies the .crystal-world-calm class rather than .crystal-world. The
+   sanctuary-dusk scope must cover that class too, otherwise Sanctuary's
+   calm world keeps the light crystal background behind ivory ink. */
+.sanctuary-dusk .crystal-world-calm {
+  background:
+    radial-gradient(ellipse 120% 72% at 50% -18%, rgba(var(--within-lavender-rgb), 0.14) 0%, transparent 62%),
+    radial-gradient(ellipse 95% 58% at 50% 116%, rgba(var(--within-gold-rgb), 0.1) 0%, transparent 55%),
+    linear-gradient(
+      180deg,
+      rgba(13, 8, 28, 0.66) 0%,
+      rgba(21, 12, 42, 0.58) 46%,
+      rgba(36, 21, 60, 0.52) 100%
+    );
+  color: rgb(var(--within-ivory-rgb));
+}
+
 /* World portal — looking through a crystal window into another place.
    The scene sits behind glass; the light path reads as depth. */
 @utility crystal-portal {

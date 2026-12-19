@@ -240,13 +240,20 @@ Every route declares one environment. Nothing mounts two background systems.
 | Route | Frame | Environment |
 |---|---|---|
 | `/` | `AppShell` | `dusk` — `CrystalAtmosphere`, no painted scene |
-| `/home` | `AppShell` | `world` — `WorldScape` + `AmbientLight` |
+| `/home` | `AppShell` | `dusk` — obsidian ELYSIAN ground (see atmosphere decision below) |
 | `/studio` | `AppShell` | `world` (page no longer wraps the shell in a second `.crystal-world`) |
 | `/sanctuary` | `AppShell` | `calm` (veiled world) |
-| most rooms (`/discover`, `/profile`, `/atlas`, `/books`, `/music`, …) | `UniverseShell` | delegates to `AppShell` (`calm` or `world`) |
+| most rooms (`/discover`, `/profile`, `/atlas`, `/books`, `/music`, …) | `UniverseShell` | delegates to `AppShell` (`dusk` — obsidian ELYSIAN ground) |
 | `/explore` | immersive room (no shell chrome) | `WorldEnvironment` scene over the `.crystal-world` surface |
 | `/constellation`, `/journey` | immersive rooms (no shell chrome) | `.crystal-world` surface only |
 | auth screens | `AuthSplitLayout` | `.crystal-world` + `WorldScape` (protected configuration) |
+
+#### Atmosphere ownership decision
+
+`AppShell` is the single atmosphere owner (`atmosphere="world" | "calm" | "dusk"`). A page must not mount its own background layers on top of the shell's.
+
+- **`/home` remains `dusk`** (current implementation). The prior documentation described `/home` as `world` (light Crystal World), but the verified implementation uses `dusk`, matching the ELYSIAN obsidian ground and the landing page. Changing `/home` to `world` would require re-skinning every `/home` component for light ink and contradicts the ELYSIAN ground philosophy, so it is deliberately not done in Phase 01.
+- **`UniverseShell` currently forces `atmosphere="dusk"`** for every route it frames. Routes that should be `calm` (e.g. Sanctuary) render `AppShell` directly rather than through `UniverseShell`. If a future phase wants per-route atmospheres through `UniverseShell`, add an optional `atmosphere` prop (default `dusk` to preserve current behavior) — do not change the default.
 
 Rules for new work:
 
